@@ -21,8 +21,8 @@
         <ul class="nav-list">
           <li><a href="{{ url_for('views.home') }}" {% if ep.startswith('views.home') or ep.startswith('views.patient') %}aria-current="page"{% endif %}>Home</a></li>
           <li><a href="{{ url_for('views.help_page') }}" {% if ep == 'views.help_page' %}aria-current="page"{% endif %}>Help</a></li>
-          <li><a href="{{ url_for('demo.page') }}" {% if ep == 'demo.page' %}aria-current="page"{% endif %}>Live demo</a></li>
           {% if current_user.role == "admin" %}
+          <li><a href="{{ url_for('demo.page') }}" {% if ep == 'demo.page' %}aria-current="page"{% endif %}>Realtime view</a></li>
           <li><a href="{{ url_for('views.import_page') }}" {% if ep.startswith('views.import') %}aria-current="page"{% endif %}>Add results</a></li>
           <li><a href="{{ url_for('views.users') }}" {% if ep in ('views.users', 'views.add_user') %}aria-current="page"{% endif %}>Who can sign in</a></li>
           {% endif %}

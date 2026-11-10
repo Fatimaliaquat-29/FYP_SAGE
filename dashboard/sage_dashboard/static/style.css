@@ -409,3 +409,55 @@ pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; font-size
 .demo-log td { padding: 0.625rem 1rem; }
 .demo-log td:nth-child(-n+3), .demo-log th:nth-child(-n+3) { white-space: nowrap; }
 @media (max-width: 759.98px) { .demo-log td:nth-child(-n+3) { white-space: normal; } }
+
+/* --- activities (what the person is doing) ------------------------------------------
+   One fixed colour per activity (checked for colour-blind separation and contrast on
+   white). Colour is never alone: every dot and bar segment sits next to its name, or
+   the table beside it names each one. "Lying after a possible fall" uses the urgent
+   colour on purpose. */
+:root {
+  --act-walking: #178a6b;
+  --act-standing: #2f62c9;
+  --act-sitting: #c27a12;
+  --act-lying: #a04cc4;
+  --act-fallen: var(--high);
+  --act-unknown: #8a7f72;
+  --act-not_in_view: #d4ccc0;
+}
+.activity-walking { --act: var(--act-walking); }
+.activity-standing { --act: var(--act-standing); }
+.activity-sitting { --act: var(--act-sitting); }
+.activity-lying { --act: var(--act-lying); }
+.activity-fallen { --act: var(--act-fallen); }
+.activity-unknown { --act: var(--act-unknown); }
+.activity-not_in_view { --act: var(--act-not_in_view); }
+
+.activity-dot { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--act, var(--border)); margin-right: 0.5rem; vertical-align: baseline; flex: none; }
+.activity-now { border-left: 8px solid var(--accent); }
+.activity-now.activity-attention { border-left-color: var(--high); background: var(--high-bg); }
+.activity-now.activity-unknown { border-left-color: var(--border); }
+.activity-sentence { font-size: 1.35rem; margin: 0.25rem 0; }
+.activity-today { margin: 0.5rem 0 0; }
+
+.activity-bar { display: flex; gap: 2px; height: 1.25rem; margin: 0.5rem 0 1rem; }
+.activity-seg { background: var(--act); min-width: 4px; }
+.activity-seg:first-child { border-radius: 4px 0 0 4px; }
+.activity-seg:last-child { border-radius: 0 4px 4px 0; }
+.activity-seg:only-child { border-radius: 4px; }
+.activity-totals { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.activity-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.activity-name { font-weight: 600; display: inline-flex; align-items: baseline; }
+.activity-amount { white-space: nowrap; }
+
+.activity-timeline { list-style: none; margin: 0; padding: 0; }
+.activity-item { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.activity-item > span { grid-column: 2; }
+.activity-item time { grid-row: span 2; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.day-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; margin: 1rem 0; }
+.day-label { text-align: center; margin: 0; font-size: 1.25rem; }
+.small-print { margin-top: 1.5rem; }
+
+/* Realtime (testing) view: activity facts */
+.realtime-note { border-left: 6px solid var(--medium); background: var(--medium-bg); padding: 0.75rem 1rem; border-radius: var(--radius); margin: 0 0 1rem; }
+.demo-activity-log td:first-child { white-space: nowrap; }

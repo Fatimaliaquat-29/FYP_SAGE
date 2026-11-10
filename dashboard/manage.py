@@ -28,7 +28,29 @@ from sage_dashboard.auth import hash_password, normalise_username, validate_new_
 from sage_dashboard.sources import JsonFileSource, ingest  # noqa: E402
 
 SAMPLE_FILE = DASHBOARD_DIR / "sample_data" / "sample_events.json"
-DEFAULT_DEMO_VIDEO = DASHBOARD_DIR.parent / "test_footage" / "Hussain Testing 7-30-26" / "Moving_in_out_frame_withFall.MOV"
+REPO_DIR = DASHBOARD_DIR.parent
+# Played in turn when no --video or --camera is given: walking and standing,
+# getting up and sitting, then a fall onto the sofa. The first clip of each
+# group that exists on this computer is used (footage is not in git).
+DEFAULT_DEMO_PLAYLIST = [
+    [REPO_DIR / "yolo_testing" / "Reserved" / "With people" / "TV_Lounge_1_Sit.mov"],
+    [REPO_DIR / "Testing" / "Hussain Testing 7-30-26" / "Sit_Stand_AnklesInvisible.MOV",
+     REPO_DIR / "test_footage" / "Hussain Testing 7-30-26" / "Sit_Stand_AnklesInvisible.MOV"],
+    [REPO_DIR / "yolo_testing" / "Reserved" / "With people" / "TV_Lounge_1_Fall.mov"],
+]
+# Kept for older notes and scripts that name it.
+DEFAULT_DEMO_VIDEO = REPO_DIR / "test_footage" / "Hussain Testing 7-30-26" / "Moving_in_out_frame_withFall.MOV"
+
+
+def default_playlist():
+    found = []
+    for group in DEFAULT_DEMO_PLAYLIST:
+        hit = next((p for p in group if p.is_file()), None)
+        if hit is not None:
+            found.append(hit)
+    if not found and DEFAULT_DEMO_VIDEO.is_file():
+        found.append(DEFAULT_DEMO_VIDEO)
+    return found
 
 
 def _connect(args):
@@ -177,10 +199,20 @@ def cmd_run(args):
 def cmd_demo(args):
     """One command for the live demo: set up if needed, start processing, serve the pages."""
     from sage_dashboard import demo_service
-    video = Path(args.video) if args.video else DEFAULT_DEMO_VIDEO
-    if not video.is_file():
-        print(f"Video not found: {video}. Choose one with --video PATH", file=sys.stderr)
+    if args.camera is not None and args.video:
+        print("Choose either --camera or --video, not both.", file=sys.stderr)
         return 2
+    clips = []
+    if args.camera is None:
+        clips = [Path(v) for v in args.video] if args.video else default_playlist()
+        if not clips:
+            print("No demo footage found on this computer. Choose a clip with --video PATH "
+                  "or a webcam with --camera 0", file=sys.stderr)
+            return 2
+        missing = [c for c in clips if not c.is_file()]
+        if missing:
+            print(f"Video not found: {missing[0]}. Choose one with --video PATH", file=sys.stderr)
+            return 2
     queries.create_database(args.db)          # safe to repeat; adds the demo log table if missing
     config.ensure_secrets_file()
     conn = queries.connect(args.db)
@@ -200,12 +232,15 @@ def cmd_demo(args):
         print("Nobody can sign in yet. In another window run: python dashboard/manage.py create-user")
 
     from sage_dashboard.demo_service import SagePipeline
-    pipeline = SagePipeline(use_lstm=not args.no_lstm, use_objects=not args.no_objects,
+    pipeline = SagePipeline(use_lstm=args.lstm and not args.no_lstm, use_objects=not args.no_objects,
                             object_model=args.object_model, use_gait=not args.no_gait)
-    demo_service.start_service(video_path=video, db_path=args.db, pipeline=pipeline,
-                               patient_external_id=args.patient)
-    print(f"Processing {video.name} in the background (models are loading; this can take a minute).")
-    print(f"Open http://{'127.0.0.1' if args.host == '0.0.0.0' else args.host}:{args.port}/demo")
+    demo_service.start_service(video_path=clips or None, camera=args.camera, db_path=args.db,
+                               pipeline=pipeline, patient_external_id=args.patient,
+                               person_check=not args.no_person_check)
+    what = f"camera {args.camera}" if args.camera is not None else ", ".join(c.name for c in clips)
+    print(f"Processing {what} in the background (models are loading; this can take a minute).")
+    host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
+    print(f"Caregiver pages: http://{host}:{args.port}/   Realtime view (managers only): http://{host}:{args.port}/demo")
     app = create_app({"DATABASE": args.db})
     try:
         # No reloader: it would start a second process with a second copy of the models.
@@ -241,12 +276,22 @@ def build_parser():
     p.add_argument("--port", type=int, default=5000)
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("demo", help="start the dashboard with live video processing")
-    p.add_argument("--video", help="local video file to loop (default: a fall clip from test_footage)")
-    p.add_argument("--patient", default="P001", help="person the fall alerts are about (default P001, the sample person)")
-    p.add_argument("--no-lstm", action="store_true", help="heuristic only (the LSTM is used by default if it loads)")
+    p.add_argument("--video", nargs="+", metavar="FILE",
+                   help="local video file(s) to play in turn, looping (default: three clips from the team's footage)")
+    p.add_argument("--camera", type=int, default=None, metavar="INDEX",
+                   help="use a webcam instead of video files (0 = the first camera)")
+    p.add_argument("--patient", default="P001", help="person the fall alerts and activities are about (default P001, the sample person)")
+    p.add_argument("--lstm", action="store_true",
+                   help="also run the LSTM, OR-ed with the heuristic (off by default: it raised false fall alerts "
+                        "on sitting down and bending in the team's clips)")
+    p.add_argument("--no-lstm", action="store_true", help=argparse.SUPPRESS)   # the old flag; now the default
     p.add_argument("--no-objects", action="store_true", help="turn off object detection")
     p.add_argument("--no-gait", action="store_true", help="turn off the gait risk score (it never affects fall alerts)")
-    p.add_argument("--object-model", default=None, help="YOLO weights (default: the one realtime_fall_detection.py uses)")
+    p.add_argument("--no-person-check", action="store_true",
+                   help="count every pose, even one with no YOLO person box (by default such 'ghost' poses "
+                        "are ignored for activities and fall alerts)")
+    p.add_argument("--object-model", default=None,
+                   help="YOLO weights (default: models/yolov8n_sage_v8_dcos.pt, the phase-6 DCOS model)")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=5000)
     p.set_defaults(func=cmd_demo)

@@ -192,6 +192,7 @@ PAGES = {
     "overview": "/patients/1",
     "overview-empty": "/patients/2",
     "events": "/patients/1/events",
+    "activity": "/patients/1/activity",
     "events-no-match": "/patients/1/events?from=2001-01-01&to=2001-01-02",
     "events-bad-filter": "/patients/1/events?type=trip",
     "import": "/import",

@@ -14,12 +14,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA_FILE = Path(__file__).resolve().parent.parent / "schema.sql"
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 EVENT_TYPES = ("fall", "gait_risk")
 SEVERITIES = ("low", "medium", "high")
 ROLES = ("caregiver", "admin")
 PIPELINE_EVENT_TYPES = ("person_detected", "person_left", "possible_fall", "fall_alert", "gait_risk")
+# What the person can be doing (activity_log.activity). "fallen" is lying down
+# after a fall alert; "unknown" is someone in view whose pose cannot be read.
+ACTIVITIES = ("walking", "standing", "sitting", "lying", "fallen", "not_in_view", "unknown")
 # Severities a caregiver is asked to check on. "low" is information only.
 # (Mirrored in the open_only filter inside the SQL below.)
 ATTENTION_SEVERITIES = ("medium", "high")
@@ -361,3 +364,86 @@ def pipeline_event_counts(conn):
 
 def latest_pipeline_event(conn):
     return conn.execute("SELECT * FROM pipeline_log ORDER BY id DESC LIMIT 1").fetchone()
+
+
+# --- activity log (what the person is doing) --------------------------------------------
+
+def start_activity(conn, patient_id, activity, source, started_at=None, details_json="{}"):
+    """Begin a new stretch of `activity`. Returns its id."""
+    started_at = started_at or utc_now()
+    cur = conn.execute(
+        "INSERT INTO activity_log (patient_id, activity, started_at, last_seen_at, source, details_json)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (patient_id, activity, started_at, started_at, source, details_json))
+    conn.commit()
+    return cur.lastrowid
+
+
+def touch_activity(conn, activity_id, duration_seconds, seen_at=None):
+    """Heartbeat for the stretch still going on (does not refresh open pages)."""
+    conn.execute("UPDATE activity_log SET last_seen_at = ?, duration_seconds = ? WHERE id = ?",
+                 (seen_at or utc_now(), max(0.0, duration_seconds), activity_id))
+    conn.commit()
+
+
+def end_activity(conn, activity_id, duration_seconds, ended_at=None):
+    ended_at = ended_at or utc_now()
+    conn.execute(
+        "UPDATE activity_log SET ended_at = ?, last_seen_at = ?, duration_seconds = ?"
+        " WHERE id = ? AND ended_at IS NULL",
+        (ended_at, ended_at, max(0.0, duration_seconds), activity_id))
+    conn.commit()
+
+
+def close_open_activities(conn):
+    """End every stretch left open by processing that stopped without saying so.
+
+    Each ends at the last moment it was confirmed. Returns how many were closed.
+    """
+    cur = conn.execute("UPDATE activity_log SET ended_at = last_seen_at WHERE ended_at IS NULL")
+    conn.commit()
+    return cur.rowcount
+
+
+def current_activity(conn, patient_id):
+    """The stretch still going on for this person, or None."""
+    return conn.execute(
+        "SELECT * FROM activity_log WHERE patient_id = ? AND ended_at IS NULL ORDER BY id DESC LIMIT 1",
+        (patient_id,)).fetchone()
+
+
+def activities_between(conn, patient_id, start, end, limit=2000):
+    """Stretches that began in [start, end), newest first."""
+    return conn.execute(
+        "SELECT * FROM activity_log WHERE patient_id = ? AND started_at >= ? AND started_at < ?"
+        " ORDER BY started_at DESC, id DESC LIMIT ?",
+        (patient_id, start, end, limit)).fetchall()
+
+
+def activity_totals(conn, patient_id, start, end):
+    """{activity: {"seconds": total footage time, "times": number of stretches}} in [start, end)."""
+    rows = conn.execute(
+        "SELECT activity, SUM(duration_seconds) AS seconds, COUNT(*) AS times FROM activity_log"
+        " WHERE patient_id = ? AND started_at >= ? AND started_at < ? GROUP BY activity",
+        (patient_id, start, end)).fetchall()
+    return {r["activity"]: {"seconds": r["seconds"] or 0.0, "times": r["times"]} for r in rows}
+
+
+def activity_days(conn, patient_id, limit=60):
+    """UTC timestamps of the first stretch of recent days (the caller groups them by local day)."""
+    rows = conn.execute(
+        "SELECT started_at FROM activity_log WHERE patient_id = ? ORDER BY started_at DESC LIMIT ?",
+        (patient_id, limit * 500)).fetchall()
+    return [r["started_at"] for r in rows]
+
+
+def activities_after(conn, after_id=0, limit=100):
+    """Newest first, any person; for the realtime (testing) view."""
+    return conn.execute(
+        "SELECT * FROM activity_log WHERE id > ? ORDER BY id DESC LIMIT ?", (after_id, limit)).fetchall()
+
+
+def falls_between(conn, patient_id, start, end):
+    return conn.execute(
+        "SELECT COUNT(*) FROM events WHERE patient_id = ? AND type = 'fall'"
+        " AND occurred_at >= ? AND occurred_at < ?", (patient_id, start, end)).fetchone()[0]

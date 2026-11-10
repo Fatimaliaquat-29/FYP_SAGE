@@ -1,5 +1,6 @@
 """Server-rendered pages for the caregiver."""
 
+from datetime import datetime, timedelta
 from pathlib import PurePath
 
 from flask import (Blueprint, abort, current_app, flash, g, redirect, render_template,
@@ -63,8 +64,13 @@ def patient_overview(patient_id):
               for e in queries.query_events(conn, patient_id, limit=RECENT_ON_OVERVIEW)]
     trend_rows = queries.gait_trend(conn, patient_id, start=p.trend_start(range_key))
     chart = p.build_trend_chart(trend_rows, tz, range_key, patient["call_name"])
+    today = p.now_utc().astimezone(tz).date()
+    start, end = p.day_bounds(today, tz)
+    activity_now = p.present_activity_now(queries.current_activity(conn, patient_id), tz, patient["call_name"])
+    today_totals = p.present_activity_totals(queries.activity_totals(conn, patient_id, start, end))
     return render_template(
         "patient.html", patient=patient, status=status, glance=p.glance(patient, status),
+        activity_now=activity_now, today_totals=today_totals,
         to_check=to_check, recent=recent, chart=chart, range_key=range_key,
         range_labels=p.TREND_RANGE_LABELS, chart_w=p.CHART_W, chart_h=p.CHART_H,
         band_medium_y=p.BAND_MEDIUM_Y, band_high_y=p.BAND_HIGH_Y, levels=p.LEVELS,
@@ -96,6 +102,33 @@ def patient_events(patient_id):
     return render_template("events.html", events=events, form=form, filter_error=None,
                            matched=matched, page=page, pages=pages, filtered=any(form.values()),
                            **common)
+
+
+@bp.get("/patients/<int:patient_id>/activity")
+def patient_activity(patient_id):
+    """The daily activity report: how the day was spent, and when."""
+    conn = get_db()
+    row = _patient_or_404(patient_id)
+    tz = _tz()
+    try:
+        day = p.parse_day(request.args.get("day"), tz)
+    except p.FilterError:
+        abort(400, description="That day is not one we can show. Please use the buttons on the page to choose a day.")
+    patient = p.present_patient(row)
+    start, end = p.day_bounds(day, tz)
+    today = p.now_utc().astimezone(tz).date()
+    totals = p.present_activity_totals(queries.activity_totals(conn, patient_id, start, end))
+    timeline = p.present_timeline(queries.activities_between(conn, patient_id, start, end), tz)
+    previous_day = day - timedelta(days=1)
+    return render_template(
+        "activity.html", patient=patient, day=day, day_label=p.format_day(
+            datetime(day.year, day.month, day.day, tzinfo=tz), today),
+        is_today=day == today, previous_day=previous_day.isoformat(),
+        next_day=None if day >= today else (day + timedelta(days=1)).isoformat(),
+        totals=totals, timeline=timeline, falls=queries.falls_between(conn, patient_id, start, end),
+        activity_now=p.present_activity_now(queries.current_activity(conn, patient_id), tz, patient["call_name"])
+        if day == today else None,
+        total_events=queries.count_events(conn, patient_id), **_live_context())
 
 
 def _plain_filter_error(exc):

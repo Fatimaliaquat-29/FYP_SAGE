@@ -365,3 +365,118 @@ def build_trend_chart(rows, tz, range_key, name, now=None):
         else:
             summary += " Walking looks about the same as at the start of this period."
     return {"points": points, "path": path, "x_labels": x_labels, "summary": summary, "rows": table}
+
+
+# --- activities (what the person is doing) -----------------------------------------
+
+ACTIVITY_LABELS = {
+    "walking": "Walking",
+    "standing": "Standing",
+    "sitting": "Sitting",
+    "lying": "Lying down",
+    "fallen": "Lying down after a possible fall",
+    "not_in_view": "Not in view of the camera",
+    "unknown": "In view, but we can't tell what they are doing",
+}
+# Order on the report: things the person does, then the camera's blind spots.
+ACTIVITY_ORDER = ("walking", "standing", "sitting", "lying", "fallen", "unknown", "not_in_view")
+# Stretches shorter than this are counted in the totals but not listed one by one.
+TIMELINE_MIN_SECONDS = 5
+
+
+def duration_label(seconds):
+    """e.g. "a few seconds", "40 seconds", "3 minutes", "1 hour 5 minutes"."""
+    seconds = max(0, int(round(seconds)))
+    if seconds < 10:
+        return "a few seconds"
+    if seconds < 60:
+        return f"{seconds} seconds"
+    minutes = seconds // 60
+    if minutes < 60:
+        return "1 minute" if minutes == 1 else f"{minutes} minutes"
+    hours, minutes = divmod(minutes, 60)
+    text = "1 hour" if hours == 1 else f"{hours} hours"
+    if minutes:
+        text += " 1 minute" if minutes == 1 else f" {minutes} minutes"
+    return text
+
+
+def activity_sentence(activity, name):
+    return {
+        "walking": f"{name} is walking about.",
+        "standing": f"{name} is standing.",
+        "sitting": f"{name} is sitting down.",
+        "lying": f"{name} is lying down.",
+        "fallen": f"{name} is lying down after a possible fall.",
+        "not_in_view": f"{name} is not in view of the camera.",
+        "unknown": f"Someone is in view, but we can't tell what {name} is doing.",
+    }.get(activity, f"{name}: {activity}")
+
+
+def present_activity_now(row, tz, name, now=None):
+    """The "right now" box. `row` is the open activity_log row, or None."""
+    if row is None:
+        return {"known": False, "activity": None,
+                "sentence": f"We don't know what {name} is doing right now.",
+                "detail": "The camera is not sending updates at the moment."}
+    now = now or now_utc()
+    started = local(row["started_at"], tz)
+    seconds = max(row["duration_seconds"] or 0.0, 0.0)
+    last_seen = local(row["last_seen_at"], tz)
+    stale = (now.astimezone(tz) - last_seen).total_seconds() > 120
+    detail = f"Since {format_clock(started)} ({duration_label(seconds)} so far)"
+    if stale:
+        detail = f"Last update at {format_clock(last_seen)}. The camera may have stopped."
+    return {"known": True, "activity": row["activity"], "label": ACTIVITY_LABELS.get(row["activity"], row["activity"]),
+            "sentence": activity_sentence(row["activity"], name), "detail": detail, "stale": stale,
+            "attention": row["activity"] == "fallen"}
+
+
+def day_bounds(day, tz):
+    """[start, end) of a local calendar day, as UTC strings."""
+    start = datetime(day.year, day.month, day.day, tzinfo=tz)
+    end = start + timedelta(days=1)
+    return queries.to_utc_string(start), queries.to_utc_string(end)
+
+
+def parse_day(raw, tz):
+    """?day=YYYY-MM-DD, defaulting to today. Raises FilterError."""
+    today = now_utc().astimezone(tz).date()
+    if not raw:
+        return today
+    try:
+        day = datetime.strptime(raw, "%Y-%m-%d").date()
+    except ValueError as exc:
+        raise FilterError("That day could not be understood.") from exc
+    if day > today:
+        raise FilterError("That day is in the future.")
+    return day
+
+
+def present_activity_totals(totals):
+    """Rows for the "how the day was spent" table, largest first within ACTIVITY_ORDER groups."""
+    tracked = sum(v["seconds"] for v in totals.values())
+    rows = []
+    for key in ACTIVITY_ORDER:
+        if key not in totals:
+            continue
+        seconds = totals[key]["seconds"]
+        rows.append({"activity": key, "label": ACTIVITY_LABELS[key], "seconds": seconds,
+                     "duration": duration_label(seconds), "times": totals[key]["times"],
+                     "share": round(100 * seconds / tracked) if tracked else 0})
+    return {"rows": rows, "tracked_seconds": tracked, "tracked": duration_label(tracked)}
+
+
+def present_timeline(rows, tz, min_seconds=TIMELINE_MIN_SECONDS):
+    """Newest first. Very short stretches are only counted."""
+    items, hidden = [], 0
+    for row in rows:
+        seconds = row["duration_seconds"] or 0.0
+        if row["ended_at"] is not None and seconds < min_seconds:
+            hidden += 1
+            continue
+        start = local(row["started_at"], tz)
+        items.append({"activity": row["activity"], "label": ACTIVITY_LABELS.get(row["activity"], row["activity"]),
+                      "time": format_clock(start), "iso": start.isoformat(),
+                      "duration": duration_label(seconds), "ongoing": row["ended_at"] is None})
+    return {"entries": items, "hidden": hidden}

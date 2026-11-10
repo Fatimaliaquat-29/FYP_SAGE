@@ -141,7 +141,35 @@ CREATE TABLE IF NOT EXISTS pipeline_log (
 CREATE INDEX IF NOT EXISTS idx_pipeline_log_time ON pipeline_log (occurred_at);
 CREATE INDEX IF NOT EXISTS idx_pipeline_log_type ON pipeline_log (type, occurred_at);
 
+-- What the person is doing, as noticed by the live video processing: one
+-- row per stretch of the same activity ("sitting from 14:02 for 3 minutes").
+-- The caregiver pages read this to say what the person is doing now and to
+-- build the daily activity report. Text only: no frames are stored.
+CREATE TABLE IF NOT EXISTS activity_log (
+    id               INTEGER PRIMARY KEY,
+    patient_id       INTEGER REFERENCES patients(id) ON DELETE CASCADE,   -- who it is about (NULL: nobody chosen)
+    activity         TEXT    NOT NULL                   -- what they were doing
+                     CHECK (activity IN ('walking', 'standing', 'sitting', 'lying', 'fallen',
+                                         'not_in_view', 'unknown')),
+    started_at       TEXT    NOT NULL,                  -- when this stretch began (UTC)
+    ended_at         TEXT,                              -- when it ended (UTC); NULL while it is still going on
+    last_seen_at     TEXT    NOT NULL,                  -- last time the processing confirmed it (UTC heartbeat)
+    duration_seconds REAL    NOT NULL DEFAULT 0 CHECK (duration_seconds >= 0),  -- length in footage time
+    source           TEXT    NOT NULL,                  -- the camera or video, e.g. "camera 0"
+    details_json     TEXT    NOT NULL DEFAULT '{}'      -- clip position, session (JSON text)
+);
+CREATE INDEX IF NOT EXISTS idx_activity_patient_time ON activity_log (patient_id, started_at);
+CREATE INDEX IF NOT EXISTS idx_activity_open ON activity_log (ended_at) WHERE ended_at IS NULL;
+
+-- A new stretch starting or one ending refreshes open caregiver pages. The
+-- heartbeat (last_seen_at, duration_seconds) deliberately does not.
+CREATE TRIGGER IF NOT EXISTS trg_activity_insert AFTER INSERT ON activity_log
+BEGIN UPDATE data_version SET revision = revision + 1 WHERE id = 1; END;
+CREATE TRIGGER IF NOT EXISTS trg_activity_end AFTER UPDATE OF ended_at ON activity_log
+BEGIN UPDATE data_version SET revision = revision + 1 WHERE id = 1; END;
+
 -- Version of this schema. The app refuses (politely) to run on a database
--- set up with a different version. Running init-db on a version 2
--- database adds pipeline_log and moves it to version 3; nothing is lost.
-PRAGMA user_version = 3;
+-- set up with a different version. Running init-db on a version 2 or 3
+-- database adds the missing tables (pipeline_log, activity_log) and moves
+-- it to version 4; nothing is lost.
+PRAGMA user_version = 4;

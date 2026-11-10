@@ -1,9 +1,9 @@
 # S.A.G.E. care dashboard
 
 A small, fully local web dashboard that shows a family caregiver how the
-person they look after is doing. It shows the current status, possible
-falls and walking (gait) risk over time, and updates live as new events
-arrive. There are placeholders for sleep and medication.
+person they look after is doing. It shows what they are doing right now,
+a daily activity report, possible falls and walking (gait) risk over
+time, and updates live as new events arrive. There are placeholders for sleep and medication.
 
 - Python + Flask, server-rendered templates, plain CSS and a small vanilla JS file. No build step.
 - SQLite through Python's built-in `sqlite3` module, with plain parameterised SQL.
@@ -28,64 +28,101 @@ python dashboard/manage.py run                # http://127.0.0.1:5000
 
 `init-db` is safe to run again: it never deletes data or replaces keys.
 
-### Live video demo (the real pipeline, on a looping video)
+### Live monitoring: activities, alerts and the realtime view
 
-One command starts the dashboard AND a background thread that loops a local
-video through the existing S.A.G.E. pipeline (MediaPipe pose, the heuristic
-fall detection OR-ed with the LSTM, the GAIT walking-risk score, and YOLO
-object detection):
+One command starts the dashboard AND a background thread that runs the
+S.A.G.E. pipeline on a webcam or on the team's clips: YOLO object detection
+(the phase-6 **DCOS** model), MediaPipe pose with the posture and fall
+heuristics, and the GAIT walking-risk score, all on every frame.
 
 ```
-python dashboard/manage.py create-user        # once, if nobody can sign in yet
-python dashboard/manage.py demo               # or: demo --video "test_footage/Sanawar Testing 7-22-26/Forward_fall.mp4"
+python dashboard/manage.py create-user        # once; the first user is a manager (admin)
+python dashboard/manage.py demo               # the team's demo clips, one after another
+python dashboard/manage.py demo --camera 0    # a webcam instead
+python dashboard/manage.py demo --video "yolo_testing/Reserved/With people/TV_Lounge_1_Fall.mov"
 ```
 
-Open http://127.0.0.1:5000/demo and sign in. The page has three tabs:
-**Live monitoring** (the processed video with the pipeline's own overlays,
-posture, fall signal, gait risk, objects, speed), **Event log** (new events appear by
-themselves) and **System status** (which components are running, event
-counts, latest event). `demo` sets up the database if needed (it is safe on
-an existing one) and adds the sample person, whom the fall alerts are about.
+Then open http://127.0.0.1:5000 and sign in.
 
-How it works:
+**What caregivers see (no video, ever).** The person's page has a
+**Right now** box ("Nani is sitting down. Since 2:14 pm, 3 minutes so far")
+and a **Daily activity** tab: how the day was spent (walking, standing,
+sitting, lying down, plus how long the camera could not see them) and a
+timeline of the day, with a day picker. Confirmed fall alerts appear as
+before under "Please check on ...". Everything updates by itself.
 
-- `sage_dashboard/demo_service.py` loads the models once and runs one worker
-  thread for the life of the server. Pages only read from it: the latest
-  annotated frame (kept in memory, never saved), a status snapshot, and the
-  database. Opening, refreshing, switching tabs or closing the page never
-  starts, pauses or restarts processing; the video view simply disconnects
-  while another tab is shown and reconnects to the current frame.
-- Model loading, per-frame classification and overlays are the functions in
-  `realtime_fall_detection.py` and `src/posture/pipeline_utils.py`, unchanged.
-  The fall alert uses that script's debounce (4 of the last 12 frames, then
-  latched for 5 s); a test checks the two give identical alerts.
-- GAIT (`src/gait/gait_stream.py`) is wired the way `realtime_fall_detection.py`
-  wired it at commit `c3bd40a`: same pose rows plus MediaPipe's 3D world
-  landmarks, a 150-frame window re-scored every 15 frames, and a torso
-  baseline taken from the first 60 frames of steady standing. It is a
-  separate signal: it never feeds the fall alert, and if it fails, fall
-  detection carries on and the status tab shows the problem. Each pass
-  through the clip starts gait again, so nothing is scored until 150 frames
-  in. The default clip is short and mostly not walking, so its scores come
-  back "not measurable"; for real scores try
-  `--video "test_footage/GAIT_Analysis_Test_Footages/Lateral_Walk.mov"`.
-- Events go to the `pipeline_log` table: `fall_alert`, `possible_fall` (a
-  fall signal that did not reach the alert rule; one per burst),
-  `person_detected` and `person_left` (YOLO person box gone for 2 s), and
-  `gait_risk` (the first gait score of a pass, then each change of band:
-  low below 0.4, medium to 0.7, high above, as on the caregiver pages). Fall
-  alerts are also stored as caregiver events through the same data-source
-  layer as `POST /api/events`, so the caregiver pages update live too. Gait
-  scores stay in the demo log: a looping clip is not a real day's walking.
-- Every frame is processed with the clip's own timestamps, so detection
-  matches the offline evaluation. On a CPU this is slower than the video
-  (about 7 fps against 30 fps on the development laptop), so playback runs
-  at roughly a quarter speed; skipping frames to keep up would change what
-  the LSTM sees, so it is not done. When the clip ends it starts again as a
-  fresh session.
+**What managers also see: the Realtime view** (`/demo`, managers only).
+It shows the camera feed with the object detection boxes and the pose
+heuristics drawn on the same picture (skeleton, posture, fall counter,
+gait, activity), with tabs for Live monitoring, Event log, Activities and
+System status. It is for testing and for demonstrations. Caregivers get
+"403" if they try to open it, and the menu does not show it to them.
 
-Options: `--video FILE`, `--no-lstm`, `--no-objects`, `--no-gait`, `--object-model FILE`,
-`--patient ID`, `--host`, `--port`.
+How activities are worked out (`sage_dashboard/activity.py`):
+
+| Activity | From |
+| --- | --- |
+| walking | heuristic posture Standing while the hips (sideways) or ankles (towards or away) move more than 0.45 torso lengths per second |
+| standing | Standing, staying in place |
+| sitting / lying | the heuristic's Sitting / Lying |
+| fallen | Lying during or after a fall alert, until they get up |
+| not in view | no pose and no YOLO person box |
+| unknown | someone in view, pose unreadable |
+
+A new activity is accepted only after it lasts a moment (0.4 to 1 s), so a
+single odd frame does not split a stretch. Each stretch is one row in the
+`activity_log` table (start, end, length); no frames are stored.
+
+**The person check (on by default).** MediaPipe sometimes "sees" a
+skeleton on a sofa after the person has walked out, and the heuristic then
+reports Sitting or even a fall. So a pose only counts when a YOLO person
+box backs it, or when it carries on smoothly from a pose that was backed
+(the person lay down and YOLO lost them). This applies to the activities
+AND to the fall alert: a fall-flagged frame only counts toward the alert
+when the pose counts. `--no-person-check` turns it off. A second alert
+while the person is still down from the same fall is kept in the
+technical log but not sent to the caregiver again.
+
+**Defaults changed for this demo, and why** (the 10 team clips run both
+ways; a small sample of our own footage, so PROVISIONAL):
+
+| | LSTM on, no person check (old default) | Heuristic only + person check (new default) |
+| --- | --- | --- |
+| Clips with a real fall that raised an alert (3: Bedroom_Fall, TV_Lounge_1_Fall, Moving_in_out_frame_withFall) | 3 | 2 (misses Moving_in_out_frame_withFall) |
+| Clips with no fall that raised a false alert (6: Bedroom_Walk, Bend_pickup_normalLight, Moving_in_out_frame, Sit_Stand_AnklesInvisible, TV_Lounge_1_Sit, TV_Lounge_1_Walk) | 5 | 0 |
+
+Also: with the LSTM on, Bedroom_Sit raised a false alert; the new default
+alerts on Fall_backward_2 and Fall_from_chair_2 (not run with the LSTM);
+LyingdownSlowly (lying down on purpose) raises an alert either way.
+
+`--lstm` adds the LSTM back. The object model defaults to
+`models/yolov8n_sage_v8_dcos.pt` at image size 640 and confidence 0.4 (the
+settings it was scored with); `--object-model` picks another.
+
+Other details:
+
+- Clips are played in turn and loop; each clip is a fresh session. The
+  eye-verified rotation from `src/detection/footage_rotation.py` is applied,
+  so portrait phone clips are upright.
+- On the development laptop (RTX 4050) the full pipeline runs at about 20
+  frames per second, so 30 fps clips play at about two-thirds speed: every
+  frame is processed, none are skipped. A webcam is processed as fast as
+  frames arrive.
+- Model loading, per-frame classification and drawing are the functions in
+  `realtime_fall_detection.py` and `src/posture/pipeline_utils.py`,
+  unchanged; with `--no-person-check` the fall alert is exactly that
+  script's debounce (a test checks this).
+- GAIT is wired as before: a separate signal that never feeds the fall
+  alert.
+- Technical events go to `pipeline_log` (`fall_alert`, `possible_fall`,
+  `person_detected`, `person_left`, `gait_risk`), activities to
+  `activity_log`, and confirmed fall alerts also to `events`, where the
+  caregiver pages read them.
+
+Options: `--video FILE [FILE ...]`, `--camera INDEX`, `--lstm`, `--no-objects`,
+`--no-gait`, `--no-person-check`, `--object-model FILE`, `--patient ID`,
+`--host`, `--port`. Use `--host 0.0.0.0` to open it from a phone on the same
+Wi-Fi.
 
 ### Watch it update live without video (event replay)
 
@@ -112,7 +149,7 @@ python dashboard/demo_replay.py --delay 4              # window 2
 | `import FILE` | Add a results file from the command line. |
 | `new-api-key` | Make a new key for the pipeline and print it. |
 | `run [--host 0.0.0.0] [--port 5000]` | Start the dashboard. Use `--host 0.0.0.0` to reach it from other devices on the home network. |
-| `demo [--video FILE] [...]` | Start the dashboard with live video processing (see above). |
+| `demo [--camera N \| --video FILE ...] [...]` | Start the dashboard with live processing of a webcam or clips (see above). |
 
 Put `--db PATH` before any command to use a different database file.
 
@@ -231,11 +268,12 @@ from the API and command line) and skipped; valid ones are still stored.
 
 ## Database
 
-`schema.sql` is the single source of truth: tables `patients`, `users`,
+`schema.sql` is the single source of truth (schema version 4): tables `patients`, `users`,
 `login_failures`, `imports`, `events` (including `checked_at` and
 `checked_by`, which record who pressed "I've checked" and when) and
-`data_version`, plus `pipeline_log` for the live video demo (schema version
-3; running `init-db` on an older database adds it without touching data),
+`data_version`, plus `pipeline_log` (technical events from live processing) and
+`activity_log` (what the person was doing); running `init-db` on an older
+database adds them without touching data,
 plus indexes, CHECK constraints and foreign keys. It is
 commented column by column. All SQL is in `sage_dashboard/queries.py` as
 fixed, parameterised strings. Optional filters use

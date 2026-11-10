@@ -1,4 +1,9 @@
-"""The live demo page and the read-only endpoints it polls.
+"""The realtime (testing) view and the read-only endpoints it polls.
+
+This view shows the camera feed with the pipeline's own overlays (pose
+skeleton, object boxes, fall signal, activity). It is for testing and for
+showing the system working, so only managers (role "admin") can open it.
+Caregivers never see video: they see the activity and alert pages instead.
 
 Every endpoint only READS from the background service (demo_service.py)
 and the database; none of them can start, pause or restart processing.
@@ -12,6 +17,7 @@ from flask import Blueprint, Response, current_app, jsonify, render_template, re
 
 from . import demo_service, get_db, queries
 from . import presenters as p
+from .auth import admin_required
 
 bp = Blueprint("demo", __name__)
 
@@ -46,11 +52,13 @@ def present_pipeline_event(row, tz):
 
 
 @bp.get("/demo")
+@admin_required
 def page():
     return render_template("demo.html", type_labels=TYPE_LABELS)
 
 
 @bp.get("/live/demo/status")
+@admin_required
 def status():
     service = demo_service.get_service()
     conn = get_db()
@@ -64,6 +72,7 @@ def status():
 
 
 @bp.get("/live/demo/events")
+@admin_required
 def events():
     try:
         after = max(0, int(request.args.get("after", 0)))
@@ -75,7 +84,28 @@ def events():
     return jsonify(events=[present_pipeline_event(r, tz) for r in rows])
 
 
+@bp.get("/live/demo/activities")
+@admin_required
+def activities():
+    """What the person was doing, newest first (the activity log, any person)."""
+    try:
+        after = max(0, int(request.args.get("after", 0)))
+        limit = min(200, max(1, int(request.args.get("limit", 100))))
+    except ValueError:
+        return jsonify(error="Bad Request", message="\"after\" and \"limit\" must be whole numbers."), 400
+    tz = _tz()
+    out = []
+    for row in queries.activities_after(get_db(), after, limit):
+        started = p.local(row["started_at"], tz)
+        out.append({"id": row["id"], "activity": row["activity"],
+                    "label": p.ACTIVITY_LABELS.get(row["activity"], row["activity"]),
+                    "started": f"{started:%H:%M:%S}", "ended": row["ended_at"] is not None,
+                    "seconds": round(row["duration_seconds"] or 0.0, 1), "source": row["source"]})
+    return jsonify(activities=out)
+
+
 @bp.get("/live/demo/video.mjpg")
+@admin_required
 def video():
     service = demo_service.get_service()
     if service is None:

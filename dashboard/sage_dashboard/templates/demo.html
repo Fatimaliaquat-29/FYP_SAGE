@@ -1,17 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Live demo{% endblock %}
+{% block title %}Realtime view{% endblock %}
 {% block content %}
 <div class="demo" id="demo"
      data-status-url="{{ url_for('demo.status') }}"
      data-events-url="{{ url_for('demo.events') }}"
-     data-video-url="{{ url_for('demo.video') }}">
+     data-video-url="{{ url_for('demo.video') }}"
+     data-activities-url="{{ url_for('demo.activities') }}">
   <div class="demo-head">
-    <h1>Live demo</h1>
+    <h1>Realtime view <span class="muted">(testing)</span></h1>
     <p class="demo-state" id="demo-state" data-state="unknown" role="status">
       <span class="live-dot" aria-hidden="true"></span><span data-field="state_label">Checking…</span>
     </p>
   </div>
-  <p class="lead">A video is processed continuously in the background by the S.A.G.E. pipeline (pose, heuristic fall detection with the LSTM, the gait risk score, and object detection). Switching tabs only changes what you see; processing carries on.</p>
+  <p class="realtime-note">Only managers can open this page. It shows the camera with the object detection and the pose heuristics drawn on it, for testing and demonstrations. Caregivers never see video: they see what the person is doing and any alerts.</p>
+  <p class="lead">The camera or video is processed continuously in the background: YOLO object detection (the DCOS model) and MediaPipe pose with the posture and fall heuristics run together on every frame, plus the gait risk score. Switching tabs only changes what you see; processing carries on.</p>
 
   <div id="demo-signed-out" class="notice notice-error" role="alert" hidden>
     <p>You have been signed out, so this page has stopped updating. Processing is still running.</p>
@@ -19,7 +21,9 @@
   </div>
   <div id="demo-not-running" class="notice notice-info" role="status" hidden>
     <p>Video processing is not running in this server. Start the demo with:</p>
-    <pre><code>python dashboard/manage.py demo --video "path/to/clip.mp4"</code></pre>
+    <pre><code>python dashboard/manage.py demo                 (the team's demo clips)
+python dashboard/manage.py demo --camera 0      (a webcam)
+python dashboard/manage.py demo --video "path/to/clip.mp4"</code></pre>
   </div>
   <div id="demo-error" class="notice notice-error" role="alert" hidden>
     <p>Video processing stopped because of a problem:</p>
@@ -29,19 +33,22 @@
   <div class="demo-tabs" role="tablist" aria-label="Live demo views">
     <button type="button" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live monitoring</button>
     <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">Event log <span class="tab-count" data-field="total_events">0</span></button>
+    <button type="button" role="tab" id="tab-activities" aria-controls="panel-activities" aria-selected="false" tabindex="-1">Activities</button>
     <button type="button" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" tabindex="-1">System status</button>
   </div>
 
   <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" class="demo-panel">
     <div class="demo-live">
       <figure class="video-box card">
-        <img id="demo-video" alt="The video being processed, with the pose skeleton, object boxes and fall overlay drawn by the pipeline" width="960" height="540">
+        <img id="demo-video" alt="The video being processed, with the pose skeleton, object boxes, fall overlay and activity drawn by the pipeline" width="960" height="540">
         <figcaption class="muted"><span data-field="video">No video</span> · clip time <span data-field="video_clock">0:00.0</span> · frame <span data-field="frame_in_clip">0</span>/<span data-field="frames_in_clip">?</span> · pass <span data-field="loop_number">0</span></figcaption>
       </figure>
       <div class="card demo-facts">
         <h2>Right now</h2>
         <dl class="kv">
+          <div><dt>Activity</dt><dd><span data-field="activity_label">–</span> <span class="muted" data-field="activity_for"></span></dd></div>
           <div><dt>Posture (heuristic)</dt><dd data-field="posture">–</dd></div>
+          <div><dt>Pose backed by a person box</dt><dd data-field="pose_confirmed_label">–</dd></div>
           <div><dt>Fall signal this frame</dt><dd data-field="fall_signal_label">–</dd></div>
           <div><dt>Fall frames in window</dt><dd><span data-field="fall_frames_in_window">0</span> of the last <span data-field="alert_window">–</span> (alert at <span data-field="alert_min_hits">–</span>)</dd></div>
           <div><dt>Fall alert</dt><dd data-field="alarm_label">–</dd></div>
@@ -71,6 +78,19 @@
     </div>
   </section>
 
+  <section id="panel-activities" role="tabpanel" aria-labelledby="tab-activities" class="demo-panel">
+    <div class="card">
+      <h2>Activities</h2>
+      <p class="muted">What the person was doing, newest first. This is what the caregiver pages report (“Right now” and “Daily activity”).</p>
+      <table class="events-table demo-activity-log">
+        <caption class="visually-hidden">Stretches of activity, newest first</caption>
+        <thead><tr><th scope="col">Started</th><th scope="col">Activity</th><th scope="col">How long</th><th scope="col">Source</th></tr></thead>
+        <tbody id="demo-activity-body"></tbody>
+      </table>
+      <p id="demo-activity-empty" class="empty-inline">No activity yet. It will appear here as the video is processed.</p>
+    </div>
+  </section>
+
   <section id="panel-status" role="tabpanel" aria-labelledby="tab-status" class="demo-panel">
     <div class="grid-2 grid-even">
       <div class="card">
@@ -84,10 +104,11 @@
           <div><dt>Gait risk (never affects fall alerts)</dt><dd data-field="gait_component_label">–</dd></div>
           <div><dt>Gait frames in window</dt><dd data-field="gait_window_label">–</dd></div>
           <div><dt>Gait torso baseline</dt><dd data-field="gait_baseline_label">–</dd></div>
+          <div><dt>Person check (ignore poses with no person box)</dt><dd data-field="person_check_label">–</dd></div>
           <div><dt>Video</dt><dd data-field="video">–</dd></div>
           <div><dt>Started</dt><dd data-field="started_label">–</dd></div>
           <div><dt>Frames processed</dt><dd data-field="frames_processed">0</dd></div>
-          <div><dt>Passes through the clip</dt><dd data-field="loop_number">0</dd></div>
+          <div><dt>Clips played (passes)</dt><dd data-field="loop_number">0</dd></div>
         </dl>
       </div>
       <div class="card">

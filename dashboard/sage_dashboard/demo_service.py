@@ -43,9 +43,24 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import live, queries
+from .activity import ActivityTracker
 from .sources import PipelineSource, default_severity, ingest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+# The detector chosen after the phase-6 sweep (benchmarks/phase6_sweep/REPORT.md):
+# YOLOv8n, 7 classes (person, bed, chair, sofa, table, bottle, cup), run at the
+# image size and confidence it was scored with. Scores there are PROVISIONAL.
+DCOS_MODEL_PATH = REPO_ROOT / "models" / "yolov8n_sage_v8_dcos.pt"
+DCOS_CONF = 0.4
+DCOS_IMGSZ = 640
+
+# How often the open activity row is refreshed in the database (wall seconds).
+ACTIVITY_HEARTBEAT_SECONDS = 2.0
+
+ACTIVITY_OVERLAY_LABELS = {"walking": "walking", "standing": "standing", "sitting": "sitting",
+                           "lying": "lying down", "fallen": "lying after a fall alert",
+                           "not_in_view": "nobody in view", "unknown": "someone in view, pose unreadable"}
 
 # Same values as realtime_fall_detection.py (ALERT_WINDOW, ALERT_MIN_HITS,
 # ALERT_HOLD_SECONDS, HISTORY_CAP). Read from that module when it loads;
@@ -208,8 +223,10 @@ class EventTracker:
 class SagePipeline:
     """The existing S.A.G.E. models, loaded once and run frame by frame."""
 
-    def __init__(self, use_lstm=True, use_objects=True, object_model=None,
-                 object_conf=0.25, object_imgsz=320, use_gait=True):
+    def __init__(self, use_lstm=False, use_objects=True, object_model=None,
+                 object_conf=DCOS_CONF, object_imgsz=DCOS_IMGSZ, use_gait=True):
+        # use_lstm defaults to False: on the team's clips the LSTM raised fall
+        # alerts on sitting down, bending and lying down slowly (see the README).
         self.use_lstm, self.use_objects, self.use_gait = use_lstm, use_objects, use_gait
         self.object_model, self.object_conf, self.object_imgsz = object_model, object_conf, object_imgsz
         self.rt = None
@@ -232,7 +249,10 @@ class SagePipeline:
         self.rt, self.pu = rt, pipeline_utils
         self.pose = rt._make_detector()
         self.lstm = rt._load_lstm(self.use_lstm)
-        model = Path(self.object_model) if self.object_model else rt.DEFAULT_OBJECT_MODEL_PATH
+        if self.object_model:
+            model = Path(self.object_model)
+        else:
+            model = DCOS_MODEL_PATH if DCOS_MODEL_PATH.is_file() else rt.DEFAULT_OBJECT_MODEL_PATH
         self.object_model = model
         self.objects = rt._load_object_detector(self.use_objects, model, self.object_conf, self.object_imgsz)
         if self.use_gait:
@@ -350,29 +370,61 @@ class SagePipeline:
 
 
 class VideoProcessingService:
-    """Runs the pipeline over a looping video in one background thread."""
+    """Runs the pipeline in one background thread, over looping video files or a camera.
 
-    def __init__(self, video_path, db_path, pipeline, patient_external_id=None,
-                 max_width=960, jpeg_quality=75, pace_to_video=True):
-        self.video_path = Path(video_path)
+    video_path: one clip or a list of clips (a playlist). Each clip is a fresh
+                session; after the last one the playlist starts again.
+    camera:     a camera index (0 = the first webcam) instead of clips. Frames
+                are processed as they arrive, with wall-clock timestamps.
+    person_check: when object detection is running, a pose only counts if a
+                YOLO person box backs it (see activity.py). This removes ghost
+                skeletons on furniture, both from the activity log and from the
+                fall alert. Off by default here so the alert stays exactly the
+                realtime script's; manage.py demo turns it on.
+    """
+
+    def __init__(self, video_path=None, db_path=None, pipeline=None, patient_external_id=None,
+                 max_width=960, jpeg_quality=75, pace_to_video=True, camera=None, person_check=False):
+        if camera is None and video_path is None:
+            raise ValueError("give a video file (or a list of them) or a camera index")
+        self.camera = camera
+        if camera is None:
+            clips = video_path if isinstance(video_path, (list, tuple)) else [video_path]
+            self.playlist = [Path(p) for p in clips]
+        else:
+            self.playlist = []
+        self.video_path = self.playlist[0] if self.playlist else None
         self.db_path = db_path
         self.pipeline = pipeline
         self.patient_external_id = patient_external_id
         self.max_width, self.jpeg_quality, self.pace_to_video = max_width, jpeg_quality, pace_to_video
+        self.person_check = person_check
+        self.activity = ActivityTracker()
+        self._patient_id = None
+        self._activity_row = None
+        self._activity_touched = 0.0
+        self._down_since_alert = False   # a fall alert was sent and the person has not got up since
+        self._current_source = self._source_label(self.video_path)
         self._stop = threading.Event()
         self._thread = None
         self._lock = threading.Lock()
         self._frame_ready = threading.Condition()
         self._jpeg, self._frame_seq = None, 0
         self._state = {
-            "state": "stopped", "error": None, "video": self.video_path.name,
+            "state": "stopped", "error": None, "video": self._current_source,
+            "source_kind": "camera" if camera is not None else "video",
+            "playlist": [p.name for p in self.playlist],
             "started_at": None, "frames_processed": 0, "processing_fps": None, "video_fps": None,
             "frame_in_clip": 0, "frames_in_clip": None, "video_time": 0.0, "loop_number": 0,
             "posture": None, "fall_signal": False, "alarm_active": False, "fall_frames_in_window": 0,
             "people_in_view": 0, "objects": [], "components": {}, "events_logged": 0,
             "last_frame_ms": None, "alert_window": None, "alert_min_hits": None,
             "gait": {"running": False, "error": None},
+            "activity": None, "activity_seconds": 0.0, "pose_confirmed": None, "person_check": person_check,
         }
+
+    def _source_label(self, clip):
+        return f"camera {self.camera}" if self.camera is not None else Path(clip).name
 
     # --- lifecycle ---------------------------------------------------------------
 
@@ -418,6 +470,25 @@ class VideoProcessingService:
         with self._lock:
             self._state.update(values)
 
+    def _open(self, cv2, index):
+        """Open clip `index` of the playlist (or the camera). Returns (capture, rotation, fps, frames)."""
+        rotation = None
+        if self.camera is not None:
+            cap = cv2.VideoCapture(self.camera)
+            if not cap.isOpened():
+                raise RuntimeError(f"cannot open camera {self.camera}")
+        else:
+            clip = self.playlist[index]
+            cap = cv2.VideoCapture(str(clip))
+            if not cap.isOpened():
+                raise RuntimeError(f"cannot open video {clip}")
+            rotation = _clip_rotation(clip)
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+        if not 1 <= fps <= 240:
+            fps = 30.0
+        total = None if self.camera is not None else (int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) or None)
+        return cap, rotation, fps, total
+
     def _run(self):
         import cv2
         conn = None
@@ -430,51 +501,104 @@ class VideoProcessingService:
             self._set(components=self.pipeline.components, alert_window=settings["window"],
                       alert_min_hits=settings["min_hits"], gait=self.pipeline.gait_status)
             conn = queries.connect(self.db_path)
-            cap = cv2.VideoCapture(str(self.video_path))
-            if not cap.isOpened():
-                raise RuntimeError(f"cannot open video {self.video_path}")
-            fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-            if not 1 <= fps <= 240:
-                fps = 30.0
-            total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) or None
-            self._set(state="running", video_fps=round(fps, 2), frames_in_clip=total, loop_number=1)
+            closed = queries.close_open_activities(conn)   # left open by a run that did not stop cleanly
+            if closed:
+                live.notify()
+            if self.patient_external_id:
+                self._patient_id = queries.get_patient_id_by_external(conn, self.patient_external_id)
+            index = 0
+            cap, rotation, fps, total = self._open(cv2, index)
+            self._current_source = self._source_label(self.video_path)
+            self._set(state="running", video_fps=round(fps, 2), frames_in_clip=total, loop_number=1,
+                      video=self._current_source)
 
             self.pipeline.reset()
-            loop, frame_in_clip, stream_offset, processed = 1, 0, 0.0, 0
+            self.activity.reset()
+            loop, frame_in_clip, stream_offset, processed, read_failures = 1, 0, 0.0, 0, 0
             fps_ema, wall_start = None, time.monotonic()
             last_tick = wall_start
+            use_boxes = self.person_check and self.pipeline.components.get("object_detection")
             while not self._stop.is_set():
                 ok, frame = cap.read()
                 if not ok:
+                    if self.camera is not None:
+                        # A webcam can drop a frame now and then; give up only if it stops.
+                        read_failures += 1
+                        if read_failures > 100:
+                            raise RuntimeError(f"camera {self.camera} stopped sending frames")
+                        self._stop.wait(0.02)
+                        continue
                     if frame_in_clip == 0:
-                        raise RuntimeError(f"no frames could be read from {self.video_path.name}")
-                    # End of clip: start the next pass as a fresh session.
+                        raise RuntimeError(f"no frames could be read from {self.playlist[index].name}")
+                    # End of clip: the next clip (or the same one again) is a fresh session.
+                    self._end_activity(conn)
                     cap.release()
-                    cap = cv2.VideoCapture(str(self.video_path))
                     stream_offset += frame_in_clip / fps + 1.0
+                    index = (index + 1) % len(self.playlist)
+                    cap, rotation, fps, total = self._open(cv2, index)
+                    self._current_source = self._source_label(self.playlist[index])
                     loop, frame_in_clip = loop + 1, 0
                     self.pipeline.reset()
                     tracker.reset()
+                    self.activity.reset()
+                    self._down_since_alert = False
                     wall_start = time.monotonic()
-                    self._set(loop_number=loop)
+                    self._set(loop_number=loop, video=self._current_source, video_fps=round(fps, 2),
+                              frames_in_clip=total)
                     continue
+                read_failures = 0
+                if rotation is not None:
+                    frame = cv2.rotate(frame, rotation)
 
                 frame_in_clip += 1
-                video_time = (frame_in_clip - 1) / fps
+                if self.camera is not None:
+                    video_time = time.monotonic() - wall_start
+                else:
+                    video_time = (frame_in_clip - 1) / fps
                 t0 = time.monotonic()
                 res = self.pipeline.process(frame, stream_offset + video_time, frame_in_clip)
-                events = tracker.update(video_time, res["fall_now"], res["confidence"], res["posture"],
+
+                # What the person is doing (and whether the pose is a real person).
+                h, w = frame.shape[:2]
+                boxes = None
+                if use_boxes:
+                    boxes = [(o["bbox"][0] / w, o["bbox"][1] / h, o["bbox"][2] / w, o["bbox"][3] / h)
+                             for o in res["objects"] if o.get("class") == PERSON_CLASS]
+                changes = self.activity.update(video_time, res["posture"], res["landmarks"], res["visibility"],
+                                               boxes, tracker.alarm_active, aspect=w / h if h else 1.0)
+                fall_counts = res["fall_now"] and (self.activity.pose_trusted or not use_boxes)
+
+                if any(c["previous"] in ("fallen", "lying") and c["activity"] not in ("fallen", "lying", "unknown")
+                       for c in changes):
+                    self._down_since_alert = False   # they got up: the next alert is a new fall
+                events = tracker.update(video_time, fall_counts, res["confidence"], res["posture"],
                                         res["labels"], res["objects"], gait=res["gait"])
                 for event in events:
+                    if event["type"] in ("fall_alert", "possible_fall") and use_boxes:
+                        event["details"]["person_confirmed"] = True
+                    if event["type"] == "fall_alert":
+                        # The realtime debounce re-arms after its hold even while the person is
+                        # still down. A second alert for the same fall stays in the technical
+                        # log but is not sent to the caregiver again.
+                        event["details"]["repeat_of_same_fall"] = self._down_since_alert
+                        self._down_since_alert = True
                     self._store(conn, event, video_time, frame_in_clip, loop)
+                self._log_activity(conn, changes, video_time, frame_in_clip, loop)
 
                 now = time.monotonic()
                 if now > last_tick:
                     inst = 1.0 / (now - last_tick)
                     fps_ema = inst if fps_ema is None else 0.9 * fps_ema + 0.1 * inst
                 last_tick = now
-                self.pipeline.annotate(frame, res, tracker.alarm_active, fps_ema, tracker.hits, tracker.window)
-                self._publish(cv2, frame)
+                # Shrink first, then draw, so the overlay text stays readable on large frames.
+                view, drawn = frame, res
+                if w > self.max_width:
+                    scale = self.max_width / w
+                    view = cv2.resize(frame, (self.max_width, int(h * scale)))
+                    drawn = {**res, "objects": [{**o, "bbox": [v * scale for v in o["bbox"]]} for o in res["objects"]]}
+                self.pipeline.annotate(view, drawn, tracker.alarm_active, fps_ema, tracker.hits, tracker.window)
+                self._draw_activity(cv2, view, res, use_boxes)
+                self._publish(cv2, view)
                 processed += 1
                 people = [o for o in res["objects"] if o.get("class") == PERSON_CLASS]
                 self._set(frames_processed=processed, processing_fps=round(fps_ema, 2) if fps_ema else None,
@@ -485,9 +609,11 @@ class VideoProcessingService:
                           objects=[{"class": o["class"], "confidence": round(o["confidence"], 2)}
                                    for o in sorted(res["objects"], key=lambda o: -o["confidence"])[:8]],
                           gait=self.pipeline.gait_status,
+                          activity=self.activity.activity, activity_seconds=round(self.activity.seconds, 1),
+                          pose_confirmed=(self.activity.pose_trusted if use_boxes else None),
                           last_frame_ms=round((now - t0) * 1000, 1))
 
-                if self.pace_to_video:
+                if self.pace_to_video and self.camera is None:
                     # Never run ahead of the clip's own speed.
                     ahead = (frame_in_clip / fps) - (time.monotonic() - wall_start)
                     if ahead > 0:
@@ -496,6 +622,11 @@ class VideoProcessingService:
             self._set(state="error", error=f"{type(exc).__name__}: {exc}")
             return
         finally:
+            if conn is not None:
+                try:
+                    self._end_activity(conn)
+                except Exception:
+                    pass
             if cap is not None:
                 cap.release()
             if conn is not None:
@@ -507,6 +638,42 @@ class VideoProcessingService:
             with self._frame_ready:
                 self._frame_ready.notify_all()
         self._set(state="stopped")
+
+    # --- activity log -------------------------------------------------------------------
+
+    def _log_activity(self, conn, changes, video_time, frame_no, loop):
+        """Write each new stretch of activity; refresh the open one now and then."""
+        for change in changes:
+            if self._activity_row is not None:
+                queries.end_activity(conn, self._activity_row, change["previous_seconds"])
+            details = {"video_time": round(change["started"], 2), "frame": frame_no, "loop": loop}
+            self._activity_row = queries.start_activity(conn, self._patient_id, change["activity"],
+                                                        self._current_source,
+                                                        details_json=json.dumps(details, sort_keys=True))
+            self._activity_touched = time.monotonic()
+            live.notify()
+        if self._activity_row is not None and time.monotonic() - self._activity_touched >= ACTIVITY_HEARTBEAT_SECONDS:
+            queries.touch_activity(conn, self._activity_row, self.activity.seconds)
+            self._activity_touched = time.monotonic()
+
+    def _end_activity(self, conn):
+        if self._activity_row is not None:
+            queries.end_activity(conn, self._activity_row, self.activity.seconds)
+            self._activity_row = None
+            live.notify()
+
+    def _draw_activity(self, cv2, frame, res, use_boxes):
+        """The activity line of the overlay (under the pipeline's own lines)."""
+        activity = self.activity.activity
+        if activity is None:
+            return
+        white, amber = (255, 255, 255), (0, 165, 255)
+        label = ACTIVITY_OVERLAY_LABELS.get(activity, activity)
+        cv2.putText(frame, f"Activity: {label} ({self.activity.seconds:.0f}s)", (12, 168),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, white, 1, cv2.LINE_AA)
+        if use_boxes and res["landmarks"] and not self.activity.pose_trusted:
+            cv2.putText(frame, "pose ignored: no person box", (12, 194),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.55, amber, 1, cv2.LINE_AA)
 
     def _publish(self, cv2, frame):
         h, w = frame.shape[:2]
@@ -522,22 +689,35 @@ class VideoProcessingService:
 
     def _store(self, conn, event, video_time, frame_no, loop):
         queries.insert_pipeline_event(conn, {
-            "type": event["type"], "confidence": event["confidence"], "source": self.video_path.name,
+            "type": event["type"], "confidence": event["confidence"], "source": self._current_source,
             "video_time": round(video_time, 2), "frame": frame_no, "loop_number": loop,
             "details_json": json.dumps(event["details"], sort_keys=True)})
         with self._lock:
             self._state["events_logged"] += 1
-        if event["type"] == "fall_alert" and self.patient_external_id:
+        if (event["type"] == "fall_alert" and self.patient_external_id
+                and not event["details"].get("repeat_of_same_fall")):
             # Confirmed alerts also go where the caregiver pages read them,
             # through the same data-source layer the live API uses.
             record = {"event_id": f"live-{self._state['started_at']}-{loop}-{frame_no}",
                       "patient": self.patient_external_id, "timestamp": _now_iso(), "type": "fall",
                       "confidence": max(0.0, min(1.0, event["confidence"] or 0.0)),
-                      "source": f"live:{self.video_path.name}",
+                      "source": f"live:{self._current_source}",
                       "details": {**event["details"], "video_time": round(video_time, 2),
                                   "frame": frame_no, "loop": loop}}
             ingest(conn, PipelineSource(json.dumps(record).encode("utf-8")))
         live.notify()
+
+
+def _clip_rotation(clip):
+    """The eye-verified rotation for a team clip (src/detection/footage_rotation.py), or None."""
+    try:
+        import sys
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from src.detection import footage_rotation
+        return footage_rotation.get_rotation(Path(clip))
+    except Exception:
+        return None
 
 
 # --- one service per server process ---------------------------------------------------------

@@ -10,7 +10,8 @@ import pytest
 from conftest import DASHBOARD_DIR, fall, load, payload, ago
 from sage_dashboard import queries
 
-EXPECTED_TABLES = {"patients", "users", "login_failures", "imports", "events", "data_version", "pipeline_log"}
+EXPECTED_TABLES = {"patients", "users", "login_failures", "imports", "events", "data_version", "pipeline_log",
+                   "activity_log"}
 
 
 def test_schema_applies_to_empty_database(tmp_path):
@@ -23,7 +24,8 @@ def test_schema_applies_to_empty_database(tmp_path):
     indexes = set(queries.list_indexes(conn))
     assert {"idx_events_patient_time", "idx_events_patient_type_time",
             "idx_events_patient_sev_time", "idx_events_patient_checked",
-            "idx_pipeline_log_time", "idx_pipeline_log_type"} <= indexes
+            "idx_pipeline_log_time", "idx_pipeline_log_type",
+            "idx_activity_patient_time", "idx_activity_open"} <= indexes
     conn.close()
 
 
@@ -127,5 +129,24 @@ def test_init_db_upgrades_a_version_2_database_without_losing_data(tmp_path):
         queries.connect(old)  # the app asks for init-db instead of failing later
     queries.create_database(old)
     conn = queries.connect(old)
-    assert "pipeline_log" in queries.list_tables(conn)
+    assert {"pipeline_log", "activity_log"} <= set(queries.list_tables(conn))
+    conn.close()
+
+
+def test_init_db_upgrades_a_version_3_database_without_losing_data(tmp_path):
+    """Databases set up for the first live demo gain activity_log on init-db; events are kept."""
+    old = tmp_path / "v3.sqlite3"
+    schema = (DASHBOARD_DIR / "schema.sql").read_text(encoding="utf-8")
+    v3_schema = schema[:schema.index("-- What the person is doing")] + "PRAGMA user_version = 3;"
+    raw = sqlite3.connect(old)
+    raw.executescript(v3_schema)
+    raw.execute("INSERT INTO pipeline_log (occurred_at, type, source) VALUES ('2026-11-01T10:00:00Z', 'person_detected', 'x.mp4')")
+    raw.commit()
+    raw.close()
+    with pytest.raises(queries.DatabaseNotReady):
+        queries.connect(old)
+    queries.create_database(old)
+    conn = queries.connect(old)
+    assert "activity_log" in queries.list_tables(conn)
+    assert queries.pipeline_event_counts(conn) == {"person_detected": 1}
     conn.close()

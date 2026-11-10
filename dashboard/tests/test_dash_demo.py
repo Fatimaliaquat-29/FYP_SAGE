@@ -609,7 +609,11 @@ def test_demo_command_rejects_missing_video(db_path, capsys):
 
 # --- the real models (slow) ------------------------------------------------------------------
 
-REAL_CLIP = REPO_ROOT / "test_footage" / "Hussain Testing 7-30-26" / "Moving_in_out_frame_withFall.MOV"
+# A clip with a fall the default pipeline (heuristic + person check) alerts on; the
+# footage is not in git, so the first copy found is used.
+REAL_CLIP = next((c for c in (REPO_ROOT / "test_footage" / "Hussain Testing 8-2-26" / "Fall_backward_2.MOV",
+                              REPO_ROOT / "Testing" / "Hussain Testing 8-2-26" / "Fall_backward_2.MOV")
+                  if c.is_file()), REPO_ROOT / "test_footage" / "Hussain Testing 8-2-26" / "Fall_backward_2.MOV")
 
 
 @pytest.mark.models
@@ -617,7 +621,7 @@ REAL_CLIP = REPO_ROOT / "test_footage" / "Hussain Testing 7-30-26" / "Moving_in_
 def test_real_pipeline_end_to_end(db_path, with_patient):
     pipeline = demo_service.SagePipeline()
     svc = VideoProcessingService(video_path=REAL_CLIP, db_path=db_path, pipeline=pipeline,
-                                 patient_external_id="P001", pace_to_video=False)
+                                 patient_external_id="P001", pace_to_video=False, person_check=True)
     svc.start()
     try:
         assert wait_until(lambda: svc.status()["state"] in ("running", "error"), timeout=400)
@@ -635,6 +639,11 @@ def test_real_pipeline_end_to_end(db_path, with_patient):
         conn.close()
         assert counts.get("person_detected", 0) >= 1
         assert counts.get("fall_alert", 0) >= 1, counts   # this clip contains a fall
+        conn = queries.connect(db_path)
+        activities = {r["activity"] for r in conn.execute("SELECT activity FROM activity_log")}
+        conn.close()
+        assert {"lying", "fallen"} & activities, activities
+        assert st["components"]["object_model"] == "yolov8n_sage_v8_dcos.pt" and not st["components"]["lstm"]
     finally:
         svc.stop()
 

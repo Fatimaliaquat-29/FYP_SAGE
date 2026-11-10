@@ -6,6 +6,10 @@
 
   var STATUS_MS = 1000, EVENTS_MS = 1500, MAX_ROWS = 300;
   var statusUrl = root.dataset.statusUrl, eventsUrl = root.dataset.eventsUrl, videoUrl = root.dataset.videoUrl;
+  var activitiesUrl = root.dataset.activitiesUrl, ACTIVITIES_MS = 2000;
+  var ACTIVITY_LABELS = { walking: "Walking", standing: "Standing", sitting: "Sitting", lying: "Lying down",
+                          fallen: "Lying down after a fall alert", not_in_view: "Nobody in view",
+                          unknown: "Someone in view, pose unreadable" };
   var video = document.getElementById("demo-video");
   var logBody = document.getElementById("demo-log-body");
   var logEmpty = document.getElementById("demo-log-empty");
@@ -89,6 +93,11 @@
     var t = s.video_time || 0;
     setField("video_clock", Math.floor(t / 60) + ":" + ("0" + (t % 60).toFixed(1)).slice(-4));
     setField("posture", s.posture || "–");
+    setField("activity_label", s.activity ? (ACTIVITY_LABELS[s.activity] || s.activity) : "–");
+    setField("activity_for", s.activity ? "for " + Math.round(s.activity_seconds || 0) + " s" : "");
+    setField("pose_confirmed_label", s.pose_confirmed == null ? (s.person_check ? "–" : "Not checked")
+             : (s.pose_confirmed ? "Yes" : "No (pose ignored)"));
+    setField("person_check_label", s.person_check ? "On" : "Off (every pose counts)");
     setField("fall_signal_label", s.posture ? yesNo(s.fall_signal, "Yes", "No") : "–");
     setField("alarm_label", s.posture ? yesNo(s.alarm_active, "ACTIVE", "Not active") : "–");
     var counts = s.counts || {};
@@ -171,6 +180,28 @@
     logEmpty.hidden = logBody.children.length > 0;
   }
 
+  /* --- activities: the latest stretches, re-drawn each time (durations grow) --- */
+  var activityBody = document.getElementById("demo-activity-body");
+  var activityEmpty = document.getElementById("demo-activity-empty");
+  function showActivities(list) {
+    activityBody.innerHTML = "";
+    list.forEach(function (a) {
+      var tr = document.createElement("tr");
+      tr.dataset.activity = a.activity;
+      var secs = a.seconds < 60 ? a.seconds.toFixed(0) + " s"
+        : Math.floor(a.seconds / 60) + " min " + Math.round(a.seconds % 60) + " s";
+      [["Started", a.started], ["Activity", a.label], ["How long", a.ended ? secs : secs + " (still going on)"],
+       ["Source", a.source]].forEach(function (c) {
+        var td = document.createElement("td");
+        td.dataset.label = c[0];
+        td.textContent = c[1];
+        tr.appendChild(td);
+      });
+      activityBody.appendChild(tr);
+    });
+    activityEmpty.hidden = list.length > 0;
+  }
+
   /* --- polling ---------------------------------------------------------------- */
   function get(url) {
     return fetch(url, { headers: { "X-Live-Refresh": "1" }, credentials: "same-origin" }).then(function (r) {
@@ -196,7 +227,14 @@
       .catch(function () {}).then(function () { if (!stopped) setTimeout(pollEvents, EVENTS_MS); });
   }
 
+  function pollActivities() {
+    if (stopped) return;
+    get(activitiesUrl + "?limit=40").then(function (d) { showActivities(d.activities || []); })
+      .catch(function () {}).then(function () { if (!stopped) setTimeout(pollActivities, ACTIVITIES_MS); });
+  }
+
   select(initial, false);
   pollStatus();
   pollEvents();
+  pollActivities();
 })();
