@@ -23,10 +23,14 @@ landmarks, with the same window, cadence and calibration length. It is a
 separate signal: it never feeds the fall alert, and an error in it never
 stops fall detection.
 
-The dashboard never controls this thread. Pages only read from it: the
-latest annotated frame (kept in memory, never written to disk), a status
-snapshot, and the events it stored in the database. Opening, refreshing,
-switching tabs or closing pages does not start, pause or restart it.
+With `manage.py demo` the models load when the server starts, and nothing
+is processed until a manager presses Start on the realtime view (the
+webcam is not even opened until then). Stop ends processing and keeps the
+models loaded, so Start again begins at once. Apart from those two buttons,
+pages only read from the service: the latest annotated frame (kept in
+memory, never written to disk), a status snapshot, and the events it
+stored in the database. Opening, refreshing, switching tabs or closing
+pages does not start, pause or restart it.
 
 Timing: every frame of the clip is processed, using the clip's own
 timestamps, so the heuristic and LSTM see exactly what the offline
@@ -247,6 +251,10 @@ class SagePipeline:
         import realtime_fall_detection as rt
         from src.posture import pipeline_utils
         self.rt, self.pu = rt, pipeline_utils
+        # Knee-level rule (benchmarks/posture_review/REPORT.md): on the 64 labelled team clips it took
+        # "sitting shown as standing" from 610 to 211 frames with fall detection unchanged. It is off by
+        # default in pipeline_utils so offline evaluations and LSTM training data are not affected.
+        pipeline_utils.ENABLE_KNEE_LEVEL_RULE = True
         self.pose = rt._make_detector()
         self.lstm = rt._load_lstm(self.use_lstm)
         if self.object_model:
@@ -381,10 +389,17 @@ class VideoProcessingService:
                 skeletons on furniture, both from the activity log and from the
                 fall alert. Off by default here so the alert stays exactly the
                 realtime script's; manage.py demo turns it on.
+    loop_playlist: start the playlist again after its last clip (the default).
+                When False, processing ends after the last clip ("finished") and
+                start() plays it again from the first clip.
+
+    preload() loads the models without processing anything; start() begins
+    processing; stop(close=False) ends it but keeps the models loaded.
     """
 
     def __init__(self, video_path=None, db_path=None, pipeline=None, patient_external_id=None,
-                 max_width=960, jpeg_quality=75, pace_to_video=True, camera=None, person_check=False):
+                 max_width=960, jpeg_quality=75, pace_to_video=True, camera=None, person_check=False,
+                 loop_playlist=True):
         if camera is None and video_path is None:
             raise ValueError("give a video file (or a list of them) or a camera index")
         self.camera = camera
@@ -399,6 +414,12 @@ class VideoProcessingService:
         self.patient_external_id = patient_external_id
         self.max_width, self.jpeg_quality, self.pace_to_video = max_width, jpeg_quality, pace_to_video
         self.person_check = person_check
+        self.loop_playlist = loop_playlist
+        self._loaded = False
+        self._load_lock = threading.Lock()
+        self._preload_thread = None
+        self._close_on_exit = False      # set by stop(close=True): the worker closes the models on its way out
+        self._last_stream_t = -1.0       # pose tracking needs ever-rising timestamps, also across runs
         self.activity = ActivityTracker()
         self._patient_id = None
         self._activity_row = None
@@ -421,6 +442,7 @@ class VideoProcessingService:
             "last_frame_ms": None, "alert_window": None, "alert_min_hits": None,
             "gait": {"running": False, "error": None},
             "activity": None, "activity_seconds": 0.0, "pose_confirmed": None, "person_check": person_check,
+            "loop_playlist": loop_playlist, "clip_index": 0, "runs": 0, "start_requested": False,
         }
 
     def _source_label(self, clip):
@@ -428,21 +450,73 @@ class VideoProcessingService:
 
     # --- lifecycle ---------------------------------------------------------------
 
+    def preload(self):
+        """Load the models in the background, then wait ("ready") for start()."""
+        with self._lock:
+            if self._loaded or (self._preload_thread is not None and self._preload_thread.is_alive()):
+                return False
+            self._state.update(state="loading", error=None)
+            self._preload_thread = threading.Thread(target=self._preload, name="sage-model-loading", daemon=True)
+            self._preload_thread.start()
+            return True
+
+    def _preload(self):
+        try:
+            self._ensure_loaded()
+        except Exception as exc:
+            self._set(state="error", error=f"{type(exc).__name__}: {exc}")
+            return
+        with self._lock:
+            # If Start was pressed while loading, the worker reports from here on.
+            if self._state["state"] == "loading" and not self.is_running:
+                self._state["state"] = "ready"
+
+    def _ensure_loaded(self):
+        """Load the models once; later runs reuse them. Safe to call from two threads."""
+        with self._load_lock:
+            if self._loaded:
+                return
+            self._set(state="loading", error=None)
+            self.pipeline.load()
+            self._loaded = True
+            settings = self.pipeline.alert_settings
+            self._set(components=self.pipeline.components, alert_window=settings["window"],
+                      alert_min_hits=settings["min_hits"], gait=self.pipeline.gait_status)
+
     def start(self):
         with self._lock:
             if self._thread is not None and self._thread.is_alive():
                 return False
             self._stop.clear()
+            self._close_on_exit = False
+            # Report the press at once, so a reader never sees the last run's "finished".
+            self._state.update(state="starting", start_requested=True, runs=self._state["runs"] + 1)
             self._thread = threading.Thread(target=self._run, name="sage-video-processing", daemon=True)
             self._thread.start()
             return True
 
-    def stop(self, timeout=10):
+    def stop(self, timeout=10, close=True):
+        """End processing. close=True also closes the models (server shutdown);
+        close=False keeps them loaded so start() begins again at once."""
+        self._close_on_exit = close
         self._stop.set()
         with self._frame_ready:
             self._frame_ready.notify_all()
         if self._thread is not None:
             self._thread.join(timeout)
+        if close:
+            if self._preload_thread is not None:
+                self._preload_thread.join(timeout)
+            with self._load_lock:
+                if self._loaded and not self.is_running:
+                    self._close_pipeline()
+
+    def _close_pipeline(self):
+        self._loaded = False
+        try:
+            self.pipeline.close()
+        except Exception:
+            pass
 
     @property
     def is_running(self):
@@ -453,7 +527,7 @@ class VideoProcessingService:
     def status(self):
         with self._lock:
             snapshot = json.loads(json.dumps(self._state))
-        if snapshot["state"] == "running" and not self.is_running:
+        if snapshot["state"] in ("running", "starting") and not self.is_running:
             snapshot["state"] = "stopped"
         return snapshot
 
@@ -493,13 +567,18 @@ class VideoProcessingService:
         import cv2
         conn = None
         cap = None
+        finished = False
         try:
-            self._set(state="loading", error=None, started_at=_now_iso())
-            self.pipeline.load()
+            # A fresh run: its own start time (part of each caregiver alert's id) and counters.
+            with self._lock:
+                self._state.update(error=None, started_at=_now_iso(), frames_processed=0, processing_fps=None, frame_in_clip=0, video_time=0.0,
+                                   loop_number=0, clip_index=0, posture=None, fall_signal=False,
+                                   alarm_active=False, fall_frames_in_window=0, people_in_view=0, objects=[],
+                                   activity=None, activity_seconds=0.0, pose_confirmed=None, last_frame_ms=None)
+            self._ensure_loaded()
             settings = self.pipeline.alert_settings
             tracker = EventTracker(settings["window"], settings["min_hits"], settings["hold"])
-            self._set(components=self.pipeline.components, alert_window=settings["window"],
-                      alert_min_hits=settings["min_hits"], gait=self.pipeline.gait_status)
+            self._down_since_alert = False
             conn = queries.connect(self.db_path)
             closed = queries.close_open_activities(conn)   # left open by a run that did not stop cleanly
             if closed:
@@ -510,11 +589,12 @@ class VideoProcessingService:
             cap, rotation, fps, total = self._open(cv2, index)
             self._current_source = self._source_label(self.video_path)
             self._set(state="running", video_fps=round(fps, 2), frames_in_clip=total, loop_number=1,
-                      video=self._current_source)
+                      video=self._current_source, clip_index=0, start_requested=False)
 
             self.pipeline.reset()
             self.activity.reset()
-            loop, frame_in_clip, stream_offset, processed, read_failures = 1, 0, 0.0, 0, 0
+            stream_offset = self._last_stream_t + 1.0 if self._last_stream_t >= 0 else 0.0
+            loop, frame_in_clip, processed, read_failures = 1, 0, 0, 0
             fps_ema, wall_start = None, time.monotonic()
             last_tick = wall_start
             use_boxes = self.person_check and self.pipeline.components.get("object_detection")
@@ -533,6 +613,10 @@ class VideoProcessingService:
                     # End of clip: the next clip (or the same one again) is a fresh session.
                     self._end_activity(conn)
                     cap.release()
+                    cap = None
+                    if not self.loop_playlist and index == len(self.playlist) - 1:
+                        finished = True   # played once through; Start plays it again
+                        break
                     stream_offset += frame_in_clip / fps + 1.0
                     index = (index + 1) % len(self.playlist)
                     cap, rotation, fps, total = self._open(cv2, index)
@@ -544,7 +628,7 @@ class VideoProcessingService:
                     self._down_since_alert = False
                     wall_start = time.monotonic()
                     self._set(loop_number=loop, video=self._current_source, video_fps=round(fps, 2),
-                              frames_in_clip=total)
+                              frames_in_clip=total, clip_index=index)
                     continue
                 read_failures = 0
                 if rotation is not None:
@@ -556,7 +640,8 @@ class VideoProcessingService:
                 else:
                     video_time = (frame_in_clip - 1) / fps
                 t0 = time.monotonic()
-                res = self.pipeline.process(frame, stream_offset + video_time, frame_in_clip)
+                self._last_stream_t = stream_offset + video_time
+                res = self.pipeline.process(frame, self._last_stream_t, frame_in_clip)
 
                 # What the person is doing (and whether the pose is a real person).
                 h, w = frame.shape[:2]
@@ -596,6 +681,10 @@ class VideoProcessingService:
                     scale = self.max_width / w
                     view = cv2.resize(frame, (self.max_width, int(h * scale)))
                     drawn = {**res, "objects": [{**o, "bbox": [v * scale for v in o["bbox"]]} for o in res["objects"]]}
+                if use_boxes and res["landmarks"] and not self.activity.pose_trusted:
+                    # A skeleton with no person in it (MediaPipe on a sofa or chair after the person
+                    # left): it is already ignored for activities and alerts, so do not draw it either.
+                    drawn = {**drawn, "landmarks": [], "visibility": [], "posture": "Unknown", "fall_now": False}
                 self.pipeline.annotate(view, drawn, tracker.alarm_active, fps_ema, tracker.hits, tracker.window)
                 self._draw_activity(cv2, view, res, use_boxes)
                 self._publish(cv2, view)
@@ -619,7 +708,7 @@ class VideoProcessingService:
                     if ahead > 0:
                         self._stop.wait(ahead)
         except Exception as exc:  # report it on the status page instead of dying silently
-            self._set(state="error", error=f"{type(exc).__name__}: {exc}")
+            self._set(state="error", error=f"{type(exc).__name__}: {exc}", start_requested=False)
             return
         finally:
             if conn is not None:
@@ -628,16 +717,16 @@ class VideoProcessingService:
                 except Exception:
                     pass
             if cap is not None:
-                cap.release()
+                cap.release()   # also switches the webcam off
             if conn is not None:
                 conn.close()
-            try:
-                self.pipeline.close()
-            except Exception:
-                pass
+            if self._close_on_exit:
+                with self._load_lock:
+                    if self._loaded:
+                        self._close_pipeline()
             with self._frame_ready:
                 self._frame_ready.notify_all()
-        self._set(state="stopped")
+        self._set(state="finished" if finished else "stopped", start_requested=False)
 
     # --- activity log -------------------------------------------------------------------
 
@@ -733,6 +822,21 @@ def start_service(**kwargs):
         if _service is None or not _service.is_running:
             _service = VideoProcessingService(**kwargs)
             _service.start()
+        return _service
+
+
+def create_service(autostart=False, **kwargs):
+    """Set up the single processing service. With autostart=False (manage.py demo's
+    default) the models load now and processing waits for Start on the realtime view."""
+    global _service
+    with _service_lock:
+        if _service is not None:
+            _service.stop()
+        _service = VideoProcessingService(**kwargs)
+        if autostart:
+            _service.start()
+        else:
+            _service.preload()
         return _service
 
 

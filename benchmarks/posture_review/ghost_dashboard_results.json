@@ -1,0 +1,92 @@
+{
+ "clips": {
+  "EMPTY_Bedroom_Empty": {
+   "frames": 854,
+   "skeleton_frames": 0,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 0,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 0,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 854
+   }
+  },
+  "EMPTY_empty_ground_mahaRoom": {
+   "frames": 1012,
+   "skeleton_frames": 26,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 295,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 2,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 1012
+   }
+  },
+  "EMPTY_TV_Lounge_1_Empty": {
+   "frames": 826,
+   "skeleton_frames": 22,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 224,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 3,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 826
+   }
+  },
+  "EMPTY_TV_Lounge_2_Empty": {
+   "frames": 497,
+   "skeleton_frames": 0,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 0,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 0,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 497
+   }
+  },
+  "EMPTY_WhatsApp_Video_2026-07-31_at_5.49.30_PM": {
+   "frames": 569,
+   "skeleton_frames": 92,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 0,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 0,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 569
+   }
+  },
+  "EMPTY_WhatsApp_Video_2026-07-31_at_7.44.22_PM": {
+   "frames": 343,
+   "skeleton_frames": 0,
+   "person_box_frames": 0,
+   "skeleton_drawn_with_check": 0,
+   "fall_frames": 0,
+   "fall_frames_counted_with_check": 0,
+   "alerts_without_check": 0,
+   "alerts_with_check": 0,
+   "activities": {
+    "not_in_view": 343
+   }
+  }
+ },
+ "total": {
+  "frames": 4101,
+  "skeleton_frames": 140,
+  "person_box_frames": 0,
+  "skeleton_drawn_with_check": 0,
+  "fall_frames": 519,
+  "fall_frames_counted_with_check": 0,
+  "alerts_without_check": 5,
+  "alerts_with_check": 0
+ }
+}

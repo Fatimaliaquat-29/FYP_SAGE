@@ -379,8 +379,22 @@ pre { background: var(--surface-2); padding: 1rem; border-radius: 8px; font-size
 }
 .demo-state[data-state="running"] { color: var(--accent-strong); }
 .demo-state[data-state="running"] .live-dot { background: currentColor; }
-.demo-state[data-state="loading"] { color: var(--medium); background: var(--medium-bg); }
-.demo-state[data-state="error"], .demo-state[data-state="stopped"], .demo-state[data-state="not_started"] { color: var(--high); background: var(--high-bg); }
+.demo-state[data-state="loading"], .demo-state[data-state="starting"] { color: var(--medium); background: var(--medium-bg); }
+.demo-state[data-state="error"], .demo-state[data-state="not_started"] { color: var(--high); background: var(--high-bg); }
+.demo-state[data-state="ready"], .demo-state[data-state="stopped"], .demo-state[data-state="finished"] { color: var(--muted); }
+
+/* Start / Stop bar of the realtime view */
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0 0 1rem; }
+.demo-controls-text { flex: 1 1 18rem; min-width: 0; }
+.demo-controls-hint { margin: 0; font-weight: 600; }
+.demo-playlist { margin: 0.5rem 0 0; padding-left: 1.5rem; color: var(--muted); }
+.demo-playlist li { overflow-wrap: anywhere; }
+.demo-playlist li[aria-current="true"] { color: var(--text); font-weight: 600; }
+.demo-playlist li[aria-current="true"]::after { content: " 90  playing now"; color: var(--accent-strong); font-weight: 600; }
+.demo-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.demo-buttons .button { min-width: 8rem; }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.button:disabled:hover { background: var(--accent); border-color: var(--accent); }
 .demo .lead { margin-top: 0.75rem; }
 
 .demo-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 1rem 0 var(--gap); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }

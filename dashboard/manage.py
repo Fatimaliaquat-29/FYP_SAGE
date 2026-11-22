@@ -10,6 +10,7 @@
     python dashboard/manage.py new-api-key           make a new key for the pipeline
     python dashboard/manage.py run [--host H] [--port P]    start the dashboard
     python dashboard/manage.py demo [--video FILE]   start the dashboard AND live video processing
+                                                     (processing begins when you press Start on /demo)
 
 Add --db PATH before the command to use a different database file.
 """
@@ -29,14 +30,15 @@ from sage_dashboard.sources import JsonFileSource, ingest  # noqa: E402
 
 SAMPLE_FILE = DASHBOARD_DIR / "sample_data" / "sample_events.json"
 REPO_DIR = DASHBOARD_DIR.parent
-# Played in turn when no --video or --camera is given: walking and standing,
-# getting up and sitting, then a fall onto the sofa. The first clip of each
-# group that exists on this computer is used (footage is not in git).
+# Played in turn when no --video or --camera is given: getting up and sitting,
+# a fall with part of the body hidden, then Hammad walking and standing.
+# The first clip of each group that exists on this computer is used (footage is not in git).
 DEFAULT_DEMO_PLAYLIST = [
-    [REPO_DIR / "yolo_testing" / "Reserved" / "With people" / "TV_Lounge_1_Sit.mov"],
     [REPO_DIR / "Testing" / "Hussain Testing 7-30-26" / "Sit_Stand_AnklesInvisible.MOV",
      REPO_DIR / "test_footage" / "Hussain Testing 7-30-26" / "Sit_Stand_AnklesInvisible.MOV"],
-    [REPO_DIR / "yolo_testing" / "Reserved" / "With people" / "TV_Lounge_1_Fall.mov"],
+    [REPO_DIR / "Testing" / "Sanawar Testing 7-25-26" / "Occluded_fall.mp4",
+     REPO_DIR / "test_footage" / "Sanawar Testing 7-25-26" / "Occluded_fall.mp4"],
+    [REPO_DIR / "yolo_testing" / "held_out" / "Hammad Clips" / "Standing_Walking_HM.mp4"],
 ]
 # Kept for older notes and scripts that name it.
 DEFAULT_DEMO_VIDEO = REPO_DIR / "test_footage" / "Hussain Testing 7-30-26" / "Moving_in_out_frame_withFall.MOV"
@@ -234,12 +236,16 @@ def cmd_demo(args):
     from sage_dashboard.demo_service import SagePipeline
     pipeline = SagePipeline(use_lstm=args.lstm and not args.no_lstm, use_objects=not args.no_objects,
                             object_model=args.object_model, use_gait=not args.no_gait)
-    demo_service.start_service(video_path=clips or None, camera=args.camera, db_path=args.db,
-                               pipeline=pipeline, patient_external_id=args.patient,
-                               person_check=not args.no_person_check)
+    demo_service.create_service(autostart=args.autostart, video_path=clips or None, camera=args.camera,
+                                db_path=args.db, pipeline=pipeline, patient_external_id=args.patient,
+                                person_check=not args.no_person_check, loop_playlist=args.loop)
     what = f"camera {args.camera}" if args.camera is not None else ", ".join(c.name for c in clips)
-    print(f"Processing {what} in the background (models are loading; this can take a minute).")
     host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
+    if args.autostart:
+        print(f"Processing {what} in the background (models are loading; this can take a minute).")
+    else:
+        print(f"Loading the models. Nothing is processed until you press Start on the realtime view.\n"
+              f"Source: {what}{' (played once; Play again replays them)' if clips and not args.loop else ''}")
     print(f"Caregiver pages: http://{host}:{args.port}/   Realtime view (managers only): http://{host}:{args.port}/demo")
     app = create_app({"DATABASE": args.db})
     try:
@@ -277,7 +283,11 @@ def build_parser():
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("demo", help="start the dashboard with live video processing")
     p.add_argument("--video", nargs="+", metavar="FILE",
-                   help="local video file(s) to play in turn, looping (default: three clips from the team's footage)")
+                   help="local video file(s) to play in turn (default: three fall clips from the team's footage)")
+    p.add_argument("--autostart", action="store_true",
+                   help="start processing straight away instead of waiting for Start on the realtime view")
+    p.add_argument("--loop", action="store_true",
+                   help="play the clips again and again instead of once per press of Start")
     p.add_argument("--camera", type=int, default=None, metavar="INDEX",
                    help="use a webcam instead of video files (0 = the first camera)")
     p.add_argument("--patient", default="P001", help="person the fall alerts and activities are about (default P001, the sample person)")

@@ -1,4 +1,4 @@
-/* Live demo page. Only reads from the server; it never controls processing. */
+/* Live demo page. Apart from the Start and Stop buttons it only reads from the server. */
 (function () {
   "use strict";
   var root = document.getElementById("demo");
@@ -64,20 +64,89 @@
   function setField(name, value) {
     root.querySelectorAll('[data-field="' + name + '"]').forEach(function (el) { el.textContent = value; });
   }
-  var STATE_LABELS = { running: "Running", loading: "Loading models…", stopped: "Stopped",
-                       error: "Stopped (problem)", not_started: "Not started" };
+  var STATE_LABELS = { running: "Running", loading: "Loading models…", starting: "Starting…", ready: "Ready", stopped: "Stopped",
+                       finished: "Finished", error: "Stopped (problem)", not_started: "Not started" };
+
+  /* --- Start / Stop ---------------------------------------------------------- */
+  var controls = document.getElementById("demo-controls");
+  var startBtn = document.getElementById("demo-start"), stopBtn = document.getElementById("demo-stop");
+  var hintEl = document.getElementById("demo-hint"), playlistEl = document.getElementById("demo-playlist");
+  var busy = false, lastStatus = {};
+  function sourceText(s) {
+    if (s.source_kind === "camera") return s.video || "the camera";
+    var n = (s.playlist || []).length;
+    return n === 1 ? "the clip" : "the " + n + " clips";
+  }
+  function showControls(s) {
+    var state = s.state || "unknown";
+    controls.hidden = state === "not_started" || state === "unknown";
+    if (controls.hidden) return;
+    var running = state === "running", waiting = s.start_requested && !running;
+    var cam = s.source_kind === "camera";
+    startBtn.hidden = running;
+    stopBtn.hidden = !running;
+    startBtn.disabled = busy || waiting;
+    stopBtn.disabled = busy;
+    startBtn.textContent = (state === "finished" || state === "stopped") && !cam ? "Play again" : "Start";
+    var hint;
+    if (waiting) hint = "Starting… (as soon as the models have loaded)";
+    else if (state === "loading") hint = "Loading the models. You can press Start now; it begins as soon as they are ready.";
+    else if (state === "ready") hint = "Models loaded. Press Start to process " + sourceText(s) + ".";
+    else if (running) hint = cam ? "Processing " + (s.video || "the camera") + ". Press Stop to switch it off."
+                                 : "Processing " + (s.video || "") + ". Press Stop to end.";
+    else if (state === "finished") hint = "All " + ((s.playlist || []).length || "") + " clips have been played. Press Play again to watch them again.";
+    else if (state === "stopped") hint = cam ? "Stopped. The camera is off. Press Start to switch it on again."
+                                             : "Stopped. Press Play again to start from the first clip.";
+    else if (state === "error") hint = "Something went wrong (see below). Press Start to try again.";
+    else hint = "";
+    if (hintEl.textContent !== hint) hintEl.textContent = hint;
+    var clips = s.playlist || [];
+    playlistEl.hidden = cam || !clips.length;
+    if (playlistEl.dataset.names !== clips.join("|")) {
+      playlistEl.dataset.names = clips.join("|");
+      playlistEl.innerHTML = "";
+      clips.forEach(function (name) { var li = document.createElement("li"); li.textContent = name; playlistEl.appendChild(li); });
+    }
+    Array.prototype.forEach.call(playlistEl.children, function (li, i) {
+      li.setAttribute("aria-current", running && i === s.clip_index ? "true" : "false");
+    });
+  }
+  function control(url, btn) {
+    if (busy) return;
+    busy = true;
+    btn.setAttribute("aria-busy", "true");
+    showControls(lastStatus);
+    fetch(url, { method: "POST", credentials: "same-origin",
+                 headers: { "X-CSRF-Token": root.dataset.csrf, "Accept": "application/json" } })
+      .then(function (r) {
+        if (r.status === 401) { signedOut(); throw null; }
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          if (!r.ok) throw new Error(body.message || "The server said no (" + r.status + ").");
+          return body;
+        });
+      })
+      .then(function (s) { if (s && s.state) showStatus(s); })
+      .catch(function (err) { if (err) hintEl.textContent = err.message; })
+      .then(function () { busy = false; btn.removeAttribute("aria-busy"); showControls(lastStatus); });
+  }
+  startBtn.addEventListener("click", function () { control(root.dataset.startUrl, startBtn); });
+  stopBtn.addEventListener("click", function () { control(root.dataset.stopUrl, stopBtn); });
   function yesNo(v, yes, no) { return v ? yes : no; }
 
   function showStatus(s) {
     var state = s.state || "unknown";
+    // The Start/Stop replies have no event counts; keep the last ones shown.
+    if (s.counts === undefined) s = Object.assign({}, lastStatus, s);
+    lastStatus = s;
+    showControls(s);
     stateEl.dataset.state = state;
     setField("state_label", STATE_LABELS[state] || state);
     document.getElementById("demo-not-running").hidden = state !== "not_started";
     document.getElementById("demo-error").hidden = state !== "error";
     setField("error", s.error || "");
     var c = s.components || {};
-    var loaded = state === "running" || state === "loading";
-    setField("pose_label", c.pose ? "Running" : (state === "loading" ? "Loading…" : "Not running"));
+    var loaded = ["running", "loading", "ready", "stopped", "finished"].indexOf(state) >= 0;
+    setField("pose_label", c.pose ? (state === "running" ? "Running" : "Loaded") : (state === "loading" ? "Loading…" : "Not running"));
     setField("heuristic_label", c.heuristic ? (state === "running" ? "Running" : "Loaded") : (state === "loading" ? "Loading…" : "Not running"));
     setField("lstm_label", c.lstm ? "Loaded and running" : (loaded && c.pose ? "Not available (heuristic only)" : "–"));
     setField("objects_label", c.object_detection ? "Running (" + c.object_model + ")" : (loaded && c.pose ? "Not available" : "–"));

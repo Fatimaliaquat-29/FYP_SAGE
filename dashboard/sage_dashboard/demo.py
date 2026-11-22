@@ -5,10 +5,11 @@ skeleton, object boxes, fall signal, activity). It is for testing and for
 showing the system working, so only managers (role "admin") can open it.
 Caregivers never see video: they see the activity and alert pages instead.
 
-Every endpoint only READS from the background service (demo_service.py)
-and the database; none of them can start, pause or restart processing.
-The data endpoints live under /live/ so that, like the other live
-updates, they do not count as the person using the dashboard.
+Two buttons control the background service (demo_service.py): Start
+(POST /demo/start) and Stop (POST /demo/stop). Every other endpoint only
+READS from the service and the database. The data endpoints live under
+/live/ so that, like the other live updates, they do not count as the
+person using the dashboard.
 """
 
 import json
@@ -55,6 +56,34 @@ def present_pipeline_event(row, tz):
 @admin_required
 def page():
     return render_template("demo.html", type_labels=TYPE_LABELS)
+
+
+def _no_service():
+    return jsonify(error="Service Unavailable",
+                   message="This server was not started with video processing. "
+                           "Start it with: python dashboard/manage.py demo"), 503
+
+
+@bp.post("/demo/start")
+@admin_required
+def start():
+    """Start processing (the clips from the first one, or the webcam)."""
+    service = demo_service.get_service()
+    if service is None:
+        return _no_service()
+    started = service.start()
+    return jsonify(started=started, **service.status())
+
+
+@bp.post("/demo/stop")
+@admin_required
+def stop():
+    """Stop processing; the models stay loaded so Start begins again at once."""
+    service = demo_service.get_service()
+    if service is None:
+        return _no_service()
+    service.stop(close=False)
+    return jsonify(service.status())
 
 
 @bp.get("/live/demo/status")

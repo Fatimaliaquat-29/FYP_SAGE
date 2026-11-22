@@ -5,7 +5,10 @@
      data-status-url="{{ url_for('demo.status') }}"
      data-events-url="{{ url_for('demo.events') }}"
      data-video-url="{{ url_for('demo.video') }}"
-     data-activities-url="{{ url_for('demo.activities') }}">
+     data-activities-url="{{ url_for('demo.activities') }}"
+     data-start-url="{{ url_for('demo.start') }}"
+     data-stop-url="{{ url_for('demo.stop') }}"
+     data-csrf="{{ csrf_token() }}">
   <div class="demo-head">
     <h1>Realtime view <span class="muted">(testing)</span></h1>
     <p class="demo-state" id="demo-state" data-state="unknown" role="status">
@@ -13,7 +16,19 @@
     </p>
   </div>
   <p class="realtime-note">Only managers can open this page. It shows the camera with the object detection and the pose heuristics drawn on it, for testing and demonstrations. Caregivers never see video: they see what the person is doing and any alerts.</p>
-  <p class="lead">The camera or video is processed continuously in the background: YOLO object detection (the DCOS model) and MediaPipe pose with the posture and fall heuristics run together on every frame, plus the gait risk score. Switching tabs only changes what you see; processing carries on.</p>
+  <p class="lead">Press <strong>Start</strong> to begin. YOLO object detection (the DCOS model) and MediaPipe pose with the posture and fall heuristics then run together on every frame, plus the gait risk score. Switching tabs only changes what you see; processing carries on until it is stopped.</p>
+
+  <section class="card demo-controls" id="demo-controls" aria-labelledby="demo-controls-heading" hidden>
+    <div class="demo-controls-text">
+      <h2 id="demo-controls-heading" class="visually-hidden">Processing controls</h2>
+      <p class="demo-controls-hint" id="demo-hint" aria-live="polite">Checking…</p>
+      <ol class="demo-playlist" id="demo-playlist" aria-label="Clips in the order they play"></ol>
+    </div>
+    <div class="demo-buttons">
+      <button type="button" class="button" id="demo-start" disabled>Start</button>
+      <button type="button" class="button button-quiet" id="demo-stop" hidden>Stop</button>
+    </div>
+  </section>
 
   <div id="demo-signed-out" class="notice notice-error" role="alert" hidden>
     <p>You have been signed out, so this page has stopped updating. Processing is still running.</p>

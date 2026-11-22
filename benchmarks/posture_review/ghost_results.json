@@ -1,0 +1,142 @@
+{
+ "base": {
+  "variant": "base",
+  "clips": {
+   "EMPTY_Bedroom_Empty": {
+    "frames": 854,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 854
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_empty_ground_mahaRoom": {
+    "frames": 1012,
+    "pose": 26,
+    "core_seen": 26,
+    "labels": {
+     "Unknown": 494,
+     "Lying": 518
+    },
+    "fall_frames": 295
+   },
+   "EMPTY_TV_Lounge_1_Empty": {
+    "frames": 826,
+    "pose": 22,
+    "core_seen": 22,
+    "labels": {
+     "Unknown": 447,
+     "Lying": 379
+    },
+    "fall_frames": 224
+   },
+   "EMPTY_TV_Lounge_2_Empty": {
+    "frames": 497,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 497
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_WhatsApp_Video_2026-07-31_at_5.49.30_PM": {
+    "frames": 569,
+    "pose": 92,
+    "core_seen": 92,
+    "labels": {
+     "Unknown": 478,
+     "Lying": 91
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_WhatsApp_Video_2026-07-31_at_7.44.22_PM": {
+    "frames": 343,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 343
+    },
+    "fall_frames": 0
+   }
+  },
+  "frames": 4101,
+  "pose": 140,
+  "core_seen": 140,
+  "labels": {
+   "Unknown": 3113,
+   "Lying": 988
+  },
+  "fall_frames": 519,
+  "clips_with_fall": 2,
+  "yolo_person_frames": null
+ },
+ "det70": {
+  "variant": "det70",
+  "clips": {
+   "EMPTY_Bedroom_Empty": {
+    "frames": 854,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 854
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_empty_ground_mahaRoom": {
+    "frames": 1012,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 1012
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_TV_Lounge_1_Empty": {
+    "frames": 826,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 826
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_TV_Lounge_2_Empty": {
+    "frames": 497,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 497
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_WhatsApp_Video_2026-07-31_at_5.49.30_PM": {
+    "frames": 569,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 569
+    },
+    "fall_frames": 0
+   },
+   "EMPTY_WhatsApp_Video_2026-07-31_at_7.44.22_PM": {
+    "frames": 343,
+    "pose": 0,
+    "core_seen": 0,
+    "labels": {
+     "Unknown": 343
+    },
+    "fall_frames": 0
+   }
+  },
+  "frames": 4101,
+  "pose": 0,
+  "core_seen": 0,
+  "labels": {
+   "Unknown": 4101
+  },
+  "fall_frames": 0,
+  "clips_with_fall": 0,
+  "yolo_person_frames": null
+ }
+}

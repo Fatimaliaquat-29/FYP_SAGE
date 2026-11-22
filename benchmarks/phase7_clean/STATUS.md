@@ -1,0 +1,156 @@
+
+## Supervisor started 2026-11-13 00:25:35
+- 2026-11-13 00:25:35 START train S1 pid=23588
+- 2026-11-13 00:27:05 START train SM pid=16176
+- 2026-11-13 00:35:35 PROGRESS S1: 10 min; no results.csv yet
+- 2026-11-13 00:37:05 PROGRESS SM: 10 min; no results.csv yet
+- 2026-11-13 00:45:35 PROGRESS S1: 20 min; no results.csv yet
+- 2026-11-13 00:47:05 PROGRESS SM: 20 min; no results.csv yet
+- 2026-11-13 00:55:35 PROGRESS S1: 30 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 00:57:05 PROGRESS SM: 30 min; epoch=1; train/box_loss=1.0533; val/box_loss=1.01422; metrics/mAP50(B)=0.4818; metrics/mAP50-95(B)=0.32785
+- 2026-11-13 00:58:35 FAILED train SM exit 1. Last lines: return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | RuntimeError: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED
+- 2026-11-13 00:58:50 DONE score_p7.py exit 0 (after SM)
+- 2026-11-13 00:58:52 DONE plot_p7.py exit 0 (after SM)
+- 2026-11-13 00:58:52 START train DARK pid=3440
+- 2026-11-13 01:05:35 PROGRESS S1: 40 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:08:52 PROGRESS DARK: 10 min; no results.csv yet
+- 2026-11-13 01:15:35 PROGRESS S1: 50 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:18:54 PROGRESS DARK: 20 min; no results.csv yet
+- 2026-11-13 01:25:37 PROGRESS S1: 60 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:28:56 PROGRESS DARK: 30 min; no results.csv yet
+- 2026-11-13 01:35:39 PROGRESS S1: 70 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:38:58 PROGRESS DARK: 40 min; no results.csv yet
+- 2026-11-13 01:45:41 PROGRESS S1: 80 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:49:00 PROGRESS DARK: 50 min; no results.csv yet
+- 2026-11-13 01:55:43 PROGRESS S1: 90 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 01:59:02 PROGRESS DARK: 60 min; no results.csv yet
+- 2026-11-13 02:05:45 PROGRESS S1: 100 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:09:04 PROGRESS DARK: 70 min; no results.csv yet
+- 2026-11-13 02:15:47 PROGRESS S1: 110 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:19:06 PROGRESS DARK: 80 min; no results.csv yet
+- 2026-11-13 02:25:49 PROGRESS S1: 120 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:29:08 PROGRESS DARK: 90 min; no results.csv yet
+- 2026-11-13 02:35:51 PROGRESS S1: 130 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:39:10 PROGRESS DARK: 100 min; no results.csv yet
+- 2026-11-13 02:45:53 PROGRESS S1: 140 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:49:12 PROGRESS DARK: 110 min; no results.csv yet
+- 2026-11-13 02:55:56 PROGRESS S1: 150 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 02:59:14 PROGRESS DARK: 120 min; no results.csv yet
+- 2026-11-13 03:05:58 PROGRESS S1: 160 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:09:16 PROGRESS DARK: 130 min; no results.csv yet
+- 2026-11-13 03:16:00 PROGRESS S1: 170 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:19:18 PROGRESS DARK: 140 min; no results.csv yet
+- 2026-11-13 03:26:00 PROGRESS S1: 180 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:29:20 PROGRESS DARK: 150 min; no results.csv yet
+- 2026-11-13 03:36:02 PROGRESS S1: 190 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:39:22 PROGRESS DARK: 160 min; no results.csv yet
+- 2026-11-13 03:46:04 PROGRESS S1: 200 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:49:24 PROGRESS DARK: 170 min; no results.csv yet
+- 2026-11-13 03:56:06 PROGRESS S1: 210 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 03:59:26 PROGRESS DARK: 180 min; no results.csv yet
+- 2026-11-13 04:06:08 PROGRESS S1: 220 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:09:26 PROGRESS DARK: 190 min; no results.csv yet
+- 2026-11-13 04:16:10 PROGRESS S1: 230 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:19:28 PROGRESS DARK: 200 min; no results.csv yet
+- 2026-11-13 04:26:12 PROGRESS S1: 240 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:29:30 PROGRESS DARK: 210 min; no results.csv yet
+- 2026-11-13 04:36:14 PROGRESS S1: 250 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:39:32 PROGRESS DARK: 220 min; no results.csv yet
+- 2026-11-13 04:46:16 PROGRESS S1: 260 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:49:34 PROGRESS DARK: 230 min; no results.csv yet
+- 2026-11-13 04:56:18 PROGRESS S1: 270 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 04:59:36 PROGRESS DARK: 240 min; no results.csv yet
+- 2026-11-13 05:06:20 PROGRESS S1: 280 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 05:09:36 PROGRESS DARK: 250 min; no results.csv yet
+- 2026-11-13 05:16:22 PROGRESS S1: 290 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 05:19:38 PROGRESS DARK: 260 min; no results.csv yet
+- 2026-11-13 05:25:54 CAP S1: cap reached; killed. Last: epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-13 05:26:03 DONE score_p7.py exit 0 (after S1)
+- 2026-11-13 05:26:05 DONE plot_p7.py exit 0 (after S1)
+- 2026-11-13 05:26:05 START train ROT pid=27232
+- 2026-11-13 05:29:40 PROGRESS DARK: 270 min; no results.csv yet
+- 2026-11-13 05:36:05 PROGRESS ROT: 10 min; epoch=1; train/box_loss=1.22406; val/box_loss=0.95743; metrics/mAP50(B)=0.45828; metrics/mAP50-95(B)=0.31286
+- 2026-11-13 05:39:40 PROGRESS DARK: 280 min; epoch=1; train/box_loss=1.1552; val/box_loss=1.00923; metrics/mAP50(B)=0.45009; metrics/mAP50-95(B)=0.30741
+- 2026-11-13 05:46:05 PROGRESS ROT: 20 min; epoch=2; train/box_loss=1.20011; val/box_loss=0.9975; metrics/mAP50(B)=0.42802; metrics/mAP50-95(B)=0.29487
+- 2026-11-13 05:49:40 PROGRESS DARK: 290 min; epoch=2; train/box_loss=1.12143; val/box_loss=1.00525; metrics/mAP50(B)=0.46308; metrics/mAP50-95(B)=0.3172
+
+## Supervisor started 2026-11-17 00:18:30
+- 2026-11-17 00:18:30 START train STEP pid=37088
+- 2026-11-17 00:28:30 PROGRESS STEP: 10 min; epoch=1; train/box_loss=1.13049; val/box_loss=0.96259; metrics/mAP50(B)=0.44179; metrics/mAP50-95(B)=0.30536
+- 2026-11-17 00:38:30 PROGRESS STEP: 20 min; epoch=3; train/box_loss=1.09151; val/box_loss=1.05238; metrics/mAP50(B)=0.43386; metrics/mAP50-95(B)=0.29779
+- 2026-11-17 00:48:30 PROGRESS STEP: 30 min; epoch=4; train/box_loss=1.0734; val/box_loss=1.03939; metrics/mAP50(B)=0.44715; metrics/mAP50-95(B)=0.30617
+- 2026-11-17 00:58:30 PROGRESS STEP: 40 min; epoch=6; train/box_loss=1.01802; val/box_loss=0.98973; metrics/mAP50(B)=0.48752; metrics/mAP50-95(B)=0.33894
+- 2026-11-17 01:08:30 PROGRESS STEP: 50 min; epoch=8; train/box_loss=0.97455; val/box_loss=0.98312; metrics/mAP50(B)=0.47055; metrics/mAP50-95(B)=0.32807
+- 2026-11-17 01:18:30 PROGRESS STEP: 60 min; epoch=10; train/box_loss=0.94523; val/box_loss=0.96084; metrics/mAP50(B)=0.48391; metrics/mAP50-95(B)=0.34036
+- 2026-11-17 01:28:30 PROGRESS STEP: 70 min; epoch=12; train/box_loss=0.94288; val/box_loss=0.94282; metrics/mAP50(B)=0.50237; metrics/mAP50-95(B)=0.35096
+- 2026-11-17 01:38:30 PROGRESS STEP: 80 min; epoch=14; train/box_loss=0.92472; val/box_loss=0.94047; metrics/mAP50(B)=0.51742; metrics/mAP50-95(B)=0.36378
+- 2026-11-17 01:48:30 PROGRESS STEP: 90 min; epoch=15; train/box_loss=0.9121; val/box_loss=0.92407; metrics/mAP50(B)=0.49698; metrics/mAP50-95(B)=0.3507
+- 2026-11-17 01:58:30 PROGRESS STEP: 100 min; epoch=17; train/box_loss=0.90674; val/box_loss=0.92393; metrics/mAP50(B)=0.52585; metrics/mAP50-95(B)=0.37138
+- 2026-11-17 02:08:30 PROGRESS STEP: 110 min; epoch=19; train/box_loss=0.89214; val/box_loss=0.92357; metrics/mAP50(B)=0.52692; metrics/mAP50-95(B)=0.37417
+- 2026-11-17 02:18:30 PROGRESS STEP: 120 min; epoch=21; train/box_loss=0.82003; val/box_loss=0.92011; metrics/mAP50(B)=0.55003; metrics/mAP50-95(B)=0.3908
+- 2026-11-17 02:28:30 PROGRESS STEP: 130 min; epoch=23; train/box_loss=0.77805; val/box_loss=0.89416; metrics/mAP50(B)=0.55473; metrics/mAP50-95(B)=0.39876
+- 2026-11-17 02:38:30 PROGRESS STEP: 140 min; epoch=25; train/box_loss=0.76794; val/box_loss=0.89304; metrics/mAP50(B)=0.55698; metrics/mAP50-95(B)=0.40218
+- 2026-11-17 02:48:30 PROGRESS STEP: 150 min; epoch=28; train/box_loss=0.75496; val/box_loss=0.88935; metrics/mAP50(B)=0.56896; metrics/mAP50-95(B)=0.41043
+- 2026-11-17 02:58:30 DONE train STEP exit 0 after 160 min; epoch=30; train/box_loss=0.74681; val/box_loss=0.89075; metrics/mAP50(B)=0.5686; metrics/mAP50-95(B)=0.4096
+- 2026-11-17 03:00:43 DONE score_p7.py exit 0 (after STEP)
+- 2026-11-17 03:00:45 DONE plot_p7.py exit 0 (after STEP)
+- 2026-11-17 03:00:45 START train PLAT pid=31408
+- 2026-11-17 03:10:45 PROGRESS PLAT: 10 min; epoch=1; train/box_loss=1.13049; val/box_loss=0.96259; metrics/mAP50(B)=0.44179; metrics/mAP50-95(B)=0.30536
+- 2026-11-17 03:20:45 PROGRESS PLAT: 20 min; epoch=3; train/box_loss=1.09151; val/box_loss=1.05238; metrics/mAP50(B)=0.43386; metrics/mAP50-95(B)=0.29779
+- 2026-11-17 03:30:45 PROGRESS PLAT: 30 min; epoch=5; train/box_loss=1.03905; val/box_loss=0.98175; metrics/mAP50(B)=0.44797; metrics/mAP50-95(B)=0.3109
+- 2026-11-17 03:40:45 PROGRESS PLAT: 40 min; epoch=6; train/box_loss=1.01802; val/box_loss=0.98973; metrics/mAP50(B)=0.48752; metrics/mAP50-95(B)=0.33894
+- 2026-11-17 03:50:45 PROGRESS PLAT: 50 min; epoch=8; train/box_loss=0.97455; val/box_loss=0.98312; metrics/mAP50(B)=0.47055; metrics/mAP50-95(B)=0.32807
+- 2026-11-17 04:00:45 PROGRESS PLAT: 60 min; epoch=10; train/box_loss=0.94523; val/box_loss=0.96084; metrics/mAP50(B)=0.48391; metrics/mAP50-95(B)=0.34036
+- 2026-11-17 04:10:45 PROGRESS PLAT: 70 min; epoch=12; train/box_loss=0.94288; val/box_loss=0.94282; metrics/mAP50(B)=0.50237; metrics/mAP50-95(B)=0.35096
+- 2026-11-17 04:20:45 PROGRESS PLAT: 80 min; epoch=14; train/box_loss=0.92472; val/box_loss=0.94047; metrics/mAP50(B)=0.51742; metrics/mAP50-95(B)=0.36378
+- 2026-11-17 04:30:45 PROGRESS PLAT: 90 min; epoch=15; train/box_loss=0.85084; val/box_loss=0.90239; metrics/mAP50(B)=0.53289; metrics/mAP50-95(B)=0.37711
+- 2026-11-17 04:40:45 PROGRESS PLAT: 100 min; epoch=17; train/box_loss=0.82526; val/box_loss=0.89853; metrics/mAP50(B)=0.55249; metrics/mAP50-95(B)=0.39154
+- 2026-11-17 04:50:45 PROGRESS PLAT: 110 min; epoch=19; train/box_loss=0.80803; val/box_loss=0.8908; metrics/mAP50(B)=0.55649; metrics/mAP50-95(B)=0.39843
+- 2026-11-17 05:00:45 PROGRESS PLAT: 120 min; epoch=21; train/box_loss=0.7893; val/box_loss=0.90445; metrics/mAP50(B)=0.56498; metrics/mAP50-95(B)=0.40077
+- 2026-11-17 05:10:45 PROGRESS PLAT: 130 min; epoch=23; train/box_loss=0.76581; val/box_loss=0.91584; metrics/mAP50(B)=0.57264; metrics/mAP50-95(B)=0.40807
+- 2026-11-17 05:20:45 PROGRESS PLAT: 140 min; epoch=25; train/box_loss=0.76396; val/box_loss=0.90847; metrics/mAP50(B)=0.57145; metrics/mAP50-95(B)=0.40697
+- 2026-11-17 05:30:45 PROGRESS PLAT: 150 min; epoch=28; train/box_loss=0.76217; val/box_loss=0.90797; metrics/mAP50(B)=0.57383; metrics/mAP50-95(B)=0.40841
+- 2026-11-17 05:40:15 DONE train PLAT exit 0 after 159 min; epoch=30; train/box_loss=0.7582; val/box_loss=0.90677; metrics/mAP50(B)=0.57545; metrics/mAP50-95(B)=0.41089
+- 2026-11-17 05:42:24 DONE score_p7.py exit 0 (after PLAT)
+- 2026-11-17 05:42:27 DONE plot_p7.py exit 0 (after PLAT)
+- 2026-11-17 05:42:27 START train SGDR pid=19624
+- 2026-11-17 05:52:27 PROGRESS SGDR: 10 min; epoch=1; train/box_loss=1.13049; val/box_loss=0.96259; metrics/mAP50(B)=0.44179; metrics/mAP50-95(B)=0.30536
+- 2026-11-17 06:02:27 PROGRESS SGDR: 20 min; epoch=3; train/box_loss=1.07708; val/box_loss=1.02466; metrics/mAP50(B)=0.4525; metrics/mAP50-95(B)=0.31319
+- 2026-11-17 06:12:27 PROGRESS SGDR: 30 min; epoch=4; train/box_loss=1.05028; val/box_loss=1.0088; metrics/mAP50(B)=0.46231; metrics/mAP50-95(B)=0.31923
+- 2026-11-17 06:22:27 PROGRESS SGDR: 40 min; epoch=6; train/box_loss=0.95106; val/box_loss=0.93235; metrics/mAP50(B)=0.52425; metrics/mAP50-95(B)=0.36781
+- 2026-11-17 06:32:27 PROGRESS SGDR: 50 min; epoch=8; train/box_loss=0.86657; val/box_loss=0.92126; metrics/mAP50(B)=0.55734; metrics/mAP50-95(B)=0.39731
+- 2026-11-17 06:42:27 PROGRESS SGDR: 60 min; epoch=10; train/box_loss=0.81476; val/box_loss=0.89523; metrics/mAP50(B)=0.5563; metrics/mAP50-95(B)=0.39983
+- 2026-11-17 06:52:27 PROGRESS SGDR: 70 min; epoch=11; train/box_loss=0.98184; val/box_loss=0.98796; metrics/mAP50(B)=0.49345; metrics/mAP50-95(B)=0.33939
+- 2026-11-17 07:02:27 PROGRESS SGDR: 80 min; epoch=13; train/box_loss=0.96192; val/box_loss=0.95708; metrics/mAP50(B)=0.5096; metrics/mAP50-95(B)=0.35402
+- 2026-11-17 07:12:27 PROGRESS SGDR: 90 min; epoch=15; train/box_loss=0.90515; val/box_loss=0.94103; metrics/mAP50(B)=0.51497; metrics/mAP50-95(B)=0.36284
+- 2026-11-17 07:22:27 PROGRESS SGDR: 100 min; epoch=17; train/box_loss=0.85473; val/box_loss=0.93227; metrics/mAP50(B)=0.54362; metrics/mAP50-95(B)=0.3877
+- 2026-11-17 07:32:27 PROGRESS SGDR: 110 min; epoch=19; train/box_loss=0.80472; val/box_loss=0.89738; metrics/mAP50(B)=0.5633; metrics/mAP50-95(B)=0.40706
+- 2026-11-17 07:42:27 PROGRESS SGDR: 120 min; epoch=21; train/box_loss=0.91942; val/box_loss=0.91603; metrics/mAP50(B)=0.51052; metrics/mAP50-95(B)=0.36084
+- 2026-11-17 07:52:27 PROGRESS SGDR: 130 min; epoch=23; train/box_loss=0.90495; val/box_loss=0.93625; metrics/mAP50(B)=0.51503; metrics/mAP50-95(B)=0.36314
+- 2026-11-17 08:02:27 PROGRESS SGDR: 140 min; epoch=25; train/box_loss=0.85519; val/box_loss=0.93809; metrics/mAP50(B)=0.53132; metrics/mAP50-95(B)=0.37887
+- 2026-11-17 08:12:27 PROGRESS SGDR: 150 min; epoch=27; train/box_loss=0.79861; val/box_loss=0.90797; metrics/mAP50(B)=0.55948; metrics/mAP50-95(B)=0.39968
+- 2026-11-17 08:22:27 PROGRESS SGDR: 160 min; epoch=29; train/box_loss=0.75554; val/box_loss=0.91486; metrics/mAP50(B)=0.56838; metrics/mAP50-95(B)=0.40693
+- 2026-11-17 08:23:57 DONE train SGDR exit 0 after 161 min; epoch=30; train/box_loss=0.73879; val/box_loss=0.91581; metrics/mAP50(B)=0.57108; metrics/mAP50-95(B)=0.40822
+- 2026-11-17 08:26:10 DONE score_p7.py exit 0 (after SGDR)
+- 2026-11-17 08:26:12 DONE plot_p7.py exit 0 (after SGDR)
+- 2026-11-17 08:26:12 START train S1 pid=16128
+- 2026-11-17 08:36:12 PROGRESS S1: 10 min; epoch=1; train/box_loss=1.12821; val/box_loss=0.99809; metrics/mAP50(B)=0.4529; metrics/mAP50-95(B)=0.31293
+- 2026-11-17 08:46:12 PROGRESS S1: 20 min; epoch=3; train/box_loss=1.08826; val/box_loss=1.06244; metrics/mAP50(B)=0.4308; metrics/mAP50-95(B)=0.29936
+- 2026-11-17 08:56:12 PROGRESS S1: 30 min; epoch=5; train/box_loss=1.03167; val/box_loss=0.95962; metrics/mAP50(B)=0.44797; metrics/mAP50-95(B)=0.31191
+- 2026-11-17 09:06:12 PROGRESS S1: 40 min; epoch=6; train/box_loss=1.01132; val/box_loss=0.95586; metrics/mAP50(B)=0.47491; metrics/mAP50-95(B)=0.32818
+- 2026-11-17 09:16:12 PROGRESS S1: 50 min; epoch=8; train/box_loss=0.96015; val/box_loss=0.95984; metrics/mAP50(B)=0.48131; metrics/mAP50-95(B)=0.3377
+- 2026-11-17 09:26:12 PROGRESS S1: 60 min; epoch=10; train/box_loss=0.92222; val/box_loss=0.96114; metrics/mAP50(B)=0.49418; metrics/mAP50-95(B)=0.34383
+- 2026-11-17 09:36:12 PROGRESS S1: 70 min; epoch=12; train/box_loss=0.90843; val/box_loss=0.95524; metrics/mAP50(B)=0.51216; metrics/mAP50-95(B)=0.35867
+- 2026-11-17 09:46:12 PROGRESS S1: 80 min; epoch=14; train/box_loss=0.88404; val/box_loss=0.93084; metrics/mAP50(B)=0.52345; metrics/mAP50-95(B)=0.36523
+- 2026-11-17 09:56:12 PROGRESS S1: 90 min; epoch=16; train/box_loss=0.85777; val/box_loss=0.92531; metrics/mAP50(B)=0.53232; metrics/mAP50-95(B)=0.37551
+- 2026-11-17 10:06:12 PROGRESS S1: 100 min; epoch=17; train/box_loss=0.84826; val/box_loss=0.92165; metrics/mAP50(B)=0.53273; metrics/mAP50-95(B)=0.38084
+- 2026-11-17 10:16:12 PROGRESS S1: 110 min; epoch=19; train/box_loss=0.82338; val/box_loss=0.91461; metrics/mAP50(B)=0.55012; metrics/mAP50-95(B)=0.39366
+- 2026-11-17 10:26:12 PROGRESS S1: 120 min; epoch=21; train/box_loss=0.78556; val/box_loss=0.8887; metrics/mAP50(B)=0.55204; metrics/mAP50-95(B)=0.39376
+- 2026-11-17 10:36:12 PROGRESS S1: 130 min; epoch=23; train/box_loss=0.75956; val/box_loss=0.89263; metrics/mAP50(B)=0.56466; metrics/mAP50-95(B)=0.40797
+- 2026-11-17 10:46:12 PROGRESS S1: 140 min; epoch=26; train/box_loss=0.73634; val/box_loss=0.89194; metrics/mAP50(B)=0.57256; metrics/mAP50-95(B)=0.41118
+- 2026-11-17 10:56:12 PROGRESS S1: 150 min; epoch=28; train/box_loss=0.72478; val/box_loss=0.90352; metrics/mAP50(B)=0.57567; metrics/mAP50-95(B)=0.41384
+- 2026-11-17 11:05:12 DONE train S1 exit 0 after 159 min; epoch=30; train/box_loss=0.71604; val/box_loss=0.89729; metrics/mAP50(B)=0.57591; metrics/mAP50-95(B)=0.41425
+- 2026-11-17 11:07:20 DONE score_p7.py exit 0 (after S1)
+- 2026-11-17 11:07:22 DONE plot_p7.py exit 0 (after S1)
+- 2026-11-17 11:07:22 LANE_END lane 0
+- 2026-11-17 11:07:22 PIPELINE_END all lanes finished

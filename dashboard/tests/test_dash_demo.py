@@ -757,3 +757,158 @@ def test_tabs_work_with_keyboard(demo_server, browser_page):
     expect(page.get_by_role("tab", name="Event log")).to_be_focused()
     expect(page.get_by_role("tab", name="Event log")).to_have_attribute("aria-selected", "true")
     expect(page.locator("#panel-events")).to_be_visible()
+
+
+# --- the Start / Stop buttons ------------------------------------------------------------------
+
+def test_preload_waits_for_start(video, db_path, with_patient):
+    pipe = FakePipeline()
+    svc = demo_service.create_service(video_path=video, db_path=db_path, pipeline=pipe,
+                                      patient_external_id="P001", pace_to_video=False)
+    assert wait_until(lambda: svc.status()["state"] == "ready")
+    time.sleep(0.3)
+    st = svc.status()
+    assert pipe.loads == 1 and st["frames_processed"] == 0 and not pipe.processed, "nothing runs before Start"
+    assert st["components"]["object_detection"] is True and st["alert_window"] == 12
+    assert svc.wait_for_frame(0, timeout=0.1) == (0, None)
+
+
+def test_start_stop_and_start_again_reuses_the_models(video, db_path, with_patient):
+    pipe = FakePipeline()
+    svc = demo_service.create_service(video_path=video, db_path=db_path, pipeline=pipe,
+                                      patient_external_id="P001", pace_to_video=False)
+    assert wait_until(lambda: svc.status()["state"] == "ready")
+    assert svc.start() is True and svc.start() is False          # a second press while running does nothing
+    assert wait_until(lambda: svc.status()["loop_number"] >= 2)
+    svc.stop(close=False)
+    first = svc.status()
+    assert first["state"] == "stopped" and pipe.closes == 0
+    first_frames = len(pipe.processed)
+    time.sleep(0.2)
+    assert len(pipe.processed) == first_frames, "Stop really stops"
+
+    assert svc.start() is True
+    assert wait_until(lambda: svc.status()["state"] == "running" and svc.status()["loop_number"] >= 2)
+    assert svc.status()["runs"] == 2
+    assert pipe.loads == 1, "Start again reuses the loaded models"
+    times = [t for _, t in pipe.processed]
+    assert all(b > a for a, b in zip(times, times[1:])), "pose tracking needs ever-rising timestamps across runs"
+    svc.stop()
+    assert pipe.closes == 1
+
+    conn = queries.connect(db_path)
+    caregiver = queries.query_events(conn, 1, limit=200)
+    counts = queries.pipeline_event_counts(conn)
+    conn.close()
+    assert len(caregiver) == counts["fall_alert"], "alerts from the second run are not dropped as duplicates"
+
+
+def test_playlist_once_then_finished(tmp_path, db_path, with_patient):
+    a, b = make_video(tmp_path / "a.avi"), make_video(tmp_path / "b.avi")
+    pipe = FakePipeline()
+    svc = demo_service.create_service(video_path=[a, b], db_path=db_path, pipeline=pipe,
+                                      patient_external_id="P001", pace_to_video=False, loop_playlist=False)
+    assert wait_until(lambda: svc.status()["state"] == "ready")
+    svc.start()
+    assert wait_until(lambda: svc.status()["state"] == "finished")
+    st = svc.status()
+    assert st["loop_number"] == 2 and st["frames_processed"] == 40 and st["clip_index"] == 1
+    assert st["playlist"] == ["a.avi", "b.avi"] and not svc.is_running
+    conn = queries.connect(db_path)
+    assert conn.execute("SELECT COUNT(*) FROM activity_log WHERE ended_at IS NULL").fetchone()[0] == 0
+    passes = {r["loop_number"] for r in queries.pipeline_events_after(conn, 0, 200)}
+    conn.close()
+    assert passes == {1, 2}
+    svc.start()                                                   # Play again: from the first clip
+    assert wait_until(lambda: svc.status()["runs"] == 2 and svc.status()["state"] == "finished")
+    assert svc.status()["frames_processed"] == 40 and pipe.loads == 1
+
+
+def test_start_and_stop_endpoints(demo_client, video, db_path):
+    svc = demo_service.create_service(video_path=video, db_path=db_path, pipeline=FakePipeline(),
+                                      patient_external_id="P001", pace_to_video=False)
+    assert wait_until(lambda: svc.status()["state"] == "ready")
+    assert demo_client.post("/demo/start").status_code == 400, "needs the CSRF token"
+    assert not svc.is_running
+    resp = demo_client.post("/demo/start", headers={"X-CSRF-Token": CSRF})
+    assert resp.status_code == 200 and resp.get_json()["started"] is True
+    assert wait_until(lambda: demo_client.get("/live/demo/status").get_json()["state"] == "running")
+    resp = demo_client.post("/demo/stop", headers={"X-CSRF-Token": CSRF})
+    assert resp.status_code == 200 and resp.get_json()["state"] == "stopped" and not svc.is_running
+    assert svc.pipeline.closes == 0
+
+
+def test_only_managers_can_start(demo_app, user_ids, video, db_path):
+    svc = demo_service.create_service(video_path=video, db_path=db_path, pipeline=FakePipeline(),
+                                      patient_external_id="P001", pace_to_video=False)
+    assert wait_until(lambda: svc.status()["state"] == "ready")
+    carer = sign_in(demo_app.test_client(), user_ids["caregiver"])
+    for url in ("/demo/start", "/demo/stop"):
+        assert carer.post(url, headers={"X-CSRF-Token": CSRF}).status_code == 403
+    assert demo_app.test_client().post("/demo/start").status_code in (400, 401, 302)
+    assert not svc.is_running
+
+
+def test_start_without_service(demo_client):
+    resp = demo_client.post("/demo/start", headers={"X-CSRF-Token": CSRF})
+    assert resp.status_code == 503 and "manage.py demo" in resp.get_json()["message"]
+
+
+def test_demo_command_waits_for_start_by_default(db_path, monkeypatch):
+    import manage
+    seen = {}
+
+    class FakeApp:
+        def run(self, **kwargs):
+            pass
+
+    monkeypatch.setattr(demo_service, "create_service", lambda **kw: seen.update(kw))
+    monkeypatch.setattr(demo_service, "SagePipeline", lambda **kw: "pipeline")
+    monkeypatch.setattr(manage, "create_app", lambda cfg: FakeApp())
+    assert manage.main(["--db", str(db_path), "demo", "--camera", "0"]) == 0
+    assert seen["autostart"] is False and seen["camera"] == 0 and seen["loop_playlist"] is False
+    seen.clear()
+    assert manage.main(["--db", str(db_path), "demo", "--camera", "0", "--autostart", "--loop"]) == 0
+    assert seen["autostart"] is True and seen["loop_playlist"] is True
+
+
+def test_default_playlist():
+    import manage
+    names = [group[0].name for group in manage.DEFAULT_DEMO_PLAYLIST]
+    assert names == ["Sit_Stand_AnklesInvisible.MOV", "Occluded_fall.mp4", "Standing_Walking_HM.mp4"]
+
+
+def test_start_button_in_the_browser(tmp_path, db_path, user_ids, with_patient, browser_page):
+    pytest.importorskip("playwright")
+    from playwright.sync_api import expect
+    from werkzeug.serving import make_server
+    from test_dash_ui import sign_in as ui_sign_in
+    a, b = (make_video(tmp_path / n, frames=60, fps=20, size=(320, 180)) for n in ("one.avi", "two.avi"))
+    svc = demo_service.create_service(video_path=[a, b], db_path=db_path, loop_playlist=False,
+                                      pipeline=FakePipeline(person_frames=range(5, 50), fall_frames=range(20, 40)),
+                                      patient_external_id="P001", pace_to_video=True)
+    server = make_server("127.0.0.1", 0, make_app(db_path, TESTING=False), threaded=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}"
+    try:
+        page = browser_page(1024)
+        ui_sign_in(page, url)
+        page.goto(url + "/demo")
+        expect(page.locator("#demo-state")).to_contain_text("Ready")
+        expect(page.locator("#demo-hint")).to_contain_text("Press Start to process the 2 clips")
+        expect(page.locator("#demo-playlist li")).to_have_count(2)
+        assert svc.status()["frames_processed"] == 0
+        page.get_by_role("button", name="Start").click()
+        expect(page.locator("#demo-state")).to_contain_text("Running")
+        expect(page.get_by_role("button", name="Stop")).to_be_visible()
+        expect(page.locator('#demo-playlist li[aria-current="true"]')).to_have_text("one.avi")
+        page.wait_for_function("document.getElementById('demo-video').naturalWidth > 0", timeout=10000)
+        expect(page.locator('#demo-playlist li[aria-current="true"]')).to_have_text("two.avi", timeout=10000)
+        expect(page.locator("#demo-state")).to_contain_text("Finished", timeout=10000)
+        page.get_by_role("button", name="Play again").click()
+        expect(page.locator("#demo-state")).to_contain_text("Running")
+        page.get_by_role("button", name="Stop").click()
+        expect(page.locator("#demo-state")).to_contain_text("Stopped")
+        assert not svc.is_running and svc.status()["runs"] == 2 and svc.pipeline.loads == 1
+    finally:
+        server.shutdown()
