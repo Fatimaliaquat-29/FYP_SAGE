@@ -1,0 +1,3026 @@
+[
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5947209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.88,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5947209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.88,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5897209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.86,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5897209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.86,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5847209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.84,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.014251781472684086,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.5797209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0166270783847981,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.82,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.551866587490103,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.76,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.551866587490103,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.76,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.546866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.74,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.546866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.74,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.541866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.72,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.541866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.72,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.541866587490103,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.72,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.541866587490103,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.72,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.536866587490103,
+  "synthetic_false_taken": 0.0,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.7,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.536866587490103,
+  "synthetic_false_taken": 0.0,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.7,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.536866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.7,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": true,
+  "mean_recall": 0.536866587490103,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.011876484560570071,
+  "tablet": 0.5933333333333334,
+  "syrup_direct": 0.79,
+  "syrup_spoon": 0.7,
+  "clemson_meal_dose": 0.06413301662707839
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7974089469517023,
+  "synthetic_false_taken": 0.02181818181818182,
+  "clemson_false_taken": 0.23040380047505937,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.7529691211401425
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7962212984956453,
+  "synthetic_false_taken": 0.02181818181818182,
+  "clemson_false_taken": 0.22565320665083136,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7924089469517023,
+  "synthetic_false_taken": 0.02,
+  "clemson_false_taken": 0.23040380047505937,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.7529691211401425
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7912212984956453,
+  "synthetic_false_taken": 0.02,
+  "clemson_false_taken": 0.22565320665083136,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7862212984956453,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.19002375296912113,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7862212984956453,
+  "synthetic_false_taken": 0.01818181818181818,
+  "clemson_false_taken": 0.20902612826603326,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7850336500395882,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.18527315914489312,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.7434679334916865
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7850336500395882,
+  "synthetic_false_taken": 0.01818181818181818,
+  "clemson_false_taken": 0.2042755344418052,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.7434679334916865
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7812212984956453,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.19002375296912113,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7812212984956453,
+  "synthetic_false_taken": 0.016363636363636365,
+  "clemson_false_taken": 0.20902612826603326,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.7482185273159145
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7800336500395882,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.18527315914489312,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.7434679334916865
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7800336500395882,
+  "synthetic_false_taken": 0.016363636363636365,
+  "clemson_false_taken": 0.2042755344418052,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.7434679334916865
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7671239113222486,
+  "synthetic_false_taken": 0.02,
+  "clemson_false_taken": 0.19002375296912113,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.6318289786223278
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7671239113222486,
+  "synthetic_false_taken": 0.02,
+  "clemson_false_taken": 0.19477434679334918,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.6318289786223278
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7621239113222487,
+  "synthetic_false_taken": 0.01818181818181818,
+  "clemson_false_taken": 0.19002375296912113,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.6318289786223278
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7621239113222487,
+  "synthetic_false_taken": 0.01818181818181818,
+  "clemson_false_taken": 0.19477434679334918,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.6318289786223278
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7559362628661916,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.15914489311163896,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7559362628661916,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.16389548693586697,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7559362628661916,
+  "synthetic_false_taken": 0.016363636363636365,
+  "clemson_false_taken": 0.17577197149643706,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7559362628661916,
+  "synthetic_false_taken": 0.016363636363636365,
+  "clemson_false_taken": 0.18052256532066507,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7509362628661915,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.15914489311163896,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7509362628661915,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.16389548693586697,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7509362628661915,
+  "synthetic_false_taken": 0.014545454545454545,
+  "clemson_false_taken": 0.17577197149643706,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.7509362628661915,
+  "synthetic_false_taken": 0.014545454545454545,
+  "clemson_false_taken": 0.18052256532066507,
+  "tablet": 0.7066666666666667,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.6270783847980997
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6732007125890737,
+  "synthetic_false_taken": 0.014545454545454545,
+  "clemson_false_taken": 0.12826603325415678,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.77,
+  "clemson_meal_dose": 0.42280285035629456
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6732007125890737,
+  "synthetic_false_taken": 0.014545454545454545,
+  "clemson_false_taken": 0.13064133016627077,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.77,
+  "clemson_meal_dose": 0.42280285035629456
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6682007125890737,
+  "synthetic_false_taken": 0.012727272727272728,
+  "clemson_false_taken": 0.12826603325415678,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.75,
+  "clemson_meal_dose": 0.42280285035629456
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6682007125890737,
+  "synthetic_false_taken": 0.012727272727272728,
+  "clemson_false_taken": 0.13064133016627077,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.75,
+  "clemson_meal_dose": 0.42280285035629456
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6628404592240696,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.05463182897862233,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.22802850356294538
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6628404592240696,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.057007125890736345,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.22802850356294538
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6620130641330166,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.10926365795724466,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6620130641330166,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.11163895486935867,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6620130641330166,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.1187648456057007,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6620130641330166,
+  "synthetic_false_taken": 0.01090909090909091,
+  "clemson_false_taken": 0.12114014251781473,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6586836896278702,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.04275534441805225,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.21140142517814728
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6586836896278702,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.04513064133016627,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.89,
+  "clemson_meal_dose": 0.21140142517814728
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6578404592240696,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.05463182897862233,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.22802850356294538
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6578404592240696,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.057007125890736345,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.22802850356294538
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6570130641330166,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.10926365795724466,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6570130641330166,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.11163895486935867,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6570130641330166,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.1187648456057007,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "off",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": false,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6570130641330166,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.12114014251781473,
+  "tablet": 0.68,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.4180522565320665
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6536836896278702,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.04275534441805225,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.21140142517814728
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6536836896278702,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.04513064133016627,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.87,
+  "clemson_meal_dose": 0.21140142517814728
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6522466349960412,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.047505938242280284,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6522466349960412,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0498812351543943,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6522466349960412,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.0498812351543943,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6522466349960412,
+  "synthetic_false_taken": 0.00909090909090909,
+  "clemson_false_taken": 0.052256532066508314,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6480898653998416,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.03800475059382423,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6480898653998416,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.040380047505938245,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6480898653998416,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.040380047505938245,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6480898653998416,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.04275534441805225,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.85,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6472466349960412,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.047505938242280284,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6472466349960412,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0498812351543943,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6472466349960412,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.0498812351543943,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6472466349960412,
+  "synthetic_false_taken": 0.007272727272727273,
+  "clemson_false_taken": 0.052256532066508314,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.22565320665083136
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6430898653998416,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.03800475059382423,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6430898653998416,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.040380047505938245,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6430898653998416,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.040380047505938245,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 1,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6430898653998416,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.04275534441805225,
+  "tablet": 0.6933333333333334,
+  "syrup_direct": 0.84,
+  "syrup_spoon": 0.83,
+  "clemson_meal_dose": 0.20902612826603326
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6063281868566904,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.77,
+  "clemson_meal_dose": 0.16864608076009502
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6063281868566904,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0332541567695962,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.77,
+  "clemson_meal_dose": 0.16864608076009502
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6013281868566904,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.75,
+  "clemson_meal_dose": 0.16864608076009502
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.6013281868566904,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0332541567695962,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.75,
+  "clemson_meal_dose": 0.16864608076009502
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5957343626286619,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.028503562945368172,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5957343626286619,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5957343626286619,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5957343626286619,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.0332541567695962,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.73,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5947209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.021377672209026127,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.88,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 20.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5947209026128266,
+  "synthetic_false_taken": 0.005454545454545455,
+  "clemson_false_taken": 0.021377672209026127,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.88,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5907343626286619,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.028503562945368172,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 15.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5907343626286619,
+  "synthetic_false_taken": 0.0018181818181818182,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5907343626286619,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.030878859857482184,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "meal": [
+    "on",
+    3
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 20.0,
+   "sequence.extra_contacts_allowed": 0,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 3,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5907343626286619,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.0332541567695962,
+  "tablet": 0.6666666666666666,
+  "syrup_direct": 0.82,
+  "syrup_spoon": 0.71,
+  "clemson_meal_dose": 0.166270783847981
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 60.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5897209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.021377672209026127,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.86,
+  "clemson_meal_dose": 0.0688836104513064
+ },
+ {
+  "combo": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "meal": [
+    "on",
+    2
+   ],
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "overrides": {
+   "sequence.touch_to_first_mouth_max_s": 30.0,
+   "sequence.extra_contacts_allowed": 2,
+   "sequence.meal_guard_enabled": true,
+   "sequence.meal_min_contacts": 2,
+   "sequence.drink_within_s": 90.0,
+   "sequence.pour_to_mouth_max_s": 10.0
+  },
+  "meets_false_taken": false,
+  "mean_recall": 0.5897209026128266,
+  "synthetic_false_taken": 0.0036363636363636364,
+  "clemson_false_taken": 0.021377672209026127,
+  "tablet": 0.62,
+  "syrup_direct": 0.81,
+  "syrup_spoon": 0.86,
+  "clemson_meal_dose": 0.0688836104513064
+ }
+]

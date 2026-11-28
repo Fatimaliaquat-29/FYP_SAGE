@@ -292,3 +292,8 @@ models/**/*.npz
 # precision 0.39 vs 0.71). Not used by any script; re-fetch if needed from
 # storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/
 models/pose_landmarker_heavy.task
+
+# Medication adherence: run logs and local dry-run output (regenerated, not results)
+results/medication_adherence/*.log
+results/medication_adherence/toyota_smarthome_inventory.json
+results/medication_adherence/dashboard_events.jsonl

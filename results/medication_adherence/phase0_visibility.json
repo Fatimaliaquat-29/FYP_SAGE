@@ -1,0 +1,3936 @@
+{
+ "gate": {
+  "median_usable_native": 1.0,
+  "median_usable_4m": 1.0,
+  "clips_counted": 31,
+  "pass": true,
+  "fallback_on_by_default": false
+ },
+ "clips": [
+  {
+   "clip": "Testing/Hussain Testing 7-23-26/normal.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.054788193948804,
+   "est_distance_m": 5.02258304218086,
+   "bottle_px_here": 4.820497746632907
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-23-26/old.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 21,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.417574876238683,
+   "est_distance_m": 3.7177582320766867,
+   "bottle_px_here": 6.512351994332179
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_lowLight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 11.42779915601025,
+   "est_distance_m": 3.361672401411662,
+   "bottle_px_here": 11.080267999455568
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_lowLight_leftRight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 19,
+   "native": {
+    "person_found": 0.8947368421052632,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.8947368421052632,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8421052631578947,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8421052631578947,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 5.255716367900541,
+   "est_distance_m": 5.346368720986403,
+   "bottle_px_here": 6.967015011105016
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_normalLight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 10.115152733604969,
+   "est_distance_m": 3.3099341128686737,
+   "bottle_px_here": 11.253466040063278
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_normalLight_back.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 29,
+   "native": {
+    "person_found": 1.0,
+    "usable": 0.7586206896551724,
+    "wrist": 0.7586206896551724,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 0.7586206896551724,
+    "wrist": 0.7586206896551724,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 0.8275862068965517,
+    "wrist": 0.8275862068965517,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 0.8620689655172413,
+    "wrist": 0.8620689655172413,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.351675578538297,
+   "est_distance_m": 3.548899618041765,
+   "bottle_px_here": 10.495712796342115
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_normalLight_leftRight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 23,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.6420627804803,
+   "est_distance_m": 4.519071599071766,
+   "bottle_px_here": 8.242452087208692
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_squat_lowLight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 12,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.614389512533448,
+   "est_distance_m": 3.173664240362773,
+   "bottle_px_here": 11.736664093286961
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Bend_pickup_squat_normalLight.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.971905004844249,
+   "est_distance_m": 3.160673850778468,
+   "bottle_px_here": 11.784901857191125
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Kneeling.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 14,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 3.67536287069598,
+   "est_distance_m": 9.51851614005195,
+   "bottle_px_here": 3.9132392681756065
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/LyingdownSlowly.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 26,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.270808786801965,
+   "est_distance_m": 4.479069372969032,
+   "bottle_px_here": 8.316064796586067
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Moving_in_out_frame.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 14,
+   "native": {
+    "person_found": 0.8571428571428571,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7857142857142857,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7857142857142857,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7142857142857143,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.333742710970455,
+   "est_distance_m": 3.124666204932103,
+   "bottle_px_here": 11.920707266337903
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Moving_in_out_frame_withFall.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 15,
+   "native": {
+    "person_found": 0.5333333333333333,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5333333333333333,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5333333333333333,
+    "usable": 0.875,
+    "wrist": 0.875,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.4666666666666667,
+    "usable": 0.8571428571428571,
+    "wrist": 0.8571428571428571,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 5.816958736064223,
+   "est_distance_m": 9.49091333683171,
+   "bottle_px_here": 3.924620298603309
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Sit_Stand_AnklesInvisible.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 15,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.575113537130791,
+   "est_distance_m": 3.5732787136438873,
+   "bottle_px_here": 10.42410461624202
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/SitFast_GetupFast.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.765254072028574,
+   "est_distance_m": 3.6336161512629075,
+   "bottle_px_here": 10.251008797687263
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/SitFloor_crossedLegs.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 20,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.95,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.013028010659287,
+   "est_distance_m": 4.5624353961784285,
+   "bottle_px_here": 8.164111466699195
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/SitFloor_lowKeypoints.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 21,
+   "native": {
+    "person_found": 0.9523809523809523,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9523809523809523,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8571428571428571,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8571428571428571,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 11.106723653551494,
+   "est_distance_m": 4.282929351400185,
+   "bottle_px_here": 8.69690533695993
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/SitFloor_lowKeypoints_crossedLegs.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 23,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.113542962535426,
+   "est_distance_m": 4.2379018064851,
+   "bottle_px_here": 8.789309624167092
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Sitting_HalfLandmarks.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 15,
+   "native": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.6666666666666666,
+    "usable": 0.8,
+    "wrist": 0.8,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 16.86138435619732,
+   "est_distance_m": 2.584013069442418,
+   "bottle_px_here": 14.414877221210057
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Sitting_Lying_FewLandmarks.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 27,
+   "native": {
+    "person_found": 0.9629629629629629,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9629629629629629,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8518518518518519,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 17.63566790855097,
+   "est_distance_m": 2.486380565065101,
+   "bottle_px_here": 14.980905038179191
+  },
+  {
+   "clip": "Testing/Hussain Testing 7-30-26/Sitting_Lying_FewLandmarks_back.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 33,
+   "native": {
+    "person_found": 0.9696969696969697,
+    "usable": 0.75,
+    "wrist": 0.75,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9393939393939394,
+    "usable": 0.6129032258064516,
+    "wrist": 0.6129032258064516,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9393939393939394,
+    "usable": 0.5806451612903226,
+    "wrist": 0.5806451612903226,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9393939393939394,
+    "usable": 0.5483870967741935,
+    "wrist": 0.5483870967741935,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.570299412520228,
+   "est_distance_m": 3.0190700663527976,
+   "bottle_px_here": 12.337650440492261
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_backward_2.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 17.160487754386637,
+   "est_distance_m": 3.851522104065396,
+   "bottle_px_here": 14.50656265013953
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_backward_3.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 23.127217432335577,
+   "est_distance_m": 4.266253491412962,
+   "bottle_px_here": 13.096349481689437
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_backward_4.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 17.756883707324025,
+   "est_distance_m": 4.734181498537097,
+   "bottle_px_here": 11.801902127809617
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_forward_2.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7777777777777778,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.44172297747166,
+   "est_distance_m": 3.789432217506023,
+   "bottle_px_here": 14.744252831046472
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_from_chair_2.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 8,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.099142433440269,
+   "est_distance_m": 3.332900531057028,
+   "bottle_px_here": 16.7638806440173
+  },
+  {
+   "clip": "Testing/Hussain Testing 8-2-26/Fall_slow_collapse.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 16,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 24.507493721677267,
+   "est_distance_m": 3.3499089406286613,
+   "bottle_px_here": 16.67876580864213
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Fall_Curled.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 7,
+   "native": {
+    "person_found": 0.7142857142857143,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5714285714285714,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5714285714285714,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5714285714285714,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 16.293392113063394,
+   "est_distance_m": 2.9541843866266904,
+   "bottle_px_here": 10.638535347217067
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Fast_Sit.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 5,
+   "native": {
+    "person_found": 1.0,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.031252096372306,
+   "est_distance_m": 11.159732553874944,
+   "bottle_px_here": 2.816213996849964
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Legs occluded.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 16.04835947389126,
+   "est_distance_m": 2.3445024782502277,
+   "bottle_px_here": 13.405059414900093
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Lying_legs_straight.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.68503248122866,
+   "est_distance_m": 4.205952001046798,
+   "bottle_px_here": 7.47231423741945
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Lying_straight.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 20.305953971034057,
+   "est_distance_m": 2.617820479921458,
+   "bottle_px_here": 12.005481376732046
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/newTest.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 116,
+   "native": {
+    "person_found": 0.9655172413793104,
+    "usable": 0.8571428571428571,
+    "wrist": 0.8571428571428571,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9568965517241379,
+    "usable": 0.9009009009009009,
+    "wrist": 0.9009009009009009,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9568965517241379,
+    "usable": 0.9279279279279279,
+    "wrist": 0.9279279279279279,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9482758620689655,
+    "usable": 0.8727272727272727,
+    "wrist": 0.8727272727272727,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.021719235548044,
+   "est_distance_m": 3.217749149162419,
+   "bottle_px_here": 7.524312528654295
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/normal.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.054788193948804,
+   "est_distance_m": 5.02258304218086,
+   "bottle_px_here": 4.820497746632907
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Normal_Fall_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 25.99215187349243,
+   "est_distance_m": 1.7516301794771212,
+   "bottle_px_here": 17.94225481357397
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Normal_Fall_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.6666666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 19.11132305796591,
+   "est_distance_m": 1.639697202236214,
+   "bottle_px_here": 19.167072418287436
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Off_axis.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 18.89353333658013,
+   "est_distance_m": 1.90496354695295,
+   "bottle_px_here": 16.49805586547586
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/old.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 21,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.417574876238683,
+   "est_distance_m": 3.7177582320766867,
+   "bottle_px_here": 6.512351994332179
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Sit_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.351871929807851,
+   "est_distance_m": 15.590597812709488,
+   "bottle_px_here": 2.0158428430309763
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Sit_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 1.0,
+    "usable": 0.1,
+    "wrist": 0.1,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 0.1,
+    "wrist": 0.1,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 0.1,
+    "wrist": 0.1,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 0.1,
+    "wrist": 0.1,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.9646114087280395,
+   "est_distance_m": 10.529096762938522,
+   "bottle_px_here": 2.9848899413622303
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Sit_3.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 12,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 13.225502479653887,
+   "est_distance_m": 13.788322051704696,
+   "bottle_px_here": 2.279334272979158
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Standing_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 12,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 24.850528808390365,
+   "est_distance_m": 1.6935059088487598,
+   "bottle_px_here": 18.558066349286968
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Standing_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 39.28447927872743,
+   "est_distance_m": 1.1504317888610478,
+   "bottle_px_here": 27.318607955400296
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-22-26/Standing_3.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 36.76043605701883,
+   "est_distance_m": 1.2503450414029402,
+   "bottle_px_here": 25.135617752409402
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Backward_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 8,
+   "native": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.951581276400707,
+   "est_distance_m": 2.58071900628863,
+   "bottle_px_here": 6.4949744507100835
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Chair_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 17,
+   "native": {
+    "person_found": 0.7647058823529411,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7647058823529411,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7647058823529411,
+    "usable": 0.9230769230769231,
+    "wrist": 0.9230769230769231,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7647058823529411,
+    "usable": 0.9230769230769231,
+    "wrist": 0.9230769230769231,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.090395179432823,
+   "est_distance_m": 1.7595919099939616,
+   "bottle_px_here": 9.525904225351939
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Fall_and_lie.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 24,
+   "native": {
+    "person_found": 0.25,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.125,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.20833333333333334,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.125,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.260622713932479,
+   "est_distance_m": 2.1923804774864326,
+   "bottle_px_here": 7.645435718130406
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Far_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7777777777777778,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7777777777777778,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7777777777777778,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.934943582636731,
+   "est_distance_m": 3.442433381539983,
+   "bottle_px_here": 4.869144047983919
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Foward_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.411926144288447,
+   "est_distance_m": 2.6326441713674957,
+   "bottle_px_here": 6.366870309556456
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Occluded_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 12,
+   "native": {
+    "person_found": 0.9166666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9166666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8333333333333334,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8333333333333334,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.685775639303696,
+   "est_distance_m": 4.1091205899293595,
+   "bottle_px_here": 4.079146290178532
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Off_axis_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 0.4444444444444444,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.4444444444444444,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.4444444444444444,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.4444444444444444,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.560585570511568,
+   "est_distance_m": 2.5607773527497284,
+   "bottle_px_here": 6.54555304947073
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Side_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 0.7272727272727273,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.45454545454545453,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.45454545454545453,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.45454545454545453,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.162361058962533,
+   "est_distance_m": 2.513256641459108,
+   "bottle_px_here": 6.66931650902763
+  },
+  {
+   "clip": "Testing/Sanawar Testing 7-25-26/Slow_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 14,
+   "native": {
+    "person_found": 0.5714285714285714,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5714285714285714,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.521095746968815,
+   "est_distance_m": 2.685663319063605,
+   "bottle_px_here": 6.241178442333857
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Bed/lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 16,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 4.255320821320604,
+   "est_distance_m": 3.775163596380282,
+   "bottle_px_here": 8.324988895702143
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Bed/lie_and_immediate_stand.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 0.1,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.1,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.1,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.1,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.942799223584727,
+   "est_distance_m": 3.7450199135602316,
+   "bottle_px_here": 8.39199677030485
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Bed/long_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 46,
+   "native": {
+    "person_found": 0.7391304347826086,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7391304347826086,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7391304347826086,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7391304347826086,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.290120565519521,
+   "est_distance_m": 7.036379484254816,
+   "bottle_px_here": 4.135675262905571
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Bed/medium_pace_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 9,
+   "native": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.8888888888888888,
+    "usable": 0.875,
+    "wrist": 0.875,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8888888888888888,
+    "usable": 0.875,
+    "wrist": 0.875,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7777777777777778,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 10.893725266648723,
+   "est_distance_m": 4.448149240167567,
+   "bottle_px_here": 7.065454264781116
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Floor/lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 20,
+   "native": {
+    "person_found": 0.9,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.85,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.729000184307056,
+   "est_distance_m": 2.350174609831122,
+   "bottle_px_here": 13.372706388647085
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Floor/lie_and_immediate_stand.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 24,
+   "native": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8333333333333334,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8333333333333334,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.226388967356723,
+   "est_distance_m": 2.2696665978137536,
+   "bottle_px_here": 13.847053593509234
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Floor/long_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 44,
+   "native": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6818181818181818,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9090909090909091,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 13.13042293388624,
+   "est_distance_m": 2.749987129223764,
+   "bottle_px_here": 11.428488041031674
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Floor/medium_pace_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 13,
+   "native": {
+    "person_found": 0.6153846153846154,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6153846153846154,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.6153846153846154,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.38461538461538464,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.48754909840254,
+   "est_distance_m": 2.6020272995913833,
+   "bottle_px_here": 12.078349456310558
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Floor/partly_lie_beside_bed.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 14,
+   "native": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "3m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "4m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "5m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "median_mouth_px": null,
+   "est_distance_m": null
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Other/occluded_crouch.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 20,
+   "native": {
+    "person_found": 0.5,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.4,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.4,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.248725577875824,
+   "est_distance_m": 4.12627125492286,
+   "bottle_px_here": 7.616609058803228
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Other/occluded_stand.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 14,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 10.116796305575829,
+   "est_distance_m": 4.09176872940989,
+   "bottle_px_here": 7.680833668196431
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Other/sit_desk.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 15,
+   "native": {
+    "person_found": 0.9333333333333333,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9333333333333333,
+    "usable": 0.8571428571428571,
+    "wrist": 0.8571428571428571,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9333333333333333,
+    "usable": 0.9285714285714286,
+    "wrist": 0.9285714285714286,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9333333333333333,
+    "usable": 0.7857142857142857,
+    "wrist": 0.7857142857142857,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.85986932294952,
+   "est_distance_m": 2.239467891925857,
+   "bottle_px_here": 10.473356473099344
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Other/walk_out_and_back.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 24,
+   "native": {
+    "person_found": 0.7916666666666666,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.75,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.4166666666666667,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.252032349128042,
+   "est_distance_m": 2.6512682891836903,
+   "bottle_px_here": 11.85402290199811
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Sofa/lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 28,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.044358885551356,
+   "est_distance_m": 2.9445145414044207,
+   "bottle_px_here": 10.673472512156373
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Sofa/lie_and_immediate_stand.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 19,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9473684210526315,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 12.910268667817974,
+   "est_distance_m": 2.8845577440492716,
+   "bottle_px_here": 10.895325317775294
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Sofa/long_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 50,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 18.27587687995007,
+   "est_distance_m": 2.3201854936505377,
+   "bottle_px_here": 13.545552760902863
+  },
+  {
+   "clip": "Testing/Sanawar Testing 8-7-26/Sofa/medium_pace_lie.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 12,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 13.232485276089285,
+   "est_distance_m": 3.124208155932803,
+   "bottle_px_here": 10.059571402002572
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Behind_Bed_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 97,
+   "native": {
+    "person_found": 0.31958762886597936,
+    "usable": 0.6451612903225806,
+    "wrist": 0.6451612903225806,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.31958762886597936,
+    "usable": 0.6451612903225806,
+    "wrist": 0.6451612903225806,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.31958762886597936,
+    "usable": 0.6451612903225806,
+    "wrist": 0.6451612903225806,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.30927835051546393,
+    "usable": 0.6333333333333333,
+    "wrist": 0.6333333333333333,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 2.258497468033933,
+   "est_distance_m": 13.594075181121804,
+   "bottle_px_here": 4.11005132431607
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Behind_Chair_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 114,
+   "native": {
+    "person_found": 0.6403508771929824,
+    "usable": 0.9178082191780822,
+    "wrist": 0.9178082191780822,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6403508771929824,
+    "usable": 0.9178082191780822,
+    "wrist": 0.9178082191780822,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.6403508771929824,
+    "usable": 0.9178082191780822,
+    "wrist": 0.9178082191780822,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.6403508771929824,
+    "usable": 0.9178082191780822,
+    "wrist": 0.9178082191780822,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 4.178469343621106,
+   "est_distance_m": 9.976707218493091,
+   "bottle_px_here": 5.600279278262813
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Blanket_Cover_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 102,
+   "native": {
+    "person_found": 0.5196078431372549,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5196078431372549,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5196078431372549,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5196078431372549,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.238821859875829,
+   "est_distance_m": 6.018187170039634,
+   "bottle_px_here": 9.283916422402317
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Laying_Dim_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 103,
+   "native": {
+    "person_found": 0.10679611650485436,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.0970873786407767,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.0970873786407767,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.0970873786407767,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 11.30983825988122,
+   "est_distance_m": 6.879154633732295,
+   "bottle_px_here": 8.121978597057392
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/LyingDown_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 92,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.663877194258566,
+   "est_distance_m": 4.329969165043662,
+   "bottle_px_here": 12.903636162604982
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/PartiallyCovered_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 66,
+   "native": {
+    "person_found": 0.9090909090909091,
+    "usable": 0.55,
+    "wrist": 0.55,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9090909090909091,
+    "usable": 0.55,
+    "wrist": 0.55,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9090909090909091,
+    "usable": 0.5666666666666667,
+    "wrist": 0.5666666666666667,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8787878787878788,
+    "usable": 0.5517241379310345,
+    "wrist": 0.5517241379310345,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 8.944905730190289,
+   "est_distance_m": 5.183337086034413,
+   "bottle_px_here": 10.779223070704791
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Sitting_Chair_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 94,
+   "native": {
+    "person_found": 1.0,
+    "usable": 0.9680851063829787,
+    "wrist": 0.9680851063829787,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 0.9680851063829787,
+    "wrist": 0.9680851063829787,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 0.9680851063829787,
+    "wrist": 0.9680851063829787,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 3.187889508213022,
+   "est_distance_m": 10.041202412992666,
+   "bottle_px_here": 5.564308376925725
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Sitting_Dim_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 101,
+   "native": {
+    "person_found": 0.7821782178217822,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7821782178217822,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7821782178217822,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7722772277227723,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.003767373392684,
+   "est_distance_m": 6.414738447192171,
+   "bottle_px_here": 8.709996075596514
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Standing_Walking_Dim_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 89,
+   "native": {
+    "person_found": 0.7865168539325843,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7865168539325843,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7752808988764045,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7528089887640449,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 5.698118713394967,
+   "est_distance_m": 8.640772068678402,
+   "bottle_px_here": 6.46612898210235
+  },
+  {
+   "clip": "yolo_testing/held_out/Hammad Clips/Standing_Walking_HM.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 109,
+   "native": {
+    "person_found": 0.981651376146789,
+    "usable": 0.8785046728971962,
+    "wrist": 0.8785046728971962,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.981651376146789,
+    "usable": 0.8785046728971962,
+    "wrist": 0.8785046728971962,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.963302752293578,
+    "usable": 0.9428571428571428,
+    "wrist": 0.9428571428571428,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.926605504587156,
+    "usable": 0.8811881188118812,
+    "wrist": 0.8811881188118812,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 5.564551600940548,
+   "est_distance_m": 8.169479417674967,
+   "bottle_px_here": 6.839156309047064
+  },
+  {
+   "clip": "yolo_testing/held_out/IMG_9435.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 41,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 23.473132052945694,
+   "est_distance_m": 3.2206929842169267,
+   "bottle_px_here": 17.347926975599815
+  },
+  {
+   "clip": "yolo_testing/held_out/IMG_9439.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 20,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 62.967004327064515,
+   "est_distance_m": 2.233510924010157,
+   "bottle_px_here": 50.030958971721425
+  },
+  {
+   "clip": "yolo_testing/held_out/laying_dim.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 22,
+   "native": {
+    "person_found": 0.5454545454545454,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5454545454545454,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5454545454545454,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5454545454545454,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 47.20368975353692,
+   "est_distance_m": 3.6255682112015837,
+   "bottle_px_here": 30.82129114459811
+  },
+  {
+   "clip": "yolo_testing/held_out/sitting_dim.MOV",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 32,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 60.896566333322525,
+   "est_distance_m": 2.780417971467876,
+   "bottle_px_here": 40.18989035056841
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/Bedroom_Fall.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 42,
+   "native": {
+    "person_found": 0.40476190476190477,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.40476190476190477,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.40476190476190477,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.40476190476190477,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 5.606013444605996,
+   "est_distance_m": 11.12741227787558,
+   "bottle_px_here": 5.021144656616328
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/Bedroom_Sit.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 50,
+   "native": {
+    "person_found": 0.86,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.86,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.86,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.84,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.857083590933565,
+   "est_distance_m": 6.789999237876641,
+   "bottle_px_here": 8.228623412702209
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/Bedroom_Walk.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 30,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 4.3516992236262055,
+   "est_distance_m": 8.889239730277682,
+   "bottle_px_here": 6.2853909216459565
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/people_ground_mahaRoom.MOV",
+   "camera_height": "ground",
+   "rotation_unverified": false,
+   "sampled": 33,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 32.214649097408895,
+   "est_distance_m": 2.726073994039475,
+   "bottle_px_here": 20.495535639599673
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_1_Fall.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 42,
+   "native": {
+    "person_found": 0.7857142857142857,
+    "usable": 0.8484848484848485,
+    "wrist": 0.8484848484848485,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7857142857142857,
+    "usable": 0.7575757575757576,
+    "wrist": 0.7575757575757576,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7857142857142857,
+    "usable": 0.8484848484848485,
+    "wrist": 0.8484848484848485,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7619047619047619,
+    "usable": 0.8125,
+    "wrist": 0.8125,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 18.308021179653448,
+   "est_distance_m": 4.596130061676644,
+   "bottle_px_here": 12.15638938656143
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_1_Sit.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 40,
+   "native": {
+    "person_found": 0.675,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.675,
+    "usable": 0.7777777777777778,
+    "wrist": 0.7777777777777778,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.65,
+    "usable": 0.6538461538461539,
+    "wrist": 0.6538461538461539,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.65,
+    "usable": 0.6923076923076923,
+    "wrist": 0.6923076923076923,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 19.099170304703733,
+   "est_distance_m": 3.7826335920181253,
+   "bottle_px_here": 14.770753059170254
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_1_Walk.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 28,
+   "native": {
+    "person_found": 0.5357142857142857,
+    "usable": 0.5333333333333333,
+    "wrist": 0.5333333333333333,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5,
+    "usable": 0.35714285714285715,
+    "wrist": 0.35714285714285715,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5,
+    "usable": 0.2857142857142857,
+    "wrist": 0.2857142857142857,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.4642857142857143,
+    "usable": 0.3076923076923077,
+    "wrist": 0.3076923076923077,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 11.385520436411408,
+   "est_distance_m": 3.3117257783224927,
+   "bottle_px_here": 16.871066761247132
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_2_Fall.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 24,
+   "native": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "3m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "4m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "5m": {
+    "person_found": 0.0,
+    "usable": null,
+    "wrist": null,
+    "mouth": null
+   },
+   "median_mouth_px": null,
+   "est_distance_m": null
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_2_Sit.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 39,
+   "native": {
+    "person_found": 0.358974358974359,
+    "usable": 0.14285714285714285,
+    "wrist": 0.14285714285714285,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.358974358974359,
+    "usable": 0.14285714285714285,
+    "wrist": 0.14285714285714285,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.358974358974359,
+    "usable": 0.21428571428571427,
+    "wrist": 0.21428571428571427,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.358974358974359,
+    "usable": 0.21428571428571427,
+    "wrist": 0.21428571428571427,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.901586569473822,
+   "est_distance_m": 7.138591291585003,
+   "bottle_px_here": 7.826802854911222
+  },
+  {
+   "clip": "yolo_testing/Reserved/With people/TV_Lounge_2_Walk.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 35,
+   "native": {
+    "person_found": 0.5714285714285714,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5714285714285714,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5714285714285714,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5714285714285714,
+    "usable": 0.0,
+    "wrist": 0.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 9.050223238020065,
+   "est_distance_m": 6.400376629894588,
+   "bottle_px_here": 8.729540452362738
+  },
+  {
+   "clip": "yolo_testing/Training/With people/Bedroom_Falll.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 42,
+   "native": {
+    "person_found": 0.8095238095238095,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.8095238095238095,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8095238095238095,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8095238095238095,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 6.329622532212712,
+   "est_distance_m": 7.771722066160455,
+   "bottle_px_here": 7.189184871175544
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_ground_myRoom.MOV",
+   "camera_height": "ground",
+   "rotation_unverified": true,
+   "sampled": 38,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 21.349817972555165,
+   "est_distance_m": 3.1283744157319218,
+   "bottle_px_here": 17.85986562863188
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_ground_myRoom2.MOV",
+   "camera_height": "ground",
+   "rotation_unverified": true,
+   "sampled": 22,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 28.73567580927781,
+   "est_distance_m": 1.738787405900521,
+   "bottle_px_here": 22.05792258769095
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_mid_bedroom.MOV",
+   "camera_height": "mid",
+   "rotation_unverified": true,
+   "sampled": 28,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 18.777563074835605,
+   "est_distance_m": 3.7309686495980516,
+   "bottle_px_here": 14.97529246380593
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_mid_guest.MOV",
+   "camera_height": "mid",
+   "rotation_unverified": false,
+   "sampled": 23,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 26.260205241363693,
+   "est_distance_m": 3.346518518479325,
+   "bottle_px_here": 33.39132677288191
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_top_bedroom.MOV",
+   "camera_height": "top",
+   "rotation_unverified": true,
+   "sampled": 39,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 28.361203791498017,
+   "est_distance_m": 2.7750005332825656,
+   "bottle_px_here": 20.134175122096334
+  },
+  {
+   "clip": "yolo_testing/Training/With people/people_top_loungeSit.MOV",
+   "camera_height": "top",
+   "rotation_unverified": true,
+   "sampled": 27,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 2.7879753473566744,
+   "est_distance_m": 10.22401279084907,
+   "bottle_px_here": 5.464815806082523
+  },
+  {
+   "clip": "yolo_testing/Training/With people/TV_Lounge_Fallll.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": false,
+   "sampled": 41,
+   "native": {
+    "person_found": 0.7317073170731707,
+    "usable": 0.4,
+    "wrist": 0.4,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.7317073170731707,
+    "usable": 0.4,
+    "wrist": 0.4,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.7317073170731707,
+    "usable": 0.4,
+    "wrist": 0.4,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.7317073170731707,
+    "usable": 0.4,
+    "wrist": 0.4,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 3.122757810155883,
+   "est_distance_m": 11.964149995351622,
+   "bottle_px_here": 4.669980460185615
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Deep_Bend.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 35,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 2.1358488711712575,
+   "est_distance_m": 7.675872203830408,
+   "bottle_px_here": 4.09441353174712
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Deep_Bend_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 17,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 1.4692497626382242,
+   "est_distance_m": 6.977011616071221,
+   "bottle_px_here": 4.504535286558995
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Deep_Bend_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 33,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 19.714700089569764,
+   "est_distance_m": 1.8456369614295136,
+   "bottle_px_here": 17.028373226218076
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Deep_Bend_3.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 22,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 17.55038928605302,
+   "est_distance_m": 1.6038134035433025,
+   "bottle_px_here": 19.59591742399119
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Diagonal_Walk_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 16,
+   "native": {
+    "person_found": 0.9375,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.875,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 10.47116635344843,
+   "est_distance_m": 2.9832460388415347,
+   "bottle_px_here": 10.534898768030923
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Lateral_Walk.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 18,
+   "native": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.8888888888888888,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.068161823711815,
+   "est_distance_m": 2.585705627822631,
+   "bottle_px_here": 12.154591257857083
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Shallow_Bending.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 29,
+   "native": {
+    "person_found": 1.0,
+    "usable": 0.3793103448275862,
+    "wrist": 0.3793103448275862,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9655172413793104,
+    "usable": 0.42857142857142855,
+    "wrist": 0.42857142857142855,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 0.3103448275862069,
+    "wrist": 0.3103448275862069,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 0.3103448275862069,
+    "wrist": 0.3103448275862069,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 10.089414479808365,
+   "est_distance_m": 2.7355125034389123,
+   "bottle_px_here": 11.488960470776604
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Sit_Stand_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 16,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 13.84765120701954,
+   "est_distance_m": 2.489973103244921,
+   "bottle_px_here": 12.621901408640817
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Sit_Stand_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 29,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 14.11257732974116,
+   "est_distance_m": 3.0032942475193054,
+   "bottle_px_here": 10.464574040750161
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Sit_Stand_SideAngle_1.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 28,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 3.2598792785968396,
+   "est_distance_m": 6.436819919606046,
+   "bottle_px_here": 4.882565523325735
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Sit_Stand_SideAngle_2.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 23,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 11.908735490638167,
+   "est_distance_m": 2.2502368774372807,
+   "bottle_px_here": 13.96661628580069
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Sit_Stand_SideAngle_3.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 29,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.612712904278194,
+   "est_distance_m": 7.191592691711475,
+   "bottle_px_here": 4.370130006882446
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Stride.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 28,
+   "native": {
+    "person_found": 0.9285714285714286,
+    "usable": 0.9615384615384616,
+    "wrist": 0.9615384615384616,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9285714285714286,
+    "usable": 0.9615384615384616,
+    "wrist": 0.9615384615384616,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9285714285714286,
+    "usable": 0.9615384615384616,
+    "wrist": 0.9615384615384616,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9285714285714286,
+    "usable": 0.9615384615384616,
+    "wrist": 0.9615384615384616,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 17.215078240374417,
+   "est_distance_m": 1.9515590413196746,
+   "bottle_px_here": 16.104147685981655
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Stride_Big_Starting_Leap.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 0.6363636363636364,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.6363636363636364,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.6363636363636364,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.6363636363636364,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 22.073681685521297,
+   "est_distance_m": 1.823335021487103,
+   "bottle_px_here": 17.236654070129216
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Stride_Inconsistent_Pace.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 13,
+   "native": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 1.0,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 16.790629191170087,
+   "est_distance_m": 2.0851448490449984,
+   "bottle_px_here": 15.072427718256124
+  },
+  {
+   "clip": "test_footage/GAIT_Analysis_Test_Footages/Stride_Pause.mov",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 10,
+   "native": {
+    "person_found": 0.9,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.9,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.9,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.9,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 15.469723751570793,
+   "est_distance_m": 2.130849654779915,
+   "bottle_px_here": 14.749137720169598
+  },
+  {
+   "clip": "test_footage/Sanawar Testing 7-22-26/Forward_fall.mp4",
+   "camera_height": "unknown",
+   "rotation_unverified": true,
+   "sampled": 11,
+   "native": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "3m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "4m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "5m": {
+    "person_found": 0.5454545454545454,
+    "usable": 1.0,
+    "wrist": 1.0,
+    "mouth": 1.0
+   },
+   "median_mouth_px": 7.411926144288447,
+   "est_distance_m": 2.6326441713674957,
+   "bottle_px_here": 6.366870309556456
+  }
+ ]
+}

@@ -242,3 +242,66 @@ Found via 8c's `Slow_fall.mp4`: `get_fall_window()`'s fallback derivation (used 
 ## 12. Changelog Against the Previous Revision of This File
 
 The previous revision of this document predated the LeFD integration and described the LSTM false-positive crisis as actively unresolved ("Pending: Retrain LSTM on the new clean dataset"), with three diagnostic tasks (window composition, sitting FP mechanism, geometric coordinate comparison) as the most recent findings. Everything from Section 4 onward in this revision happened after that point. The original diagnostic tasks and the Flaw A relabeling fix they led to are still historically accurate and are the reason the dataset window-labeling logic looks the way it does in `lstm_dataset.py` today (see Section 3's "Original diagnostic tasks" subsection), but are no longer restated in full here — the root cause they were chasing (Flaw B, "absolute feature representation") is the same one fully resolved in Section 3.
+
+---
+
+## 13. Medication adherence (branch `medical_adherence`, started 2026-11-28)
+
+**Status:** pipeline built and tested end to end on PROXY data only. No real medication footage exists yet (Toyota Smarthome and our own clips arrive in a few days). Every rule is PROVISIONAL until the team signs off `docs/MEDICATION_LABELLING_SPEC.md` (v0.2). Everything is off by default (`configs/adherence.yaml: enabled: false`). Nothing is committed.
+
+### What it does
+Per scheduled dose window: TAKEN / LATE / MISSED / UNCONFIRMED / DOUBLE_DOSE / UNKNOWN. The dose form (tablet; liquid direct / spoon / cup) comes from the schedule, never the camera. UNCONFIRMED goes to a local VLM (advisory only) and/or the caregiver. Syrup volume is never measured; the method is logged instead.
+
+Chain: MediaPipe landmarks (the ones the fall pipeline already computes) → `pose_features` (hand-to-mouth distance in torso lengths; scale = max(torso corrected for the camera's downward angle, shoulder width / 0.78); 3D world landmarks preferred; never person-box height) → `contact_detector` (hysteresis; lift kind short / drink / unknown; drink = vessel at hand, or a long contact with the head tipped back) + `zones` (caregiver-marked medication zone: wrist in zone = container touch; both hands together in zone = pour) + optional `container_detector` (separate YOLO, classes from 0, run every 3 s on FULL-RESOLUTION crops around hands/zone/mouth) → `sequence` (one rule per form + count guard + meal guard) → `decision` (window, late grace, visibility → UNKNOWN, never MISSED) → `monitor` (streaming, capped at 10 Hz, VLM on a background thread, evidence frames in memory only) → `dashboard_adapter` (dashboard import format, type "medication", dry run by default).
+
+### Files
+- Code: `src/adherence/` (config, events, local_only, mp_compat, pose_features, contact_detector, zones, container_detector, container_training, sequence, decision, schedule, monitor, vlm_review, dashboard_adapter, phase0_visibility, run_clip, data/custom_footage, data/toyota_smarthome, eval/synthetic, eval/clemson_suite, eval/metrics, eval/run_eval, eval/tune). Earlier in the branch: `src/data_processing/clemson_cafeteria.py`.
+- Config: `configs/adherence.yaml` (every tunable), `configs/container_classes.yaml`, `configs/dose_schedule.example.yaml`, `configs/toyota_smarthome.yaml`, `configs/custom_footage.yaml`.
+- Docs: `docs/MEDICATION_EVAL_CRITERIA.md` (pass/fail, written before any test), `docs/MEDICATION_LABELLING_SPEC.md` v0.2, `docs/MEDICATION_FILMING_PROTOCOL.md`, `docs/MEDICATION_CVAT_CHECKLIST.md`, `docs/MEDICATION_DASHBOARD_INTEGRATION.md`, `docs/templates/medication_*_template.csv`, `docs/CLEMSON_CAFETERIA_DATASET.md`.
+- Tests: `tests/test_adherence_{core,frame,io,data,isolation}.py` (97 tests) + `tests/test_clemson_cafeteria.py` (10).
+- Results: `results/medication_adherence/` (README.md is the index).
+
+### Metrics (PROXY, not evidence of real accuracy): held-out test split, run once
+1. False Taken: synthetic 1.1% (12/1100, CI 0.6-1.9%; the <= 1.0% gate FAILS, the upper-bound gate passes); Clemson incidental touch during a meal 0.0% (0/194, CI 0-1.9%) PASS. Known limit: a pill brought to the mouth but not swallowed is called taken 56% of the time (the camera cannot see swallowing).
+2. Missed dose: skipped while visible → MISSED 100% (100/100); not visible → UNKNOWN 100%, never MISSED.
+3. Recall: tablet → TAKEN 56.7% (90% gate FAILS: needs 3 separate detections at a simulated 10% miss + 10% confusion each); syrup direct 80.0% (FAIL vs 85%), spoon 86.0% (PASS), cup 69.0%; double dose 34%, late 62% (FAIL); dose taken inside a meal (Clemson) 7.7% (FAIL vs 80%; by design these go UNCONFIRMED).
+4. Dim (SYNTHETIC stand-in: more misses): false Taken 1.5%, tablet recall 33.7%.
+Gates: 8/14 pass on test (dev: v0 7/14 → v1 9/14). The tuning grid (dev only) could not raise recall within the false-Taken limits. Meal guard OFF → 75% dose-in-meal recall but 23% false Taken on Clemson, so it stays ON.
+- Phase 0 (G4): median usable frames (hand + mouth visible) 100% at native resolution and 100% at a simulated 4 m → PASS, fallback stays off. Only 31/119 clips counted (87 have an unverified rotation); including all 117 clips with a person gives the same medians. A quarter of counted clips are below 65% usable at 4 m. The existing clips are not corner views and contain no medicine: re-run on pilot footage.
+- G5 (fall detection untouched): 304/304 previously passing tests still pass (401 pass now, including 97 new); the same 4 failures + 7 errors as before (TensorFlow/MediaPipe DLL blocked by Windows Application Control, pre-existing). No diff in realtime_fall_detection.py, src/posture, src/gait, src/detection, models/. Monitor cost 0.13 ms mean / 0.22 ms p95 per processed frame (budget 3 / 6 ms); about 1 ms on real MediaPipe output.
+- Container detector (G3, report only, COCO bottle/cup proxy, 3 epochs on CPU): pipeline builds, trains, evaluates and runs crop inference offline. Test mAP50 0.301 normal → 0.193 software-darkened. Recall under 16 px: 5% bottle / 11% cup (a pill bottle at 3-5 m is 11-19 px), which is why inference uses full-resolution crops. Crop inference 78 ms each, about 0.9 ms per frame averaged at one run every 3 s. Details: results/medication_adherence/container_proxy_eval.md.
+
+### Assumptions (made without asking; change if wrong)
+- Camera: high corner, 3-5 m (config 4.0 m), 2.4 m high, 35° down, 69° lens, 1080p. All in `configs/adherence.yaml: camera`.
+- MediaPipe is imported with TensorFlow marked absent (`src/adherence/mp_compat.py`): a Windows Application Control policy blocks a TensorFlow DLL on this machine, and MediaPipe treats TF as optional. The fall pipeline's own imports are unchanged.
+- Ultralytics always runs with YOLO_OFFLINE=1 (no analytics, no downloads) and plots off.
+- The VLM review prompt lives in `src/adherence/vlm_review.py` (version med-v1), not in `src/vlm/prompts.py`, so the fall-verification bake-off prompt and version are unchanged.
+- Proxy container weights live in `runs/container_proxy/` (git-ignored), not `models/`, so the tracked fall models folder is untouched.
+- Synthetic noise levels (nominal: 10% missed contacts, 10% short/drink confusion, 5% missed touches, 1 s jitter) were set before the first run and not changed after seeing results.
+- Synthetic scenarios place the pill 3-10 s after the touch (our assumption), so the touch→mouth limit was not tuned below 15 s.
+- Clemson time = sample index / 15 Hz (rate from the dataset paper).
+- ExDark is not on this machine and nothing may be downloaded, so "dim" = software-darkened COCO images and a noisier simulation.
+- The COCO-pretrained yolov8n saw these COCO train2017 images, so proxy detector scores are optimistic.
+- Container proxy trained for 3 epochs only (CPU at ~11 s per batch; 10 epochs would take ~4 h). It proves the pipeline, nothing more.
+- Dashboard: `main` does not accept the `medication` event type yet; the adapter defaults to a local dry-run file.
+- `requirements.txt`: added PyYAML and requests (already installed as indirect dependencies; checked with `pip install --dry-run --no-index` and `pip check`). A fresh full install was not run (needs network).
+
+### Decisions awaiting team sign-off
+- Labelling spec v0.2 PROPOSED items: one event per dose (n_doses); completed=0 for dropped / not swallowed / poured-not-taken; label hidden events with occ; the drink after medicine is part of take_medicine; an eat run ends after 60 s; a drink may overlap an eat run; the `syrup_bottle` class; two-labeller thresholds (18/20, 1 s).
+- `tablet_requires_drink: true` (costs recall: about 1/3 of real doses → UNCONFIRMED in simulation).
+- Meal guard ON (mid-meal doses → UNCONFIRMED → VLM/caregiver).
+- Real-data pass/fail thresholds in `docs/MEDICATION_EVAL_CRITERIA.md` (proposed section).
+- Dashboard schema change for `type: medication` (`docs/MEDICATION_DASHBOARD_INTEGRATION.md`).
+
+### Exact next steps when data arrives
+Toyota Smarthome:
+1. Unzip to `datasets/toyota_smarthome/` on a local, NOT cloud-synced disk (licence: personal, local only, no uploads; cite Das et al. ICCV 2019).
+2. `python -m src.adherence.data.toyota_smarthome --check`; fix `configs/toyota_smarthome.yaml` (filename_pattern / annotations) until the file names parse; read `relevant_labels`, fill `label_map`, set `label_map_verified: true`.
+3. Run the hand-to-mouth features + sequence rule on its take-pills / drink / eat clips (adapt `run_clip.py`); re-tune `contact.*` and `sequence.*` on train subjects only; report on held-out subjects.
+Our footage:
+1. Follow `docs/MEDICATION_FILMING_PROTOCOL.md`; pick the held-out actors on day one.
+2. Fill `sessions.csv`, `labels/events.csv` and `labels/dose_windows.csv` from `docs/templates/`; mark zones in `zones.yaml`; run `python -m src.adherence.data.custom_footage --check`.
+3. Pilot (Phase 1): `python -m src.adherence.phase0_visibility` on the pilot clips (the real G4), then `python -m src.adherence.run_clip footage --split train`; fix the rules; do the two-labeller check.
+4. Box containers in CVAT (`docs/MEDICATION_CVAT_CHECKLIST.md`), add a `build-yolo` path in `container_training.py` for the export, train the real container model (>= 640, crops), and set `container_detector.enabled: true`.
+5. Final: `python -m src.adherence.run_clip footage --split test` → real numbers in the criteria's order.
+6. Measure whether the hand travels straight from the container to the mouth (zone release → contact gap); it is the most promising fix for the remaining false Taken (touch → face touch → water).

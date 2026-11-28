@@ -1,0 +1,3 @@
+session_id,date,room,actor_id,camera_id,camera_distance_m,camera_height_m,camera_elevation_deg,light,split,notes
+S01,2026-12-02,bedroom_A,A01,corner1,3.5,2.4,35,normal,train,
+S07,2026-12-04,lounge_B,A05,corner2,4.2,2.5,40,dim,test,held-out actor

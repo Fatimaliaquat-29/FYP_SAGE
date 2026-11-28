@@ -1,0 +1,23 @@
+# Example dose schedule. The caregiver fills this in; the camera never guesses
+# the form of a medicine.
+#   form:       tablet | liquid
+#   method:     tablet -> oral;  liquid -> direct (from the bottle) | spoon | cup
+#   n_expected: pills (tablet) or spoonfuls/cups (liquid) in this dose
+#   due:        "HH:MM" local time (live) or seconds on the clip clock (offline)
+patient: P001
+doses:
+  - dose_id: morning_tablets
+    due: "08:00"
+    form: tablet
+    method: oral
+    n_expected: 2
+  - dose_id: cough_syrup
+    due: "13:00"
+    form: liquid
+    method: spoon
+    n_expected: 2
+  - dose_id: evening_tablet
+    due: "20:00"
+    form: tablet
+    method: oral
+    n_expected: 1

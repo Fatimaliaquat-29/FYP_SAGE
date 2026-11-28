@@ -1,0 +1,5 @@
+event_id,clip,actor_id,session_id,camera,camera_distance_m,light,start_s,end_s,label,form,method,container,vessel,n_doses,has_drink,completed,occ,unsure,labeller,notes
+E0001,S01_take_01.mp4,A01,S01,corner1,3.5,normal,12.4,41.0,take_medicine,tablet,oral,pill_bottle,glass,2,1,1,none,0,lab1,
+E0002,S01_take_01.mp4,A01,S01,corner1,3.5,normal,80.2,84.9,take_medicine,liquid,spoon,syrup_bottle,spoon,1,0,1,partial,0,lab1,turned slightly away
+E0003,S01_snack_01.mp4,A01,S01,corner1,3.5,normal,5.0,96.3,eat,,,none,none,,,,none,0,lab1,biscuits
+E0004,S01_snack_01.mp4,A01,S01,corner1,3.5,normal,50.1,53.8,drink,,,none,cup,,,,none,0,lab1,drink inside the eat run

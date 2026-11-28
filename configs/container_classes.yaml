@@ -1,0 +1,30 @@
+# Container detector class lists. This model is SEPARATE from the person/fall
+# model, so its classes start at 0. Do NOT add these to
+# src/detection/sage_classes.py (that list is the fall model's contract).
+
+# Final classes, for when our own labelled footage exists. syrup_bottle is
+# PROPOSED (team sign-off pending).
+real:
+  0: pill_bottle
+  1: blister_pack
+  2: pill_organizer
+  3: syrup_bottle
+
+# Proxy classes trained NOW from the local COCO subset. These are drink
+# bottles and cups, NOT medicine containers. They only prove the pipeline.
+proxy:
+  0: bottle
+  1: cup
+
+# Which local COCO-subset class indices feed each proxy class
+# (datasets/coco_subset uses the SAGE_CLASSES numbering).
+proxy_source_indices:
+  bottle: 1
+  cup: 2
+
+# Which detected classes count as what, for the sequence rule.
+# The proxy "bottle" is deliberately NOT a medicine container: a water bottle
+# next to the hand must never start a dose episode.
+roles:
+  medicine_container: [pill_bottle, blister_pack, pill_organizer, syrup_bottle]
+  drink_vessel: [cup, bottle]

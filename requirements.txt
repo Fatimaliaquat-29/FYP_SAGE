@@ -46,6 +46,14 @@ tensorflow-cpu
 ultralytics
 
 
+# --- Medication adherence (src/adherence) -------------------------------------
+# Imported directly by the adherence package (configs/*.yaml, local-only
+# llama-server and dashboard clients). Both were already installed as
+# dependencies of ultralytics / the VLM client; listed here explicitly.
+PyYAML>=6.0,<7
+requests>=2.31,<3
+
+
 # --- Dataset download (COCO subset) -------------------------------------------
 # Only needed if regenerating datasets/coco_subset/ from scratch.
 # fetch_coco_subset.py uses FiftyOne to download a class-filtered COCO subset.

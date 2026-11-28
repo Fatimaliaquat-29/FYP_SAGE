@@ -1,0 +1,45 @@
+# Toyota Smarthome loader settings. VERIFY EVERYTHING BELOW ON ARRIVAL:
+# the layout and names here are what the paper/project page suggest, not facts
+# checked against the download. Run:
+#   python -m src.adherence.data.toyota_smarthome --check
+# and fix this file until it reports no problems.
+#
+# Licence: personal, non-transferable, local use only. Keep the data on a local
+# disk that is NOT synced to OneDrive/Dropbox/Google Drive/iCloud, never upload
+# frames anywhere (Roboflow, cloud CVAT, hosted VLM APIs), cite Das et al. ICCV 2019.
+
+root: datasets/toyota_smarthome      # git-ignored (datasets/)
+allow_cloud_sync: false
+videos_dir: ""                       # sub-folder holding the videos, "" = anywhere under root
+video_exts: [".mp4", ".avi"]
+
+# Trimmed version (one activity per clip). Expected name, e.g.
+#   Drink.Fromcup_p02_r00_v05_c03.mp4  -> activity, subject, repetition, video, camera
+# VERIFY: the exact pattern on arrival.
+filename_pattern: '^(?P<activity>[A-Za-z]+(?:\.[A-Za-z_]+)?)_(?P<subject>p\d+)_r(?P<rep>\d+)_v(?P<video>\d+)_c(?P<camera>\d+)$'
+
+# Untrimmed version (long videos + time-stamped labels). Fill in once seen.
+annotations:
+  dir: null                          # e.g. "Annotations"
+  glob: "*.csv"
+  columns:                           # our name -> column name in their file
+    label: event
+    start: start_frame
+    end: end_frame
+
+# Used only to LIST candidate labels in the dry run; nothing is assumed.
+relevant_keywords: [pill, medic, drink, eat, pour]
+
+# Raw label -> our label (take_medicine | drink | eat | other_hand_to_mouth).
+# Candidates only. Set label_map_verified: true after a person has checked
+# them against the dry-run output.
+label_map: {}
+#   Takepills: take_medicine
+#   Drink.Fromcup: drink
+#   Drink.Frombottle: drink
+#   Eat.Snack: eat
+label_map_verified: false
+
+# Held-out subjects for evaluation (by subject, never by clip).
+test_fraction: 0.2
+seed: 0

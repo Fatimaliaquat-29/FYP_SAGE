@@ -1,0 +1,101 @@
+{
+ "weights": "C:\\Users\\ORACLE\\Repositories\\FYP_SAGE\\runs\\container_proxy\\proxy\\weights\\best.pt",
+ "imgsz": 640,
+ "classes": {
+  "0": "bottle",
+  "1": "cup"
+ },
+ "caveat": "COCO bottle/cup PROXY; pretrained weights saw COCO train2017 -> optimistic; 'dim' is software-darkened, not real low light",
+ "normal": {
+  "map50": 0.300743270820456,
+  "map50_95": 0.17637418908377572,
+  "ap50_per_class": {
+   "bottle": 0.3182321992271405,
+   "cup": 0.28325434241377145
+  },
+  "recall_by_size": {
+   "bottle": {
+    "tiny <16px": [
+     2,
+     44
+    ],
+    "small 16-32px": [
+     29,
+     132
+    ],
+    "medium 32-96px": [
+     86,
+     181
+    ],
+    "large >96px": [
+     14,
+     42
+    ]
+   },
+   "cup": {
+    "tiny <16px": [
+     6,
+     54
+    ],
+    "small 16-32px": [
+     25,
+     105
+    ],
+    "medium 32-96px": [
+     50,
+     170
+    ],
+    "large >96px": [
+     15,
+     71
+    ]
+   }
+  }
+ },
+ "dim_synthetic": {
+  "map50": 0.192986178151202,
+  "map50_95": 0.10664514804717229,
+  "ap50_per_class": {
+   "bottle": 0.19443418339973484,
+   "cup": 0.19153817290266917
+  },
+  "recall_by_size": {
+   "bottle": {
+    "tiny <16px": [
+     0,
+     44
+    ],
+    "small 16-32px": [
+     12,
+     132
+    ],
+    "medium 32-96px": [
+     43,
+     181
+    ],
+    "large >96px": [
+     6,
+     42
+    ]
+   },
+   "cup": {
+    "tiny <16px": [
+     1,
+     54
+    ],
+    "small 16-32px": [
+     14,
+     105
+    ],
+    "medium 32-96px": [
+     30,
+     170
+    ],
+    "large >96px": [
+     7,
+     71
+    ]
+   }
+  }
+ }
+}

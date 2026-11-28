@@ -1,0 +1,1492 @@
+{
+ "split": "dev",
+ "synthetic_nominal": {
+  "false_taken": {
+   "k": 12,
+   "n": 1100,
+   "rate": 0.01090909090909091,
+   "low": 0.006251274974290819,
+   "high": 0.018971184480036686
+  },
+  "taken_recall_tablet": {
+   "k": 184,
+   "n": 300,
+   "rate": 0.6133333333333333,
+   "low": 0.5571234733195609,
+   "high": 0.6666773492142857
+  },
+  "taken_recall_syrup_direct": {
+   "k": 161,
+   "n": 200,
+   "rate": 0.805,
+   "low": 0.744558352034882,
+   "high": 0.8539455843549424
+  },
+  "taken_recall_syrup_spoon": {
+   "k": 169,
+   "n": 200,
+   "rate": 0.845,
+   "low": 0.7883919410627441,
+   "high": 0.8886043148536146
+  },
+  "taken_recall_syrup_cup": {
+   "k": 77,
+   "n": 100,
+   "rate": 0.77,
+   "low": 0.6784543514317231,
+   "high": 0.841568452531236
+  },
+  "missed_detection": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "missed_or_unconfirmed": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "unknown_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "never_missed_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "double_dose": {
+   "k": 36,
+   "n": 100,
+   "rate": 0.36,
+   "low": 0.2727107459049014,
+   "high": 0.45764780018837914
+  },
+  "late": {
+   "k": 67,
+   "n": 100,
+   "rate": 0.67,
+   "low": 0.5730516033971139,
+   "high": 0.7543701620610456
+  },
+  "known_limit_not_swallowed_called_taken": {
+   "k": 62,
+   "n": 100,
+   "rate": 0.62,
+   "low": 0.5220957382071033,
+   "high": 0.7090255079986562
+  },
+  "unconfirmed_share_of_taken": {
+   "k": 390,
+   "n": 1200,
+   "rate": 0.325,
+   "low": 0.2990940683067442,
+   "high": 0.3520228228191315
+  },
+  "per_scenario": {
+   "drink_only_no_touch": {
+    "MISSED": 100
+   },
+   "not_swallowed": {
+    "TAKEN": 62,
+    "UNCONFIRMED": 31,
+    "MISSED": 7
+   },
+   "person_leaves_after_touch": {
+    "UNCONFIRMED": 95,
+    "UNKNOWN": 4,
+    "MISSED": 1
+   },
+   "pill_dropped": {
+    "UNCONFIRMED": 89,
+    "TAKEN": 4,
+    "MISSED": 7
+   },
+   "skipped_not_visible": {
+    "UNKNOWN": 100
+   },
+   "skipped_visible": {
+    "MISSED": 100
+   },
+   "snack_no_touch": {
+    "MISSED": 100
+   },
+   "syrup_cup": {
+    "UNCONFIRMED": 20,
+    "TAKEN": 77,
+    "MISSED": 3
+   },
+   "syrup_direct": {
+    "TAKEN": 81,
+    "MISSED": 7,
+    "UNCONFIRMED": 12
+   },
+   "syrup_direct_then_water": {
+    "TAKEN": 80,
+    "UNCONFIRMED": 16,
+    "MISSED": 4
+   },
+   "syrup_pour_not_taken": {
+    "UNCONFIRMED": 85,
+    "MISSED": 7,
+    "TAKEN": 8
+   },
+   "syrup_spoon_one": {
+    "TAKEN": 81,
+    "MISSED": 5,
+    "UNCONFIRMED": 14
+   },
+   "syrup_spoon_two": {
+    "TAKEN": 88,
+    "UNCONFIRMED": 9,
+    "MISSED": 3
+   },
+   "syrup_touch_then_soup": {
+    "UNCONFIRMED": 97,
+    "MISSED": 3
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "MISSED": 100
+   },
+   "tablet_double_dose": {
+    "TAKEN": 54,
+    "DOUBLE_DOSE": 36,
+    "UNCONFIRMED": 10
+   },
+   "tablet_late": {
+    "LATE": 67,
+    "UNCONFIRMED": 30,
+    "MISSED": 3
+   },
+   "tablet_no_drink": {
+    "UNCONFIRMED": 89,
+    "TAKEN": 5,
+    "MISSED": 6
+   },
+   "tablet_one_pill": {
+    "MISSED": 6,
+    "TAKEN": 55,
+    "UNCONFIRMED": 39
+   },
+   "tablet_three_pills_one_go": {
+    "TAKEN": 62,
+    "UNCONFIRMED": 35,
+    "MISSED": 3
+   },
+   "tablet_three_pills_separately": {
+    "TAKEN": 67,
+    "UNCONFIRMED": 25,
+    "MISSED": 8
+   },
+   "tablet_with_meal": {
+    "UNCONFIRMED": 91,
+    "MISSED": 9
+   },
+   "touch_only": {
+    "UNCONFIRMED": 95,
+    "MISSED": 5
+   },
+   "touch_then_snack": {
+    "UNCONFIRMED": 96,
+    "MISSED": 4
+   }
+  },
+  "expected_match": {
+   "drink_only_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "not_swallowed": {
+    "k": 62,
+    "n": 100,
+    "rate": 0.62,
+    "low": 0.5220957382071033,
+    "high": 0.7090255079986562
+   },
+   "person_leaves_after_touch": {
+    "k": 95,
+    "n": 100,
+    "rate": 0.95,
+    "low": 0.8882480347279118,
+    "high": 0.9784566385436864
+   },
+   "pill_dropped": {
+    "k": 89,
+    "n": 100,
+    "rate": 0.89,
+    "low": 0.8136853697209698,
+    "high": 0.9374586804477487
+   },
+   "skipped_not_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "skipped_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "snack_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "syrup_cup": {
+    "k": 77,
+    "n": 100,
+    "rate": 0.77,
+    "low": 0.6784543514317231,
+    "high": 0.841568452531236
+   },
+   "syrup_direct": {
+    "k": 81,
+    "n": 100,
+    "rate": 0.81,
+    "low": 0.7222097592919214,
+    "high": 0.8748534600729574
+   },
+   "syrup_direct_then_water": {
+    "k": 80,
+    "n": 100,
+    "rate": 0.8,
+    "low": 0.7111690380734977,
+    "high": 0.8666340774409013
+   },
+   "syrup_pour_not_taken": {
+    "k": 85,
+    "n": 100,
+    "rate": 0.85,
+    "low": 0.7671626666784216,
+    "high": 0.906940968088377
+   },
+   "syrup_spoon_one": {
+    "k": 81,
+    "n": 100,
+    "rate": 0.81,
+    "low": 0.7222097592919214,
+    "high": 0.8748534600729574
+   },
+   "syrup_spoon_two": {
+    "k": 88,
+    "n": 100,
+    "rate": 0.88,
+    "low": 0.8018773199709163,
+    "high": 0.9300066263473222
+   },
+   "syrup_touch_then_soup": {
+    "k": 97,
+    "n": 100,
+    "rate": 0.97,
+    "low": 0.915479219195973,
+    "high": 0.9897456617765851
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "tablet_double_dose": {
+    "k": 36,
+    "n": 100,
+    "rate": 0.36,
+    "low": 0.2727107459049014,
+    "high": 0.45764780018837914
+   },
+   "tablet_late": {
+    "k": 67,
+    "n": 100,
+    "rate": 0.67,
+    "low": 0.5730516033971139,
+    "high": 0.7543701620610456
+   },
+   "tablet_no_drink": {
+    "k": 89,
+    "n": 100,
+    "rate": 0.89,
+    "low": 0.8136853697209698,
+    "high": 0.9374586804477487
+   },
+   "tablet_one_pill": {
+    "k": 55,
+    "n": 100,
+    "rate": 0.55,
+    "low": 0.45244427031643447,
+    "high": 0.6438562489359654
+   },
+   "tablet_three_pills_one_go": {
+    "k": 62,
+    "n": 100,
+    "rate": 0.62,
+    "low": 0.5220957382071033,
+    "high": 0.7090255079986562
+   },
+   "tablet_three_pills_separately": {
+    "k": 67,
+    "n": 100,
+    "rate": 0.67,
+    "low": 0.5730516033971139,
+    "high": 0.7543701620610456
+   },
+   "tablet_with_meal": {
+    "k": 91,
+    "n": 100,
+    "rate": 0.91,
+    "low": 0.8377362530335634,
+    "high": 0.9519280048361151
+   },
+   "touch_only": {
+    "k": 95,
+    "n": 100,
+    "rate": 0.95,
+    "low": 0.8882480347279118,
+    "high": 0.9784566385436864
+   },
+   "touch_then_snack": {
+    "k": 96,
+    "n": 100,
+    "rate": 0.96,
+    "low": 0.9016278276739262,
+    "high": 0.984336949448152
+   }
+  },
+  "confusion": {
+   "drink": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 200,
+    "Unknown": 0
+   },
+   "eat": {
+    "Taken": 0,
+    "Unconfirmed": 193,
+    "Missed": 107,
+    "Unknown": 0
+   },
+   "none": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 100,
+    "Unknown": 100
+   },
+   "take_medicine_syrup": {
+    "Taken": 407,
+    "Unconfirmed": 71,
+    "Missed": 22,
+    "Unknown": 0
+   },
+   "take_medicine_tablet": {
+    "Taken": 346,
+    "Unconfirmed": 319,
+    "Missed": 35,
+    "Unknown": 0
+   },
+   "touch_only": {
+    "Taken": 74,
+    "Unconfirmed": 395,
+    "Missed": 27,
+    "Unknown": 4
+   }
+  }
+ },
+ "synthetic_stress": {
+  "false_taken": {
+   "k": 22,
+   "n": 1100,
+   "rate": 0.02,
+   "low": 0.013244191875297101,
+   "high": 0.030096809224860743
+  },
+  "taken_recall_tablet": {
+   "k": 119,
+   "n": 300,
+   "rate": 0.39666666666666667,
+   "low": 0.342949880504215,
+   "high": 0.45299642836198367
+  },
+  "taken_recall_syrup_direct": {
+   "k": 120,
+   "n": 200,
+   "rate": 0.6,
+   "low": 0.5308354385001253,
+   "high": 0.6653953603162106
+  },
+  "taken_recall_syrup_spoon": {
+   "k": 111,
+   "n": 200,
+   "rate": 0.555,
+   "low": 0.4857317563236392,
+   "high": 0.6221951830253456
+  },
+  "taken_recall_syrup_cup": {
+   "k": 50,
+   "n": 100,
+   "rate": 0.5,
+   "low": 0.40382982859014716,
+   "high": 0.5961701714098528
+  },
+  "missed_detection": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "missed_or_unconfirmed": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "unknown_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "never_missed_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "double_dose": {
+   "k": 16,
+   "n": 100,
+   "rate": 0.16,
+   "low": 0.10095202349473717,
+   "high": 0.24420444558894414
+  },
+  "late": {
+   "k": 35,
+   "n": 100,
+   "rate": 0.35,
+   "low": 0.2636410465347802,
+   "high": 0.4474573957080203
+  },
+  "known_limit_not_swallowed_called_taken": {
+   "k": 37,
+   "n": 100,
+   "rate": 0.37,
+   "low": 0.28182212569509163,
+   "high": 0.46779652424866885
+  },
+  "unconfirmed_share_of_taken": {
+   "k": 596,
+   "n": 1200,
+   "rate": 0.49666666666666665,
+   "low": 0.46843294089078297,
+   "high": 0.5249216665592337
+  },
+  "per_scenario": {
+   "drink_only_no_touch": {
+    "MISSED": 100
+   },
+   "not_swallowed": {
+    "TAKEN": 37,
+    "UNCONFIRMED": 56,
+    "MISSED": 7
+   },
+   "person_leaves_after_touch": {
+    "UNCONFIRMED": 94,
+    "UNKNOWN": 3,
+    "MISSED": 3
+   },
+   "pill_dropped": {
+    "TAKEN": 9,
+    "UNCONFIRMED": 82,
+    "MISSED": 9
+   },
+   "skipped_not_visible": {
+    "UNKNOWN": 100
+   },
+   "skipped_visible": {
+    "MISSED": 100
+   },
+   "snack_no_touch": {
+    "MISSED": 100
+   },
+   "syrup_cup": {
+    "TAKEN": 50,
+    "MISSED": 9,
+    "UNCONFIRMED": 41
+   },
+   "syrup_direct": {
+    "UNCONFIRMED": 29,
+    "TAKEN": 61,
+    "MISSED": 10
+   },
+   "syrup_direct_then_water": {
+    "TAKEN": 59,
+    "UNCONFIRMED": 35,
+    "MISSED": 6
+   },
+   "syrup_pour_not_taken": {
+    "TAKEN": 11,
+    "UNCONFIRMED": 71,
+    "MISSED": 18
+   },
+   "syrup_spoon_one": {
+    "UNCONFIRMED": 41,
+    "TAKEN": 46,
+    "MISSED": 13
+   },
+   "syrup_spoon_two": {
+    "UNCONFIRMED": 19,
+    "TAKEN": 65,
+    "MISSED": 16
+   },
+   "syrup_touch_then_soup": {
+    "UNCONFIRMED": 91,
+    "MISSED": 9
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "MISSED": 99,
+    "UNKNOWN": 1
+   },
+   "tablet_double_dose": {
+    "DOUBLE_DOSE": 16,
+    "UNCONFIRMED": 49,
+    "TAKEN": 34,
+    "MISSED": 1
+   },
+   "tablet_late": {
+    "UNCONFIRMED": 59,
+    "LATE": 35,
+    "MISSED": 6
+   },
+   "tablet_no_drink": {
+    "UNCONFIRMED": 85,
+    "MISSED": 12,
+    "TAKEN": 3
+   },
+   "tablet_one_pill": {
+    "TAKEN": 38,
+    "UNCONFIRMED": 54,
+    "MISSED": 8
+   },
+   "tablet_three_pills_one_go": {
+    "UNCONFIRMED": 57,
+    "TAKEN": 33,
+    "MISSED": 10
+   },
+   "tablet_three_pills_separately": {
+    "MISSED": 11,
+    "TAKEN": 48,
+    "UNCONFIRMED": 41
+   },
+   "tablet_with_meal": {
+    "MISSED": 14,
+    "UNCONFIRMED": 86
+   },
+   "touch_only": {
+    "UNCONFIRMED": 91,
+    "MISSED": 9
+   },
+   "touch_then_snack": {
+    "UNCONFIRMED": 86,
+    "MISSED": 12,
+    "TAKEN": 2
+   }
+  },
+  "expected_match": {
+   "drink_only_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "not_swallowed": {
+    "k": 37,
+    "n": 100,
+    "rate": 0.37,
+    "low": 0.28182212569509163,
+    "high": 0.46779652424866885
+   },
+   "person_leaves_after_touch": {
+    "k": 94,
+    "n": 100,
+    "rate": 0.94,
+    "low": 0.8752303146877748,
+    "high": 0.9722142547333433
+   },
+   "pill_dropped": {
+    "k": 82,
+    "n": 100,
+    "rate": 0.82,
+    "low": 0.7333246397578691,
+    "high": 0.8829986834574896
+   },
+   "skipped_not_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "skipped_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "snack_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "syrup_cup": {
+    "k": 50,
+    "n": 100,
+    "rate": 0.5,
+    "low": 0.40382982859014716,
+    "high": 0.5961701714098528
+   },
+   "syrup_direct": {
+    "k": 61,
+    "n": 100,
+    "rate": 0.61,
+    "low": 0.5120283616749817,
+    "high": 0.699832780680298
+   },
+   "syrup_direct_then_water": {
+    "k": 59,
+    "n": 100,
+    "rate": 0.59,
+    "low": 0.4920125056109662,
+    "high": 0.6813284290433533
+   },
+   "syrup_pour_not_taken": {
+    "k": 71,
+    "n": 100,
+    "rate": 0.71,
+    "low": 0.6146092505999207,
+    "high": 0.7898529302601586
+   },
+   "syrup_spoon_one": {
+    "k": 46,
+    "n": 100,
+    "rate": 0.46,
+    "low": 0.36560643853331865,
+    "high": 0.5573531460647615
+   },
+   "syrup_spoon_two": {
+    "k": 65,
+    "n": 100,
+    "rate": 0.65,
+    "low": 0.5525426042919797,
+    "high": 0.7363589534652197
+   },
+   "syrup_touch_then_soup": {
+    "k": 91,
+    "n": 100,
+    "rate": 0.91,
+    "low": 0.8377362530335634,
+    "high": 0.9519280048361151
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "k": 99,
+    "n": 100,
+    "rate": 0.99,
+    "low": 0.9455124752390653,
+    "high": 0.9982326134344526
+   },
+   "tablet_double_dose": {
+    "k": 16,
+    "n": 100,
+    "rate": 0.16,
+    "low": 0.10095202349473717,
+    "high": 0.24420444558894414
+   },
+   "tablet_late": {
+    "k": 35,
+    "n": 100,
+    "rate": 0.35,
+    "low": 0.2636410465347802,
+    "high": 0.4474573957080203
+   },
+   "tablet_no_drink": {
+    "k": 85,
+    "n": 100,
+    "rate": 0.85,
+    "low": 0.7671626666784216,
+    "high": 0.906940968088377
+   },
+   "tablet_one_pill": {
+    "k": 38,
+    "n": 100,
+    "rate": 0.38,
+    "low": 0.2909744920013438,
+    "high": 0.47790426179289663
+   },
+   "tablet_three_pills_one_go": {
+    "k": 33,
+    "n": 100,
+    "rate": 0.33,
+    "low": 0.24562983793895452,
+    "high": 0.4269483966028862
+   },
+   "tablet_three_pills_separately": {
+    "k": 48,
+    "n": 100,
+    "rate": 0.48,
+    "low": 0.38464384320080547,
+    "high": 0.5768359490982345
+   },
+   "tablet_with_meal": {
+    "k": 86,
+    "n": 100,
+    "rate": 0.86,
+    "low": 0.7786263961619276,
+    "high": 0.914737342455351
+   },
+   "touch_only": {
+    "k": 91,
+    "n": 100,
+    "rate": 0.91,
+    "low": 0.8377362530335634,
+    "high": 0.9519280048361151
+   },
+   "touch_then_snack": {
+    "k": 86,
+    "n": 100,
+    "rate": 0.86,
+    "low": 0.7786263961619276,
+    "high": 0.914737342455351
+   }
+  },
+  "confusion": {
+   "drink": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 199,
+    "Unknown": 1
+   },
+   "eat": {
+    "Taken": 2,
+    "Unconfirmed": 177,
+    "Missed": 121,
+    "Unknown": 0
+   },
+   "none": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 100,
+    "Unknown": 100
+   },
+   "take_medicine_syrup": {
+    "Taken": 281,
+    "Unconfirmed": 165,
+    "Missed": 54,
+    "Unknown": 0
+   },
+   "take_medicine_tablet": {
+    "Taken": 207,
+    "Unconfirmed": 431,
+    "Missed": 62,
+    "Unknown": 0
+   },
+   "touch_only": {
+    "Taken": 57,
+    "Unconfirmed": 394,
+    "Missed": 46,
+    "Unknown": 3
+   }
+  }
+ },
+ "clemson_nominal": {
+  "false_taken_incidental": {
+   "k": 9,
+   "n": 842,
+   "rate": 0.010688836104513063,
+   "low": 0.00563340033215643,
+   "high": 0.02018892857670783
+  },
+  "false_taken_meal_only": {
+   "k": 0,
+   "n": 842,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.004541748715125858
+  },
+  "taken_recall_meal_dose": {
+   "k": 58,
+   "n": 842,
+   "rate": 0.0688836104513064,
+   "low": 0.05366212397937564,
+   "high": 0.08802114153984214
+  },
+  "meal_dose_missed": {
+   "k": 0,
+   "n": 842,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.004541748715125858
+  },
+  "per_scenario": {
+   "meal_dose": {
+    "UNCONFIRMED": 784,
+    "TAKEN": 58
+   },
+   "meal_incidental": {
+    "UNCONFIRMED": 833,
+    "TAKEN": 9
+   },
+   "meal_only": {
+    "MISSED": 842
+   }
+  },
+  "confusion": {
+   "meal_dose": {
+    "Taken": 58,
+    "Unconfirmed": 784,
+    "Missed": 0,
+    "Unknown": 0
+   },
+   "meal_incidental": {
+    "Taken": 9,
+    "Unconfirmed": 833,
+    "Missed": 0,
+    "Unknown": 0
+   },
+   "meal_only": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 842,
+    "Unknown": 0
+   }
+  }
+ },
+ "synthetic_dim": {
+  "false_taken": {
+   "k": 7,
+   "n": 1100,
+   "rate": 0.006363636363636364,
+   "low": 0.003085872844492905,
+   "high": 0.013077315786919425
+  },
+  "taken_recall_tablet": {
+   "k": 105,
+   "n": 300,
+   "rate": 0.35,
+   "low": 0.2982310964752725,
+   "high": 0.4055619325240481
+  },
+  "taken_recall_syrup_direct": {
+   "k": 132,
+   "n": 200,
+   "rate": 0.66,
+   "low": 0.5918836703220929,
+   "high": 0.7220856077840445
+  },
+  "taken_recall_syrup_spoon": {
+   "k": 98,
+   "n": 200,
+   "rate": 0.49,
+   "low": 0.4215615528275274,
+   "high": 0.5588153672908391
+  },
+  "taken_recall_syrup_cup": {
+   "k": 52,
+   "n": 100,
+   "rate": 0.52,
+   "low": 0.4231640509017654,
+   "high": 0.6153561567991945
+  },
+  "missed_detection": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "missed_or_unconfirmed": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "unknown_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "never_missed_when_not_visible": {
+   "k": 100,
+   "n": 100,
+   "rate": 1.0,
+   "low": 0.9630051925239981,
+   "high": 0.9999999999999999
+  },
+  "double_dose": {
+   "k": 13,
+   "n": 100,
+   "rate": 0.13,
+   "low": 0.07757093858414264,
+   "high": 0.20980521894809878
+  },
+  "late": {
+   "k": 37,
+   "n": 100,
+   "rate": 0.37,
+   "low": 0.28182212569509163,
+   "high": 0.46779652424866885
+  },
+  "known_limit_not_swallowed_called_taken": {
+   "k": 30,
+   "n": 100,
+   "rate": 0.3,
+   "low": 0.21894753866228117,
+   "high": 0.39585038432811953
+  },
+  "unconfirmed_share_of_taken": {
+   "k": 566,
+   "n": 1200,
+   "rate": 0.4716666666666667,
+   "low": 0.4435573335736305,
+   "high": 0.49995682975151123
+  },
+  "per_scenario": {
+   "drink_only_no_touch": {
+    "MISSED": 100
+   },
+   "not_swallowed": {
+    "UNCONFIRMED": 52,
+    "TAKEN": 30,
+    "MISSED": 18
+   },
+   "person_leaves_after_touch": {
+    "UNCONFIRMED": 88,
+    "MISSED": 3,
+    "UNKNOWN": 9
+   },
+   "pill_dropped": {
+    "UNCONFIRMED": 84,
+    "MISSED": 14,
+    "TAKEN": 2
+   },
+   "skipped_not_visible": {
+    "UNKNOWN": 100
+   },
+   "skipped_visible": {
+    "MISSED": 100
+   },
+   "snack_no_touch": {
+    "MISSED": 100
+   },
+   "syrup_cup": {
+    "TAKEN": 52,
+    "UNCONFIRMED": 39,
+    "MISSED": 9
+   },
+   "syrup_direct": {
+    "TAKEN": 72,
+    "UNCONFIRMED": 20,
+    "MISSED": 8
+   },
+   "syrup_direct_then_water": {
+    "MISSED": 15,
+    "UNCONFIRMED": 25,
+    "TAKEN": 60
+   },
+   "syrup_pour_not_taken": {
+    "UNCONFIRMED": 89,
+    "MISSED": 8,
+    "TAKEN": 3
+   },
+   "syrup_spoon_one": {
+    "TAKEN": 42,
+    "UNCONFIRMED": 46,
+    "MISSED": 12
+   },
+   "syrup_spoon_two": {
+    "TAKEN": 56,
+    "UNCONFIRMED": 25,
+    "MISSED": 19
+   },
+   "syrup_touch_then_soup": {
+    "UNCONFIRMED": 89,
+    "MISSED": 11
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "MISSED": 100
+   },
+   "tablet_double_dose": {
+    "UNCONFIRMED": 40,
+    "DOUBLE_DOSE": 13,
+    "TAKEN": 46,
+    "MISSED": 1
+   },
+   "tablet_late": {
+    "MISSED": 14,
+    "UNCONFIRMED": 49,
+    "LATE": 37
+   },
+   "tablet_no_drink": {
+    "UNCONFIRMED": 84,
+    "TAKEN": 5,
+    "MISSED": 11
+   },
+   "tablet_one_pill": {
+    "UNCONFIRMED": 68,
+    "MISSED": 11,
+    "TAKEN": 21
+   },
+   "tablet_three_pills_one_go": {
+    "UNCONFIRMED": 48,
+    "TAKEN": 33,
+    "MISSED": 19
+   },
+   "tablet_three_pills_separately": {
+    "TAKEN": 51,
+    "MISSED": 9,
+    "UNCONFIRMED": 40
+   },
+   "tablet_with_meal": {
+    "UNCONFIRMED": 82,
+    "MISSED": 18
+   },
+   "touch_only": {
+    "UNCONFIRMED": 82,
+    "MISSED": 18
+   },
+   "touch_then_snack": {
+    "UNCONFIRMED": 88,
+    "MISSED": 10,
+    "TAKEN": 2
+   }
+  },
+  "expected_match": {
+   "drink_only_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "not_swallowed": {
+    "k": 30,
+    "n": 100,
+    "rate": 0.3,
+    "low": 0.21894753866228117,
+    "high": 0.39585038432811953
+   },
+   "person_leaves_after_touch": {
+    "k": 88,
+    "n": 100,
+    "rate": 0.88,
+    "low": 0.8018773199709163,
+    "high": 0.9300066263473222
+   },
+   "pill_dropped": {
+    "k": 84,
+    "n": 100,
+    "rate": 0.84,
+    "low": 0.7557955544110557,
+    "high": 0.8990479765052628
+   },
+   "skipped_not_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "skipped_visible": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "snack_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "syrup_cup": {
+    "k": 52,
+    "n": 100,
+    "rate": 0.52,
+    "low": 0.4231640509017654,
+    "high": 0.6153561567991945
+   },
+   "syrup_direct": {
+    "k": 72,
+    "n": 100,
+    "rate": 0.72,
+    "low": 0.6251178763865427,
+    "high": 0.7986044083240164
+   },
+   "syrup_direct_then_water": {
+    "k": 60,
+    "n": 100,
+    "rate": 0.6,
+    "low": 0.5020007846184025,
+    "high": 0.6906002538863971
+   },
+   "syrup_pour_not_taken": {
+    "k": 89,
+    "n": 100,
+    "rate": 0.89,
+    "low": 0.8136853697209698,
+    "high": 0.9374586804477487
+   },
+   "syrup_spoon_one": {
+    "k": 42,
+    "n": 100,
+    "rate": 0.42,
+    "low": 0.327982249185113,
+    "high": 0.5179369200110473
+   },
+   "syrup_spoon_two": {
+    "k": 56,
+    "n": 100,
+    "rate": 0.56,
+    "low": 0.4622792771125631,
+    "high": 0.6532813459903167
+   },
+   "syrup_touch_then_soup": {
+    "k": 89,
+    "n": 100,
+    "rate": 0.89,
+    "low": 0.8136853697209698,
+    "high": 0.9374586804477487
+   },
+   "syrup_water_from_bottle_no_touch": {
+    "k": 100,
+    "n": 100,
+    "rate": 1.0,
+    "low": 0.9630051925239981,
+    "high": 0.9999999999999999
+   },
+   "tablet_double_dose": {
+    "k": 13,
+    "n": 100,
+    "rate": 0.13,
+    "low": 0.07757093858414264,
+    "high": 0.20980521894809878
+   },
+   "tablet_late": {
+    "k": 37,
+    "n": 100,
+    "rate": 0.37,
+    "low": 0.28182212569509163,
+    "high": 0.46779652424866885
+   },
+   "tablet_no_drink": {
+    "k": 84,
+    "n": 100,
+    "rate": 0.84,
+    "low": 0.7557955544110557,
+    "high": 0.8990479765052628
+   },
+   "tablet_one_pill": {
+    "k": 21,
+    "n": 100,
+    "rate": 0.21,
+    "low": 0.14165549531645788,
+    "high": 0.2998014930196232
+   },
+   "tablet_three_pills_one_go": {
+    "k": 33,
+    "n": 100,
+    "rate": 0.33,
+    "low": 0.24562983793895452,
+    "high": 0.4269483966028862
+   },
+   "tablet_three_pills_separately": {
+    "k": 51,
+    "n": 100,
+    "rate": 0.51,
+    "low": 0.4134784047743415,
+    "high": 0.6057816990761385
+   },
+   "tablet_with_meal": {
+    "k": 82,
+    "n": 100,
+    "rate": 0.82,
+    "low": 0.7333246397578691,
+    "high": 0.8829986834574896
+   },
+   "touch_only": {
+    "k": 82,
+    "n": 100,
+    "rate": 0.82,
+    "low": 0.7333246397578691,
+    "high": 0.8829986834574896
+   },
+   "touch_then_snack": {
+    "k": 88,
+    "n": 100,
+    "rate": 0.88,
+    "low": 0.8018773199709163,
+    "high": 0.9300066263473222
+   }
+  },
+  "confusion": {
+   "drink": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 200,
+    "Unknown": 0
+   },
+   "eat": {
+    "Taken": 2,
+    "Unconfirmed": 177,
+    "Missed": 121,
+    "Unknown": 0
+   },
+   "none": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 100,
+    "Unknown": 100
+   },
+   "take_medicine_syrup": {
+    "Taken": 282,
+    "Unconfirmed": 155,
+    "Missed": 63,
+    "Unknown": 0
+   },
+   "take_medicine_tablet": {
+    "Taken": 206,
+    "Unconfirmed": 411,
+    "Missed": 83,
+    "Unknown": 0
+   },
+   "touch_only": {
+    "Taken": 35,
+    "Unconfirmed": 395,
+    "Missed": 61,
+    "Unknown": 9
+   }
+  }
+ },
+ "clemson_dim": {
+  "false_taken_incidental": {
+   "k": 25,
+   "n": 842,
+   "rate": 0.029691211401425176,
+   "low": 0.02019070873394372,
+   "high": 0.04346376274156658
+  },
+  "false_taken_meal_only": {
+   "k": 0,
+   "n": 842,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.004541748715125858
+  },
+  "taken_recall_meal_dose": {
+   "k": 84,
+   "n": 842,
+   "rate": 0.0997624703087886,
+   "low": 0.08130222093262954,
+   "high": 0.12185827625738807
+  },
+  "meal_dose_missed": {
+   "k": 0,
+   "n": 842,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.004541748715125858
+  },
+  "per_scenario": {
+   "meal_dose": {
+    "UNCONFIRMED": 758,
+    "TAKEN": 84
+   },
+   "meal_incidental": {
+    "UNCONFIRMED": 817,
+    "TAKEN": 25
+   },
+   "meal_only": {
+    "MISSED": 842
+   }
+  },
+  "confusion": {
+   "meal_dose": {
+    "Taken": 84,
+    "Unconfirmed": 758,
+    "Missed": 0,
+    "Unknown": 0
+   },
+   "meal_incidental": {
+    "Taken": 25,
+    "Unconfirmed": 817,
+    "Missed": 0,
+    "Unknown": 0
+   },
+   "meal_only": {
+    "Taken": 0,
+    "Unconfirmed": 0,
+    "Missed": 842,
+    "Unknown": 0
+   }
+  }
+ },
+ "gates_g1": [
+  {
+   "metric": "false_taken",
+   "field": "rate",
+   "op": "<=",
+   "threshold": 0.01,
+   "value": 0.01090909090909091,
+   "n": 1100,
+   "pass": false
+  },
+  {
+   "metric": "false_taken",
+   "field": "high",
+   "op": "<=",
+   "threshold": 0.02,
+   "value": 0.018971184480036686,
+   "n": 1100,
+   "pass": true
+  },
+  {
+   "metric": "taken_recall_tablet",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.9,
+   "value": 0.6133333333333333,
+   "n": 300,
+   "pass": false
+  },
+  {
+   "metric": "taken_recall_syrup_direct",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.85,
+   "value": 0.805,
+   "n": 200,
+   "pass": false
+  },
+  {
+   "metric": "taken_recall_syrup_spoon",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.85,
+   "value": 0.845,
+   "n": 200,
+   "pass": false
+  },
+  {
+   "metric": "missed_detection",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.95,
+   "value": 1.0,
+   "n": 100,
+   "pass": true
+  },
+  {
+   "metric": "missed_or_unconfirmed",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.99,
+   "value": 1.0,
+   "n": 100,
+   "pass": true
+  },
+  {
+   "metric": "unknown_when_not_visible",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.95,
+   "value": 1.0,
+   "n": 100,
+   "pass": true
+  },
+  {
+   "metric": "double_dose",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.9,
+   "value": 0.36,
+   "n": 100,
+   "pass": false
+  },
+  {
+   "metric": "late",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.9,
+   "value": 0.67,
+   "n": 100,
+   "pass": false
+  }
+ ],
+ "gates_g2": [
+  {
+   "metric": "false_taken_incidental",
+   "field": "rate",
+   "op": "<=",
+   "threshold": 0.02,
+   "value": 0.010688836104513063,
+   "n": 842,
+   "pass": true
+  },
+  {
+   "metric": "false_taken_incidental",
+   "field": "high",
+   "op": "<=",
+   "threshold": 0.04,
+   "value": 0.02018892857670783,
+   "n": 842,
+   "pass": true
+  },
+  {
+   "metric": "taken_recall_meal_dose",
+   "field": "rate",
+   "op": ">=",
+   "threshold": 0.8,
+   "value": 0.0688836104513064,
+   "n": 842,
+   "pass": false
+  },
+  {
+   "metric": "meal_dose_missed",
+   "field": "rate",
+   "op": "<=",
+   "threshold": 0.0,
+   "value": 0.0,
+   "n": 842,
+   "pass": true
+  }
+ ],
+ "seconds": 38.2
+}

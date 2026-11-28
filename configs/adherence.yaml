@@ -1,0 +1,134 @@
+# Medication adherence: every tunable value lives here.
+#
+# PROVISIONAL: the rules this file encodes were PROPOSED in
+# docs/MEDICATION_LABELLING_SPEC.md and have NOT been signed off by the team.
+# Numbers marked "tuned" were chosen on dev data only (synthetic dev seeds and
+# the Clemson TRAIN split) -- see results/medication_adherence/.
+# Numbers marked "guess" have no data behind them yet; re-check on pilot footage.
+
+# Master switch. Off by default so nothing changes for the fall pipeline.
+enabled: false
+
+camera:
+  # Fixed hardware assumption until measured: high corner mount, looking
+  # down and across the room. Change these once the real values are measured.
+  distance_m: 4.0            # camera to the person / medicine spot (assumed 3-5 m)
+  height_m: 2.4              # mount height (guess)
+  elevation_deg: 35.0        # downward viewing angle (assumed 30-45)
+  horizontal_fov_deg: 69.0   # typical phone/webcam main lens (guess)
+  frame_width: 1920
+  frame_height: 1080
+
+processing:
+  # The monitor runs at most this many times per second, whatever the camera
+  # frame rate, so it stays cheap next to fall detection.
+  max_rate_hz: 10.0
+  # Landmark visibility needed before a point is used.
+  min_visibility: 0.5
+  # Prefer MediaPipe 3D world landmarks (metres, mostly view-independent) when
+  # present; fall back to 2D image landmarks corrected for the camera angle.
+  prefer_world_landmarks: true
+  # Body scale = max(torso length corrected for viewing angle,
+  #                  shoulder width / shoulder_to_torso_ratio).
+  # Taking the max protects against foreshortening of either segment.
+  # Never the person-box height (it halves when the person sits).
+  shoulder_to_torso_ratio: 0.78
+  # A person counts as visible when this share of the key landmarks
+  # (nose, shoulders, hips, wrists) is above min_visibility.
+  person_visible_min_share: 0.5
+
+contact:
+  # Hand-to-mouth distance in torso lengths (hand point = closest visible of
+  # wrist, index, pinky, thumb; mouth = mouth-corner midpoint, else nose).
+  enter_distance: 0.35       # guess
+  exit_distance: 0.50        # hysteresis, guess
+  min_frames: 2              # frames at max_rate_hz before a contact counts
+  max_gap_frames: 2          # tolerated drop-outs inside one contact
+  # Lift kinds. A pill lift and a bite look the same to the camera ("short");
+  # the sequence rule decides which it was from context.
+  short_max_duration_s: 2.5
+  drink_min_duration_s: 1.5
+  head_tilt_drink_deg: 12.0  # head tipped back during a drink (guess)
+  vessel_near_hand_distance: 0.6   # torso lengths, cup/bottle box to hand
+
+zone:
+  # Caregiver-marked medication spot, in normalised image coordinates
+  # [x_min, y_min, x_max, y_max]. Replace per room. null = no zone set.
+  rect: null
+  touch_min_frames: 3        # wrist inside the zone this many frames = touch
+  release_frames: 3
+  # Both hands at the zone (and close to each other) this long = pour.
+  pour_min_s: 1.0
+  pour_hands_distance: 0.5   # torso lengths between the two hand points
+
+sequence:
+  # Tablet: touch -> pill contact(s) -> drink.
+  touch_to_first_mouth_max_s: 30.0      # tuned (dev); grid 15/20/30, never below 15 on purpose
+  between_pill_contacts_max_s: 20.0
+  tablet_requires_drink: true      # PROPOSED rule, team to confirm
+  drink_within_s: 60.0             # T in the flowchart; tuned (dev): 60 and 90 tie
+  # Contacts allowed beyond the scheduled count before it looks like eating.
+  extra_contacts_allowed: 1        # tuned (dev); grid 0/1/2
+  # Eating guard: this many short contacts in the window before the touch, or
+  # after the episode ends, marks it as "meal context" -> Unconfirmed.
+  meal_guard_enabled: true         # tuned (dev): OFF gives 23% false Taken on Clemson
+  meal_window_s: 60.0
+  meal_min_contacts: 2             # tuned (dev); grid 2/3
+  # Syrup, direct from the bottle: the bottle reaches the mouth within this
+  # time of the touch.
+  carry_to_mouth_max_s: 15.0
+  # Syrup, spoon or cup: pour first, then spoon/cup to the mouth.
+  spoon_requires_pour: true
+  pour_to_mouth_max_s: 20.0        # tuned (dev); grid 10/20
+  between_spoon_contacts_max_s: 30.0
+  # An episode is closed when nothing happens for this long.
+  episode_quiet_s: 60.0
+
+decision:
+  window_before_min: 30      # dose window opens this long before the due time
+  window_after_min: 60       # and closes this long after it
+  late_grace_min: 60         # taken after the window but within this -> LATE
+  min_visible_share: 0.5     # below this, an untouched window is UNKNOWN, not MISSED
+  double_dose_min_separation_s: 120   # two complete intakes this far apart = 2 doses
+
+container_detector:
+  enabled: false             # no real container model exists yet
+  # COCO bottle/cup PROXY, not medicine. Kept under runs/ (git-ignored) so the
+  # tracked models/ folder of the fall pipeline is never touched.
+  model_path: runs/container_proxy/proxy/weights/best.pt
+  classes_file: configs/container_classes.yaml
+  imgsz: 640
+  conf: 0.25
+  every_s: 3.0               # run every few seconds, never every frame
+  # Crops are cut from the FULL-resolution frame around the hands and the
+  # medication zone, then fed at imgsz, so a 4 cm bottle at 3-5 m keeps its
+  # pixels instead of being shrunk away.
+  crop_px: 640
+  max_crops: 3
+  device: cpu
+
+fallback:
+  # Used when Phase 0 shows the wrist/mouth are rarely visible: a cup or
+  # container box next to the face counts as a mouth contact.
+  face_object_contact: false
+  face_object_distance: 0.5  # torso lengths from the mouth/nose point
+
+vlm_review:
+  enabled: false
+  # Local llama-server ONLY. Any non-loopback host is refused (Toyota
+  # Smarthome licence: data must not leave this machine).
+  base_url: http://127.0.0.1:8080
+  model: qwen3-vl-4b
+  timeout_s: 60
+  max_frames: 8
+  clip_buffer_s: 180         # in-memory frames kept for review, never written to disk
+  clip_fps: 1.0
+  max_side: 512
+
+dashboard:
+  enabled: false             # feature flag; needs the dashboard schema change first
+  mode: dry_run              # dry_run = write JSON lines locally; post = send to local dashboard
+  dry_run_path: results/medication_adherence/dashboard_events.jsonl
+  base_url: http://127.0.0.1:5000
+  api_key_env: SAGE_DASHBOARD_API_KEY
+  patient: P001
