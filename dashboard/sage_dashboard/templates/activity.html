@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }}: activity{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>What {{ patient.call_name }} has been doing</h1>
+  <p class="lead">From the camera{% if patient.room %} in the {{ patient.room|lower }}{% endif %}. Only short notes are kept, never video or pictures.</p>
+</div>
+
+{% include "_patient_tabs.html" %}
+
+<nav class="day-nav" aria-label="Choose a day">
+  <a class="button button-quiet" href="{{ url_for('views.patient_activity', patient_id=patient.id, day=previous_day) }}">← Day before</a>
+  <h2 class="day-label">{{ day_label }}{% if not is_today %} <span class="muted">({{ day.isoformat() }})</span>{% endif %}</h2>
+  {% if next_day %}<a class="button button-quiet" href="{{ url_for('views.patient_activity', patient_id=patient.id, day=next_day) }}">Day after →</a>{% else %}<span></span>{% endif %}
+</nav>
+
+{% if activity_now %}{% include "_activity_now.html" %}{% endif %}
+
+<div id="live-activity-report" data-live-region>
+<div class="grid-2">
+  <section class="card section" aria-labelledby="totals-heading">
+    <h2 id="totals-heading">How the day was spent</h2>
+    {% if totals.rows %}
+    <div class="activity-bar" role="img" aria-label="Share of watched time: {% for r in totals.rows %}{{ r.label }} {{ r.share }} percent{% if not loop.last %}, {% endif %}{% endfor %}">
+      {% for r in totals.rows if r.share > 0 %}<span class="activity-seg activity-{{ r.activity }}" style="flex-grow: {{ r.seconds }}" title="{{ r.label }}: {{ r.duration }}"></span>{% endfor %}
+    </div>
+    <ul class="activity-totals" aria-label="Time spent on each activity, {{ day_label|lower }}">
+      {% for r in totals.rows %}
+      <li class="activity-total">
+        <span class="activity-name"><span class="activity-dot activity-{{ r.activity }}" aria-hidden="true"></span>{{ r.label }}</span>
+        <span class="activity-amount"><strong>{{ r.duration }}</strong> <span class="muted">· {{ r.share }}% · {{ r.times }} {{ 'time' if r.times == 1 else 'times' }}</span></span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muted">The camera watched for {{ totals.tracked }} in all.
+      {% if falls %}<strong>{{ falls }} possible {{ 'fall was' if falls == 1 else 'falls were' }}</strong> noticed this day (see “Everything so far”).{% else %}No falls were noticed this day.{% endif %}</p>
+    {% else %}
+    <div class="empty-inline"><p>Nothing was seen {{ 'today' if is_today else 'on this day' }}. When the camera sees {{ patient.call_name }}, it will appear here by itself.</p></div>
+    {% endif %}
+  </section>
+
+  <section class="card section" aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">Through the day</h2>
+    {% if timeline.entries %}
+    <ol class="activity-timeline">
+      {% for item in timeline.entries %}
+      <li class="activity-item activity-item-{{ item.activity }}">
+        <time datetime="{{ item.iso }}">{{ item.time }}</time>
+        <span><span class="activity-dot activity-{{ item.activity }}" aria-hidden="true"></span>{{ item.label }}</span>
+        <span class="muted">{% if item.ongoing %}still going on ({{ item.duration }} so far){% else %}{{ item.duration }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if timeline.hidden %}<p class="muted">{{ timeline.hidden }} very short {{ 'moment is' if timeline.hidden == 1 else 'moments are' }} counted above but not listed here.</p>{% endif %}
+    {% else %}
+    <div class="empty-inline"><p>Nothing to list yet.</p></div>
+    {% endif %}
+  </section>
+</div>
+</div>
+<p class="muted small-print">Activities are worked out automatically from the camera and can be wrong, for example when only part of the body is in view.</p>
+{% endblock %}

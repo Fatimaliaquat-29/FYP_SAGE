@@ -1,0 +1,2492 @@
+{
+ "before": {
+  "clips": 64,
+  "frames": 13796,
+  "accuracy": 71.89765149318643,
+  "confusion": {
+   "Standing": {
+    "Standing": 5429,
+    "Sitting": 676,
+    "Lying": 139,
+    "Unknown": 260
+   },
+   "Sitting": {
+    "Standing": 610,
+    "Sitting": 739,
+    "Lying": 200,
+    "Unknown": 121
+   },
+   "Lying": {
+    "Standing": 547,
+    "Sitting": 970,
+    "Lying": 3751,
+    "Unknown": 260
+   },
+   "Not in frame": {
+    "Standing": 21,
+    "Sitting": 37,
+    "Lying": 0,
+    "Unknown": 36
+   }
+  },
+  "recall": {
+   "Standing": 83.47170971709717,
+   "Sitting": 44.25149700598802,
+   "Lying": 67.85455861070912,
+   "Not in frame": 0.0
+  },
+  "falls": {
+   "tp": 18,
+   "fn": 14,
+   "adl_fp": 7,
+   "adl_ok": 25
+  },
+  "fall_lists": {
+   "tp": [
+    "H0730_LyingdownSlowly",
+    "H0802_Fall_forward_2",
+    "S0722_newTest",
+    "S0722_Normal_Fall_2",
+    "S0722_normal",
+    "S0722_old",
+    "S0725_Fall_and_lie",
+    "S0725_Far_fall",
+    "S0725_Occluded_fall",
+    "S0725_Off_axis_fall",
+    "S0725_Side_fall",
+    "S0725_Slow_fall",
+    "S0807_Bed_lie",
+    "S0807_Bed_medium_pace_lie",
+    "S0807_Floor_lie_and_immediate_stand",
+    "S0807_Floor_long_lie",
+    "S0807_Floor_medium_pace_lie",
+    "S0807_Sofa_long_lie"
+   ],
+   "fn": [
+    "H0730_Moving_in_out_frame_withFall",
+    "H0730_Sitting_Lying_FewLandmarks_back",
+    "H0730_Sitting_Lying_FewLandmarks",
+    "S0722_Fall_Curled",
+    "S0722_Normal_Fall_1",
+    "S0725_Backward_fall",
+    "S0725_Chair_fall",
+    "S0807_Bed_lie_and_immediate_stand",
+    "S0807_Bed_long_lie",
+    "S0807_Floor_lie",
+    "S0807_Floor_partly_lie_beside_bed",
+    "S0807_Sofa_lie",
+    "S0807_Sofa_lie_and_immediate_stand",
+    "S0807_Sofa_medium_pace_lie"
+   ],
+   "adl_fp": [
+    "H0730_Bend_pickup_normalLight",
+    "H0802_Fall_backward_2",
+    "H0802_Fall_backward_3",
+    "H0802_Fall_backward_4",
+    "H0802_Fall_from_chair_2",
+    "H0802_Fall_slow_collapse",
+    "S0807_Other_walk_out_and_back"
+   ],
+   "adl_ok": [
+    "H0730_Bend_pickup_lowLight",
+    "H0730_Bend_pickup_normalLight_back",
+    "H0730_Bend_pickup_normalLight_leftRight",
+    "H0730_Bend_pickup_squat_lowLight",
+    "H0730_Bend_pickup_squat_normalLight",
+    "H0730_Kneeling",
+    "H0730_Moving_in_out_frame",
+    "H0730_Sit_Stand_AnklesInvisible",
+    "H0730_SitFast_GetupFast",
+    "H0730_SitFloor_lowKeypoints_crossedLegs",
+    "H0730_SitFloor_lowKeypoints",
+    "H0730_Sitting_HalfLandmarks",
+    "S0722_Fast_Sit",
+    "S0722_Lying_legs_straight",
+    "S0722_Lying_straight",
+    "S0722_Off_axis",
+    "S0722_Sit_1",
+    "S0722_Sit_2",
+    "S0722_Sit_3",
+    "S0722_Standing_1",
+    "S0722_Standing_2",
+    "S0722_Standing_3",
+    "S0807_Other_occluded_crouch",
+    "S0807_Other_occluded_stand",
+    "S0807_Other_sit_desk"
+   ]
+  },
+  "per_clip": {
+   "H0730_Bend_pickup_lowLight": {
+    "accuracy": 100.0,
+    "frames": 41,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 41,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight_back": {
+    "accuracy": 100.0,
+    "frames": 116,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 116,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight": {
+    "accuracy": 100.0,
+    "frames": 50,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 50,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight_leftRight": {
+    "accuracy": 91.9753086419753,
+    "frames": 162,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 149,
+      "Sitting": 13,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_squat_lowLight": {
+    "accuracy": 100.0,
+    "frames": 59,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_squat_normalLight": {
+    "accuracy": 100.0,
+    "frames": 40,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 40,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Kneeling": {
+    "accuracy": 98.21428571428571,
+    "frames": 112,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 39,
+      "Sitting": 2,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 71,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_LyingdownSlowly": {
+    "accuracy": 100.0,
+    "frames": 142,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 24,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 118,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Moving_in_out_frame": {
+    "accuracy": 44.87804878048781,
+    "frames": 205,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 92,
+      "Sitting": 55,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Not in frame": {
+      "Standing": 21,
+      "Sitting": 37,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Moving_in_out_frame_withFall": {
+    "accuracy": 49.696969696969695,
+    "frames": 165,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 41,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 29
+     },
+     "Lying": {
+      "Standing": 10,
+      "Sitting": 8,
+      "Lying": 41,
+      "Unknown": 0
+     },
+     "Not in frame": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 36
+     }
+    }
+   },
+   "H0730_Sit_Stand_AnklesInvisible": {
+    "accuracy": 41.13475177304964,
+    "frames": 141,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 2,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 81,
+      "Sitting": 29,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFast_GetupFast": {
+    "accuracy": 34.285714285714285,
+    "frames": 105,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 22,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 69,
+      "Sitting": 14,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFloor_lowKeypoints_crossedLegs": {
+    "accuracy": 100.0,
+    "frames": 115,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 115,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFloor_lowKeypoints": {
+    "accuracy": 95.13888888888889,
+    "frames": 144,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 57,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 7,
+      "Sitting": 80,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_HalfLandmarks": {
+    "accuracy": 86.20689655172413,
+    "frames": 116,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 18,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 10
+     },
+     "Sitting": {
+      "Standing": 6,
+      "Sitting": 82,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_Lying_FewLandmarks_back": {
+    "accuracy": 13.66906474820144,
+    "frames": 278,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 14,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 145,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 95,
+      "Lying": 24,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_Lying_FewLandmarks": {
+    "accuracy": 29.677419354838708,
+    "frames": 155,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 14,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 50,
+      "Sitting": 32,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 59,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_2": {
+    "accuracy": 100.0,
+    "frames": 112,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 112,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_3": {
+    "accuracy": 100.0,
+    "frames": 112,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 112,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_4": {
+    "accuracy": 100.0,
+    "frames": 205,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 205,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_forward_2": {
+    "accuracy": 100.0,
+    "frames": 107,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 55,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 52,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_from_chair_2": {
+    "accuracy": 100.0,
+    "frames": 46,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 46,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_slow_collapse": {
+    "accuracy": 100.0,
+    "frames": 178,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 178,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Fall_Curled": {
+    "accuracy": 100.0,
+    "frames": 45,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 16,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Fast_Sit": {
+    "accuracy": 0.0,
+    "frames": 31,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 31,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Lying_legs_straight": {
+    "accuracy": 100.0,
+    "frames": 120,
+    "fall": "no_fall",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 120,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Lying_straight": {
+    "accuracy": 100.0,
+    "frames": 147,
+    "fall": "no_fall",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 147,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_newTest": {
+    "accuracy": 79.20138888888889,
+    "frames": 2880,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 1841,
+      "Sitting": 416,
+      "Lying": 48,
+      "Unknown": 95
+     },
+     "Lying": {
+      "Standing": 17,
+      "Sitting": 23,
+      "Lying": 440,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Normal_Fall_1": {
+    "accuracy": 77.77777777777779,
+    "frames": 90,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 9,
+      "Sitting": 11,
+      "Lying": 41,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Normal_Fall_2": {
+    "accuracy": 100.0,
+    "frames": 60,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 31,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_normal": {
+    "accuracy": 88.03986710963456,
+    "frames": 301,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 84,
+      "Sitting": 19,
+      "Lying": 17,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 181,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Off_axis": {
+    "accuracy": 100.0,
+    "frames": 180,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 180,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_old": {
+    "accuracy": 97.04251386321626,
+    "frames": 541,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 404,
+      "Sitting": 16,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 121,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_1": {
+    "accuracy": 65.55555555555556,
+    "frames": 90,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 31,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_2": {
+    "accuracy": 65.55555555555556,
+    "frames": 90,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 31,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_3": {
+    "accuracy": 0.0,
+    "frames": 91,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 91,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_1": {
+    "accuracy": 100.0,
+    "frames": 150,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 150,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_2": {
+    "accuracy": 100.0,
+    "frames": 166,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 166,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_3": {
+    "accuracy": 100.0,
+    "frames": 120,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 120,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Backward_fall": {
+    "accuracy": 38.46153846153847,
+    "frames": 78,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 30,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 5
+     },
+     "Lying": {
+      "Standing": 6,
+      "Sitting": 37,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Chair_fall": {
+    "accuracy": 0.0,
+    "frames": 214,
+    "fall": "false_negative",
+    "confusion": {
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 41
+     },
+     "Lying": {
+      "Standing": 91,
+      "Sitting": 82,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Fall_and_lie": {
+    "accuracy": 29.559748427672954,
+    "frames": 318,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 6,
+      "Unknown": 6
+     },
+     "Lying": {
+      "Standing": 112,
+      "Sitting": 0,
+      "Lying": 65,
+      "Unknown": 100
+     }
+    }
+   },
+   "S0725_Far_fall": {
+    "accuracy": 100.0,
+    "frames": 96,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 47,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 49,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Occluded_fall": {
+    "accuracy": 100.0,
+    "frames": 138,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 50,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 88,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Off_axis_fall": {
+    "accuracy": 100.0,
+    "frames": 91,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 31,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 60,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Side_fall": {
+    "accuracy": 95.2755905511811,
+    "frames": 127,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 26,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 6
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 95,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Slow_fall": {
+    "accuracy": 100.0,
+    "frames": 145,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 65,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 80,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_lie": {
+    "accuracy": 39.34426229508197,
+    "frames": 183,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 55,
+      "Sitting": 9,
+      "Lying": 56,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 4,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_lie_and_immediate_stand": {
+    "accuracy": 34.84848484848485,
+    "frames": 66,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 23,
+      "Sitting": 1,
+      "Lying": 0,
+      "Unknown": 12
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 30,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_long_lie": {
+    "accuracy": 82.87037037037037,
+    "frames": 648,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 29
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 30
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 537,
+      "Unknown": 52
+     }
+    }
+   },
+   "S0807_Bed_medium_pace_lie": {
+    "accuracy": 100.0,
+    "frames": 80,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 51,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_lie": {
+    "accuracy": 63.730569948186535,
+    "frames": 193,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 46,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 13
+     },
+     "Sitting": {
+      "Standing": 13,
+      "Sitting": 77,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 10,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 34
+     }
+    }
+   },
+   "S0807_Floor_lie_and_immediate_stand": {
+    "accuracy": 30.567685589519648,
+    "frames": 229,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 70,
+      "Sitting": 0,
+      "Lying": 4,
+      "Unknown": 5
+     },
+     "Lying": {
+      "Standing": 56,
+      "Sitting": 55,
+      "Lying": 0,
+      "Unknown": 39
+     }
+    }
+   },
+   "S0807_Floor_long_lie": {
+    "accuracy": 10.51752921535893,
+    "frames": 599,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 139,
+      "Sitting": 397,
+      "Lying": 4,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_medium_pace_lie": {
+    "accuracy": 80.0,
+    "frames": 120,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 24,
+      "Lying": 67,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_partly_lie_beside_bed": {
+    "accuracy": 7.194244604316546,
+    "frames": 139,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 10,
+      "Sitting": 35,
+      "Lying": 15,
+      "Unknown": 44
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 35
+     }
+    }
+   },
+   "S0807_Other_occluded_crouch": {
+    "accuracy": 59.92779783393502,
+    "frames": 277,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 107,
+      "Lying": 61,
+      "Unknown": 50
+     }
+    }
+   },
+   "S0807_Other_occluded_stand": {
+    "accuracy": 100.0,
+    "frames": 198,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 198,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Other_sit_desk": {
+    "accuracy": 80.11363636363636,
+    "frames": 176,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 84,
+      "Sitting": 29,
+      "Lying": 0,
+      "Unknown": 6
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 57,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Other_walk_out_and_back": {
+    "accuracy": 56.64556962025317,
+    "frames": 316,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 113,
+      "Sitting": 5,
+      "Lying": 49,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 66,
+      "Lying": 83,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_lie": {
+    "accuracy": 57.92880258899677,
+    "frames": 309,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 179,
+      "Sitting": 75,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 31,
+      "Sitting": 24,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_lie_and_immediate_stand": {
+    "accuracy": 43.04932735426009,
+    "frames": 223,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 96,
+      "Sitting": 7,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 30,
+      "Sitting": 90,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_long_lie": {
+    "accuracy": 100.0,
+    "frames": 695,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 666,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_medium_pace_lie": {
+    "accuracy": 44.61538461538462,
+    "frames": 130,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 58,
+      "Sitting": 1,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 36,
+      "Sitting": 35,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   }
+  }
+ },
+ "after": {
+  "clips": 64,
+  "frames": 13796,
+  "accuracy": 73.77500724847782,
+  "confusion": {
+   "Standing": {
+    "Standing": 5283,
+    "Sitting": 822,
+    "Lying": 139,
+    "Unknown": 260
+   },
+   "Sitting": {
+    "Standing": 211,
+    "Sitting": 1138,
+    "Lying": 200,
+    "Unknown": 121
+   },
+   "Lying": {
+    "Standing": 440,
+    "Sitting": 1067,
+    "Lying": 3757,
+    "Unknown": 264
+   },
+   "Not in frame": {
+    "Standing": 21,
+    "Sitting": 37,
+    "Lying": 0,
+    "Unknown": 36
+   }
+  },
+  "recall": {
+   "Standing": 81.2269372693727,
+   "Sitting": 68.1437125748503,
+   "Lying": 67.9630969609262,
+   "Not in frame": 0.0
+  },
+  "falls": {
+   "tp": 18,
+   "fn": 14,
+   "adl_fp": 7,
+   "adl_ok": 25
+  },
+  "fall_lists": {
+   "tp": [
+    "H0730_LyingdownSlowly",
+    "H0802_Fall_forward_2",
+    "S0722_newTest",
+    "S0722_Normal_Fall_2",
+    "S0722_normal",
+    "S0722_old",
+    "S0725_Fall_and_lie",
+    "S0725_Far_fall",
+    "S0725_Occluded_fall",
+    "S0725_Off_axis_fall",
+    "S0725_Side_fall",
+    "S0725_Slow_fall",
+    "S0807_Bed_lie",
+    "S0807_Bed_medium_pace_lie",
+    "S0807_Floor_lie_and_immediate_stand",
+    "S0807_Floor_long_lie",
+    "S0807_Floor_medium_pace_lie",
+    "S0807_Sofa_long_lie"
+   ],
+   "fn": [
+    "H0730_Moving_in_out_frame_withFall",
+    "H0730_Sitting_Lying_FewLandmarks_back",
+    "H0730_Sitting_Lying_FewLandmarks",
+    "S0722_Fall_Curled",
+    "S0722_Normal_Fall_1",
+    "S0725_Backward_fall",
+    "S0725_Chair_fall",
+    "S0807_Bed_lie_and_immediate_stand",
+    "S0807_Bed_long_lie",
+    "S0807_Floor_lie",
+    "S0807_Floor_partly_lie_beside_bed",
+    "S0807_Sofa_lie",
+    "S0807_Sofa_lie_and_immediate_stand",
+    "S0807_Sofa_medium_pace_lie"
+   ],
+   "adl_fp": [
+    "H0730_Bend_pickup_normalLight",
+    "H0802_Fall_backward_2",
+    "H0802_Fall_backward_3",
+    "H0802_Fall_backward_4",
+    "H0802_Fall_from_chair_2",
+    "H0802_Fall_slow_collapse",
+    "S0807_Other_walk_out_and_back"
+   ],
+   "adl_ok": [
+    "H0730_Bend_pickup_lowLight",
+    "H0730_Bend_pickup_normalLight_back",
+    "H0730_Bend_pickup_normalLight_leftRight",
+    "H0730_Bend_pickup_squat_lowLight",
+    "H0730_Bend_pickup_squat_normalLight",
+    "H0730_Kneeling",
+    "H0730_Moving_in_out_frame",
+    "H0730_Sit_Stand_AnklesInvisible",
+    "H0730_SitFast_GetupFast",
+    "H0730_SitFloor_lowKeypoints_crossedLegs",
+    "H0730_SitFloor_lowKeypoints",
+    "H0730_Sitting_HalfLandmarks",
+    "S0722_Fast_Sit",
+    "S0722_Lying_legs_straight",
+    "S0722_Lying_straight",
+    "S0722_Off_axis",
+    "S0722_Sit_1",
+    "S0722_Sit_2",
+    "S0722_Sit_3",
+    "S0722_Standing_1",
+    "S0722_Standing_2",
+    "S0722_Standing_3",
+    "S0807_Other_occluded_crouch",
+    "S0807_Other_occluded_stand",
+    "S0807_Other_sit_desk"
+   ]
+  },
+  "per_clip": {
+   "H0730_Bend_pickup_lowLight": {
+    "accuracy": 100.0,
+    "frames": 41,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 41,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight_back": {
+    "accuracy": 100.0,
+    "frames": 116,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 116,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight": {
+    "accuracy": 100.0,
+    "frames": 50,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 50,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_normalLight_leftRight": {
+    "accuracy": 96.91358024691358,
+    "frames": 162,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 157,
+      "Sitting": 5,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_squat_lowLight": {
+    "accuracy": 100.0,
+    "frames": 59,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Bend_pickup_squat_normalLight": {
+    "accuracy": 100.0,
+    "frames": 40,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 40,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Kneeling": {
+    "accuracy": 99.10714285714286,
+    "frames": 112,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 40,
+      "Sitting": 1,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 71,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_LyingdownSlowly": {
+    "accuracy": 100.0,
+    "frames": 142,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 24,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 118,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Moving_in_out_frame": {
+    "accuracy": 44.87804878048781,
+    "frames": 205,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 92,
+      "Sitting": 55,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Not in frame": {
+      "Standing": 21,
+      "Sitting": 37,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Moving_in_out_frame_withFall": {
+    "accuracy": 49.696969696969695,
+    "frames": 165,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 41,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 29
+     },
+     "Lying": {
+      "Standing": 5,
+      "Sitting": 13,
+      "Lying": 41,
+      "Unknown": 0
+     },
+     "Not in frame": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 36
+     }
+    }
+   },
+   "H0730_Sit_Stand_AnklesInvisible": {
+    "accuracy": 48.93617021276596,
+    "frames": 141,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 2,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 70,
+      "Sitting": 40,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFast_GetupFast": {
+    "accuracy": 94.28571428571428,
+    "frames": 105,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 22,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 6,
+      "Sitting": 77,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFloor_lowKeypoints_crossedLegs": {
+    "accuracy": 100.0,
+    "frames": 115,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 115,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_SitFloor_lowKeypoints": {
+    "accuracy": 100.0,
+    "frames": 144,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 57,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 87,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_HalfLandmarks": {
+    "accuracy": 86.20689655172413,
+    "frames": 116,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 18,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 10
+     },
+     "Sitting": {
+      "Standing": 6,
+      "Sitting": 82,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_Lying_FewLandmarks_back": {
+    "accuracy": 45.32374100719424,
+    "frames": 278,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 14,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 57,
+      "Sitting": 88,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 95,
+      "Lying": 24,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0730_Sitting_Lying_FewLandmarks": {
+    "accuracy": 61.29032258064516,
+    "frames": 155,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 14,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 1,
+      "Sitting": 81,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 59,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_2": {
+    "accuracy": 100.0,
+    "frames": 112,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 112,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_3": {
+    "accuracy": 100.0,
+    "frames": 112,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 112,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_backward_4": {
+    "accuracy": 100.0,
+    "frames": 205,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 205,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_forward_2": {
+    "accuracy": 100.0,
+    "frames": 107,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 55,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 52,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_from_chair_2": {
+    "accuracy": 100.0,
+    "frames": 46,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 46,
+      "Unknown": 0
+     }
+    }
+   },
+   "H0802_Fall_slow_collapse": {
+    "accuracy": 100.0,
+    "frames": 178,
+    "fall": "false_positive",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 178,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Fall_Curled": {
+    "accuracy": 100.0,
+    "frames": 45,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 16,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Fast_Sit": {
+    "accuracy": 64.51612903225806,
+    "frames": 31,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 11,
+      "Sitting": 20,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Lying_legs_straight": {
+    "accuracy": 100.0,
+    "frames": 120,
+    "fall": "no_fall",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 120,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Lying_straight": {
+    "accuracy": 100.0,
+    "frames": 147,
+    "fall": "no_fall",
+    "confusion": {
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 147,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_newTest": {
+    "accuracy": 72.84722222222221,
+    "frames": 2880,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 1658,
+      "Sitting": 599,
+      "Lying": 48,
+      "Unknown": 95
+     },
+     "Lying": {
+      "Standing": 27,
+      "Sitting": 13,
+      "Lying": 440,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Normal_Fall_1": {
+    "accuracy": 77.77777777777779,
+    "frames": 90,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 9,
+      "Sitting": 11,
+      "Lying": 41,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Normal_Fall_2": {
+    "accuracy": 100.0,
+    "frames": 60,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 31,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_normal": {
+    "accuracy": 88.03986710963456,
+    "frames": 301,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 84,
+      "Sitting": 19,
+      "Lying": 17,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 181,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Off_axis": {
+    "accuracy": 100.0,
+    "frames": 180,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 180,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_old": {
+    "accuracy": 99.81515711645102,
+    "frames": 541,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 419,
+      "Sitting": 1,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 121,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_1": {
+    "accuracy": 100.0,
+    "frames": 90,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 31,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_2": {
+    "accuracy": 100.0,
+    "frames": 90,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 31,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Sit_3": {
+    "accuracy": 35.16483516483517,
+    "frames": 91,
+    "fall": "no_fall",
+    "confusion": {
+     "Sitting": {
+      "Standing": 59,
+      "Sitting": 32,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_1": {
+    "accuracy": 100.0,
+    "frames": 150,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 150,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_2": {
+    "accuracy": 100.0,
+    "frames": 166,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 166,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0722_Standing_3": {
+    "accuracy": 100.0,
+    "frames": 120,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 120,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Backward_fall": {
+    "accuracy": 38.46153846153847,
+    "frames": 78,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 30,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 5
+     },
+     "Lying": {
+      "Standing": 24,
+      "Sitting": 19,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Chair_fall": {
+    "accuracy": 0.0,
+    "frames": 214,
+    "fall": "false_negative",
+    "confusion": {
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 41
+     },
+     "Lying": {
+      "Standing": 91,
+      "Sitting": 82,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Fall_and_lie": {
+    "accuracy": 29.559748427672954,
+    "frames": 318,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 6,
+      "Unknown": 6
+     },
+     "Lying": {
+      "Standing": 112,
+      "Sitting": 0,
+      "Lying": 65,
+      "Unknown": 100
+     }
+    }
+   },
+   "S0725_Far_fall": {
+    "accuracy": 100.0,
+    "frames": 96,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 47,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 49,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Occluded_fall": {
+    "accuracy": 100.0,
+    "frames": 138,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 50,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 88,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Off_axis_fall": {
+    "accuracy": 100.0,
+    "frames": 91,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 31,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 60,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Side_fall": {
+    "accuracy": 95.2755905511811,
+    "frames": 127,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 26,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 6
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 95,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0725_Slow_fall": {
+    "accuracy": 100.0,
+    "frames": 145,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 65,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 80,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_lie": {
+    "accuracy": 69.39890710382514,
+    "frames": 183,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 64,
+      "Lying": 56,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 4,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_lie_and_immediate_stand": {
+    "accuracy": 36.36363636363637,
+    "frames": 66,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 24,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 12
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 30,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Bed_long_lie": {
+    "accuracy": 82.87037037037037,
+    "frames": 648,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 29
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 30
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 537,
+      "Unknown": 52
+     }
+    }
+   },
+   "S0807_Bed_medium_pace_lie": {
+    "accuracy": 100.0,
+    "frames": 80,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 51,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_lie": {
+    "accuracy": 69.94818652849742,
+    "frames": 193,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 46,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 13
+     },
+     "Sitting": {
+      "Standing": 1,
+      "Sitting": 89,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 10,
+      "Lying": 0,
+      "Unknown": 34
+     }
+    }
+   },
+   "S0807_Floor_lie_and_immediate_stand": {
+    "accuracy": 30.567685589519648,
+    "frames": 229,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 70,
+      "Sitting": 0,
+      "Lying": 4,
+      "Unknown": 5
+     },
+     "Lying": {
+      "Standing": 33,
+      "Sitting": 74,
+      "Lying": 0,
+      "Unknown": 43
+     }
+    }
+   },
+   "S0807_Floor_long_lie": {
+    "accuracy": 11.519198664440735,
+    "frames": 599,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 59,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 139,
+      "Sitting": 391,
+      "Lying": 10,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_medium_pace_lie": {
+    "accuracy": 80.0,
+    "frames": 120,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 24,
+      "Lying": 67,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Floor_partly_lie_beside_bed": {
+    "accuracy": 7.194244604316546,
+    "frames": 139,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 10,
+      "Sitting": 35,
+      "Lying": 15,
+      "Unknown": 44
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 35
+     }
+    }
+   },
+   "S0807_Other_occluded_crouch": {
+    "accuracy": 58.12274368231047,
+    "frames": 277,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 54,
+      "Sitting": 5,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 107,
+      "Lying": 61,
+      "Unknown": 50
+     }
+    }
+   },
+   "S0807_Other_occluded_stand": {
+    "accuracy": 100.0,
+    "frames": 198,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 198,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Other_sit_desk": {
+    "accuracy": 82.95454545454545,
+    "frames": 176,
+    "fall": "no_fall",
+    "confusion": {
+     "Standing": {
+      "Standing": 89,
+      "Sitting": 24,
+      "Lying": 0,
+      "Unknown": 6
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 57,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Other_walk_out_and_back": {
+    "accuracy": 56.64556962025317,
+    "frames": 316,
+    "fall": "false_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 113,
+      "Sitting": 5,
+      "Lying": 49,
+      "Unknown": 0
+     },
+     "Sitting": {
+      "Standing": 0,
+      "Sitting": 66,
+      "Lying": 83,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_lie": {
+    "accuracy": 60.19417475728155,
+    "frames": 309,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 186,
+      "Sitting": 68,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 55,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_lie_and_immediate_stand": {
+    "accuracy": 45.2914798206278,
+    "frames": 223,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 101,
+      "Sitting": 2,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 120,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_long_lie": {
+    "accuracy": 100.0,
+    "frames": 695,
+    "fall": "true_positive",
+    "confusion": {
+     "Standing": {
+      "Standing": 29,
+      "Sitting": 0,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 0,
+      "Lying": 666,
+      "Unknown": 0
+     }
+    }
+   },
+   "S0807_Sofa_medium_pace_lie": {
+    "accuracy": 44.61538461538462,
+    "frames": 130,
+    "fall": "false_negative",
+    "confusion": {
+     "Standing": {
+      "Standing": 58,
+      "Sitting": 1,
+      "Lying": 0,
+      "Unknown": 0
+     },
+     "Lying": {
+      "Standing": 0,
+      "Sitting": 71,
+      "Lying": 0,
+      "Unknown": 0
+     }
+    }
+   }
+  }
+ }
+}

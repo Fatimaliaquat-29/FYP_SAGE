@@ -1,0 +1,14 @@
+# Same images and labels as datasets/sage_v8_fixclips/data.yaml. Only two class NAMES differ during training
+# (3 couch, 4 dining table = the COCO names), so Ultralytics copies all 7 class rows of the COCO head instead of 5.
+# The class IDs and the label files are unchanged.
+path: D:/FYP/PROJECT FILES/main/datasets/sage_v8_fixclips
+train: images/train
+val: images/val
+names:
+  0: person
+  1: bed
+  2: chair
+  3: couch
+  4: dining table
+  5: bottle
+  6: cup

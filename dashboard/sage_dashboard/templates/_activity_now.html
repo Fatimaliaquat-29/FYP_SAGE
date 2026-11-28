@@ -1,0 +1,20 @@
+{# "What is the person doing right now" box. Needs activity_now, today_totals (optional), patient. #}
+<section id="live-activity" data-live-region class="card section activity-now{% if activity_now.attention %} activity-attention{% endif %}{% if not activity_now.known or activity_now.stale %} activity-unknown{% endif %}"
+         aria-labelledby="activity-heading" data-activity="{{ activity_now.activity or '' }}">
+  <div class="section-head">
+    <h2 id="activity-heading">Right now</h2>
+    <a class="action-link" href="{{ url_for('views.patient_activity', patient_id=patient.id) }}">Today’s activity</a>
+  </div>
+  <p class="activity-sentence">
+    {% if activity_now.known %}<span class="activity-dot activity-{{ activity_now.activity }}" aria-hidden="true"></span>{% endif %}
+    <strong>{{ activity_now.sentence }}</strong>
+  </p>
+  <p class="muted">{{ activity_now.detail }}</p>
+  {% if today_totals and today_totals.rows %}
+  <p class="activity-today">Today so far:
+    {% for r in today_totals.rows if r.activity not in ("not_in_view", "unknown") %}
+      {{ r.label|lower }} {{ r.duration }}{% if not loop.last %} · {% endif %}
+    {% else %}nothing seen yet{% endfor %}
+  </p>
+  {% endif %}
+</section>

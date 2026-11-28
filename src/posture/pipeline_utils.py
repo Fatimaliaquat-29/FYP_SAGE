@@ -475,6 +475,22 @@ ANGVEL_SUSTAIN_FRAMES = 3     # consecutive frames above the (150 deg/sec) angul
 # off a chair was missed by two frames.
 LYING_PERSISTENCE_FRAMES = 32
 
+# ── Knee level: sitting vs standing when the ankles (or one knee) are hidden ──
+# Added Nov 2026 (benchmarks/posture_review). See that folder's REPORT.md for the
+# measurements; flags default to the values validated there.
+#
+# knee_drop = how far the visible knee(s) sit BELOW the hips, in torso lengths
+# (image y, so no ankle and no second knee is needed). Standing, the thigh hangs
+# down: the knees are ~0.7 torso lengths below the hips. Sitting, the thigh is
+# roughly level whichever way the person faces: the knees are near hip height.
+ENABLE_KNEE_LEVEL_RULE = False
+KNEE_DROP_SITTING_MAX = 0.45
+KNEE_DROP_STANDING_MIN = 0.55
+# Someone lying with their feet towards the camera also has knees "below" the
+# hips in the image. Standing needs the body to be nearly as tall as when this
+# person was last seen standing (body_height vs effective_max_bh).
+KNEE_STANDING_MIN_HEIGHT = 0.75
+
 
 def reset_session_state() -> None:
     """Reset all inter-frame module-level state.
@@ -736,6 +752,19 @@ def _classify_heuristic(
     else:
         hip_angle = np.nan
 
+    # Knee level (see ENABLE_KNEE_LEVEL_RULE): needs the hips and at least ONE
+    # visible knee, so it still works when the ankles or one leg are hidden.
+    knee_drop = np.nan
+    torso_len_2d = float(np.linalg.norm(np.array(shoulder, dtype=float) - np.array(hip, dtype=float)))
+    seen_knees = [k for k in (kn_l, kn_r) if is_landmark_valid(k)]
+    if seen_knees and torso_len_2d > 1e-6:
+        knee_drop = float(np.mean([k[1] - hip[1] for k in seen_knees]) / torso_len_2d)
+    row["knee_drop"] = knee_drop
+    knee_says_sitting = (ENABLE_KNEE_LEVEL_RULE and not np.isnan(knee_drop)
+                         and knee_drop <= KNEE_DROP_SITTING_MAX)
+    knee_says_standing = (ENABLE_KNEE_LEVEL_RULE and not np.isnan(knee_drop)
+                          and knee_drop >= KNEE_DROP_STANDING_MIN)
+
     # ── Lower-body geometry: the signal the trunk angle cannot provide ────────
     # Only meaningful when the knees and ankles were actually SEEN (post
     # visibility gating), which is exactly when we are entitled to use it.
@@ -839,11 +868,20 @@ def _classify_heuristic(
                                     and torso_angle >= 30.0)):
         raw_posture_label = "Lying"
         other_labels.append("horizontal_torso" if torso_angle >= 45.0 else "horizontal_span")
+    elif knee_says_sitting:
+        # Knees at about hip height with an upright trunk: seated, whichever way
+        # the person faces and whether or not the ankles are in view.
+        raw_posture_label = "Sitting"
+        other_labels.append("knee_level_sitting")
     elif lower_body_occluded:
         # ── Torso-only path (e.g. sitting on a bed with legs not visible) ──
         # Fix A: use torso_angle as the primary standing signal (hip_height is unreliable
         # when the camera is mounted high and hips appear near the bottom of frame).
-        if not np.isnan(torso_angle) and torso_angle < 30.0:
+        if knee_says_standing and body_height >= KNEE_STANDING_MIN_HEIGHT * effective_max_bh:
+            # One knee is visible and hangs well below the hips.
+            raw_posture_label = "Standing"
+            other_labels.append("knee_level_standing")
+        elif not np.isnan(torso_angle) and torso_angle < 30.0:
             raw_posture_label = "Standing"
             other_labels.append("torso_only_standing")
         elif np.isnan(torso_angle) and hip_height > 0.55:
@@ -860,6 +898,12 @@ def _classify_heuristic(
     elif angles_available and (knee_angle <= ANGLE_SITTING_MAX or hip_angle <= ANGLE_SITTING_MAX):
         raw_posture_label = "Sitting"
         other_labels.append("angle_sitting")
+    elif knee_says_standing and body_height >= KNEE_STANDING_MIN_HEIGHT * effective_max_bh:
+        # Angles ambiguous or unavailable (typically: ankles out of view), but
+        # the knees hang well below the hips. Preferred over the body-height
+        # fallback below, which compares against a height measured WITH ankles.
+        raw_posture_label = "Standing"
+        other_labels.append("knee_level_standing")
     # Rule 3 (FALLBACK): Ambiguous angles or angles unavailable — body_height ratio heuristic
     elif body_height >= 0.92 * effective_max_bh:
         raw_posture_label = "Standing"
