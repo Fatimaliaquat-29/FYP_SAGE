@@ -1,0 +1,6 @@
+# Preview contact sheets show people from the test footage; keep them local.
+runs/*/previews/
+# Dry runs contain no model results.
+runs/dryrun/
+# llama-server logs and the pid file written by llama_server.py.
+server/
