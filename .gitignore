@@ -297,3 +297,12 @@ models/pose_landmarker_heavy.task
 results/medication_adherence/*.log
 results/medication_adherence/toyota_smarthome_inventory.json
 results/medication_adherence/dashboard_events.jsonl
+
+# The generic data/ rule above also matched this source package (dataset LOADERS, no data).
+!src/adherence/data/
+# Temporary contact sheets for checking clip rotation by eye (real people; never commit)
+results/medication_adherence/_rotation_check/
+# Cached MediaPipe landmarks of team clips (numbers only, real people; never commit)
+results/medication_adherence/_cache/
+# Toyota Smarthome evaluation output (licence: personal, local only; never commit)
+results/medication_adherence/toyota/

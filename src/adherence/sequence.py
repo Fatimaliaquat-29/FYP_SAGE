@@ -63,9 +63,26 @@ def _apply_guards(ep, used, contacts, n_expected, cfg):
     return ep
 
 
+def direct_from_spot(contact, pc):
+    """Pill-path check (PROVISIONAL): did the hand go straight from the medicine spot to the mouth?"""
+    a = contact.approach
+    if a is None:
+        return pc.get("unknown_approach", "reject") == "allow"
+    if not a.from_zone:
+        return False
+    if a.travel_s is not None and a.travel_s > float(pc.max_travel_s):
+        return False
+    if a.straightness is not None and a.straightness < float(pc.min_straightness):
+        return False
+    return True
+
+
 def _tablet(touch, contacts, n_expected, cfg):
     s = cfg.sequence
+    pc = s.get("pill_path_check") if hasattr(s, "get") else None
+    path_check = bool(pc and pc.get("enabled"))
     pills, drink, used = [], None, set()
+    path_failed = False
     for c in contacts:
         if c.t_start < touch.t:
             continue
@@ -80,6 +97,9 @@ def _tablet(touch, contacts, n_expected, cfg):
         limit = s.between_pill_contacts_max_s if pills else s.touch_to_first_mouth_max_s
         if c.t_start - gap_ref > limit:
             break
+        if path_check and not pills and not direct_from_spot(c, pc):
+            path_failed = True     # the first pill must come straight from the spot; this one did not
+            continue
         pills.append(c)
         used.add(id(c))
     end = drink.t_end if drink else (pills[-1].t_end if pills else touch.t)
@@ -87,7 +107,7 @@ def _tablet(touch, contacts, n_expected, cfg):
                  status=EPISODE_COMPLETE, n_mouth_contacts=len(pills), has_drink=drink is not None,
                  evidence=[touch] + pills + ([drink] if drink else []))
     if not pills:
-        ep.status, ep.reason = EPISODE_INCOMPLETE, "no_mouth_contact"
+        ep.status, ep.reason = EPISODE_INCOMPLETE, ("pill_path_not_direct" if path_failed else "no_mouth_contact")
     elif s.tablet_requires_drink and drink is None:
         ep.status, ep.reason = EPISODE_INCOMPLETE, "no_drink"
     return ep, used
@@ -96,9 +116,12 @@ def _tablet(touch, contacts, n_expected, cfg):
 def _liquid_direct(touch, contacts, n_expected, cfg):
     s = cfg.sequence
     sips, used, water = [], set(), []
+    min_len = getattr(s, "direct_min_contact_s", None)
     for c in contacts:
         if c.t_start < touch.t or not _hand_ok(c, touch):
             continue
+        if min_len is not None and not sips and c.t_end - c.t_start < float(min_len):
+            continue   # a blip at the mouth is not a sip from the bottle (PROVISIONAL, off by default)
         gap_ref = (water or sips)[-1].t_end if sips else touch.t
         limit = s.between_pill_contacts_max_s if sips else s.carry_to_mouth_max_s
         if c.t_start - gap_ref > limit:

@@ -1,0 +1,27 @@
+# Medication VLM review prompt, version 1 (plain question).
+# Change NOTHING in a released version: copy to a new file, bump `version`,
+# and point configs/adherence.yaml vlm_review.prompt_file at it, so results from
+# different prompts are never mixed.
+version: med-v1
+answers: ["YES", "NO", "CANNOT_TELL"]   # quoted: bare YES/NO are booleans in YAML
+max_reason_chars: 200
+
+system: >-
+  You are a careful assistant reviewing a home-care camera for an older adult.
+  You see still frames from a short video, in time order. Judge only what is
+  visible. Answer with one JSON object and nothing else.
+
+# One question per dose form/method. {n} = pills or spoonfuls in the dose.
+questions:
+  tablet/oral: "Did the person take their tablet(s) by mouth in these frames?"
+  liquid/direct: "Did the person drink their liquid medicine (syrup) straight from its bottle in these frames?"
+  liquid/spoon: "Did the person pour syrup into a spoon and take it by mouth in these frames?"
+  liquid/cup: "Did the person pour syrup into a small cup and drink it in these frames?"
+
+# Lines added before the question. Placeholders are filled by the code.
+context: |-
+  {n_frames} frames, about {gap_s} seconds apart, from {window}.
+
+answer_format: >-
+  Reply with JSON only, exactly these keys:
+  {"answer": "YES" | "NO" | "CANNOT_TELL", "reason": "<one short sentence>"}

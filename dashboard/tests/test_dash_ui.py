@@ -269,10 +269,13 @@ def test_legend_and_not_available_cards(server, page_at, width):
     for label in ("Urgent", "Worth a look", "For information"):
         expect(legend).to_contain_text(label)
     expect(legend).to_contain_text("Check on them straight away.")
-    for feature, heading in (("sleep", "Sleep"), ("medication", "Medicines")):
-        card = page.locator(f'[data-feature="{feature}"]')
-        expect(card.locator("h2")).to_have_text(heading)
-        expect(card).to_contain_text("Not available yet")
+    sleep = page.locator('[data-feature="sleep"]')
+    expect(sleep.locator("h2")).to_have_text("Sleep")
+    expect(sleep).to_contain_text("Not available yet")
+    # Medication is on by default (2026-11-29): its card links to the Medicines page instead.
+    meds = page.locator('[data-feature="medication"]')
+    expect(meds.locator("h2")).to_have_text("Medicines")
+    expect(meds.get_by_role("link", name="Open the Medicines page")).to_be_visible()
 
 
 def test_trend_chart_renders(server, page_at, width):
@@ -538,3 +541,23 @@ def test_signed_out_while_page_is_open(fresh_server, page_at):
     expect(page.locator(".glance-headline")).to_have_text("No news about Amina yet.")
     notice.get_by_role("link", name="Sign in again").click()
     expect(page.get_by_role("heading", name="Sign in")).to_be_visible()
+
+
+def test_medicine_setup_page_layout(tmp_path, page_at, width):
+    """Setup page (medication on by default), including the per-person 'lying down' section."""
+    from sage_dashboard import medication
+    db = tmp_path / "med.sqlite3"
+    s = LiveServer(db, standard_seed())
+    medication.apply_schema(db)
+    try:
+        page = page_at(width, s.url)
+        page.goto(s.url + "/patients/1/medication/setup")
+        expect(page.get_by_role("heading", name="How Amina takes medicine")).to_be_visible()
+        check_page_quality(page)
+        page.get_by_label("Amina sometimes takes medicine lying down or in bed").check()
+        page.locator("#person").get_by_role("button", name="Save").click()
+        expect(page.get_by_text("Saved: medicine may be taken lying down.")).to_be_visible()
+        expect(page.get_by_label("Amina sometimes takes medicine lying down or in bed")).to_be_checked()
+        check_page_quality(page)
+    finally:
+        s.stop()

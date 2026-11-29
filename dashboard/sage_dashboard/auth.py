@@ -26,9 +26,12 @@ from . import get_db, queries
 bp = Blueprint("auth", __name__)
 
 # Pages anyone may open without signing in.
-PUBLIC_ENDPOINTS = {"auth.login", "static", "api.receive_events"}
-# The pipeline endpoint uses its own API key instead of a sign-in cookie.
-CSRF_EXEMPT = {"api.receive_events"}
+# "medication.receive_doses" only exists when MEDICATION_ENABLED; it checks the
+# same API key as /api/events (sage_dashboard/medication.py).
+PUBLIC_ENDPOINTS = {"auth.login", "static", "api.receive_events", "medication.receive_doses",
+                    "medication.setup_for_pipeline"}
+# The pipeline endpoints use their own API key instead of a sign-in cookie.
+CSRF_EXEMPT = {"api.receive_events", "medication.receive_doses"}
 # Background requests that must not keep a session alive.
 LIVE_HEADER = "X-Live-Refresh"
 

@@ -91,8 +91,14 @@ class VLMClient:
         return build_payload(task, messages, self.model, sampling=self.sampling,
                              json_mode=self.json_mode, max_tokens=self.max_tokens, seed=self.seed)
 
-    def complete(self, task, frames=None, timestamps=None, context=None, payload=None):
-        """Send one request and parse it. Never raises for network/server/parse failures."""
+    def complete(self, task, frames=None, timestamps=None, context=None, payload=None, parser=None):
+        """Send one request and parse it. Never raises for network/server/parse failures.
+
+        ``parser`` (optional) replaces the built-in parser for ``task``: a callable
+        taking the answer text and returning a dict, raising ParseError when the
+        answer cannot be read. Tasks defined outside this package (medication
+        review) pass their own payload and parser and reuse everything else here.
+        """
         result = VLMResult(task=task, model=self.model)
         try:
             if payload is None:
@@ -137,8 +143,10 @@ class VLMClient:
         result.repetitive = looks_repetitive(text or "")
         result.usage = body.get("usage") or {}
         try:
-            result.parsed = parse_answer(task, text)
+            result.parsed = parser(text) if parser is not None else parse_answer(task, text)
             result.ok = True
         except ParseError as exc:
             result.error = f"parse: {exc}"
+        except Exception as exc:  # a caller-supplied parser must not break "never raises"
+            result.error = f"parse: {type(exc).__name__}: {exc}"
         return result

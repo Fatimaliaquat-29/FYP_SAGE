@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Medicines to check{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Medicines to check</h1>
+  <p class="lead">Doses the camera could not confirm, for everyone, newest first. Please ask or look, then press
+    “I've checked”.</p>
+</div>
+
+<div id="live-medication-review" data-live-region>
+{% if items %}
+<table class="events-table" id="medication-review-table">
+  <caption class="visually-hidden">Doses to check, newest first</caption>
+  <thead>
+    <tr>
+      <th scope="col">Who</th>
+      <th scope="col">Dose time</th>
+      <th scope="col">Why it was not confirmed</th>
+      <th scope="col"><span class="visually-hidden">What you can do</span></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in items %}
+    <tr class="event-row medication-row" data-outcome="{{ d.outcome }}" data-dose-row="{{ d.id }}">
+      <td data-label="Who" class="cell-what">
+        <p class="event-title"><a href="{{ url_for('medication.patient_medication', patient_id=d.patient_id) }}">{{ d.patient_name }}</a></p>
+      </td>
+      <td data-label="Dose time" class="cell-when">
+        <span class="when-day">{{ d.day_label }}</span> <span class="when-time">{{ d.window_label }}</span>
+        <p class="muted">{{ d.method_label }} · {{ d.dose_id }}</p>
+      </td>
+      <td data-label="Why" class="cell-vlm">
+        <p>Rules: {{ d.rule_label }}{% if d.reason %} ({{ d.reason }}){% endif %}</p>
+        <p>Second look: <strong>{{ d.vlm_label }}</strong>{% if d.vlm_reason %}: {{ d.vlm_reason }}{% endif %}</p>
+      </td>
+      <td class="cell-action">
+        <form method="post" action="{{ url_for('medication.mark_reviewed', dose_row_id=d.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ url_for('medication.review_page') }}">
+          <button type="submit" class="button">I've checked</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>Nothing to check. Doses the camera cannot confirm will appear here by themselves.</p></div>
+{% endif %}
+</div>
+{% endblock %}

@@ -10,6 +10,12 @@ from . import config, queries
 from .queries import DatabaseNotReady
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+MEDICATION_OFF_VALUES = ("0", "false", "no", "off")
+
+
+def medication_enabled_from_env():
+    """Medication pages are ON unless SAGE_MEDICATION_ENABLED is 0/false/no/off."""
+    return os.environ.get("SAGE_MEDICATION_ENABLED", "").strip().lower() not in MEDICATION_OFF_VALUES
 
 
 def create_app(overrides=None):
@@ -31,6 +37,9 @@ def create_app(overrides=None):
         LIVE_STREAM_SECONDS=300,          # each stream ends after this; the browser reconnects
         LIVE_RETRY_MS=3000,               # browser waits this long before reconnecting
         LIVE_POLL_MS=10000,               # fallback polling interval
+        # Medication adherence pages/API (sage_dashboard/medication.py). ON by default (team decision
+        # 2026-11-29); SAGE_MEDICATION_ENABLED=0 switches it off, and then nothing about the app changes.
+        MEDICATION_ENABLED=medication_enabled_from_env(),
     )
     if overrides:
         app.config.update(overrides)
@@ -84,6 +93,13 @@ def create_app(overrides=None):
     app.register_blueprint(views_bp)
     app.register_blueprint(api_bp)
     app.register_blueprint(demo_bp)
+    if app.config.get("MEDICATION_ENABLED"):
+        from .medication import bp as medication_bp
+        app.register_blueprint(medication_bp)
+
+        @app.context_processor
+        def _medication_globals():
+            return {"medication_enabled": True}
     return app
 
 

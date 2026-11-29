@@ -41,6 +41,7 @@ class ContactDetector:
         self.cfg = cfg
         self._reset()
         self._pitch_hist = deque()        # (t, pitch) outside contacts, last BASELINE_S
+        self.dropped_not_upright = 0      # contacts discarded by the posture guard
 
     def _reset(self):
         self.in_contact = False
@@ -51,6 +52,7 @@ class ContactDetector:
         self._gap = 0
         self._hand_votes = {}
         self._pitches = []
+        self._tilts = []
         self._vessels = set()
         self._source = "pose"
         self._min_d = None
@@ -114,6 +116,8 @@ class ContactDetector:
             self._hand_votes[hand] = self._hand_votes.get(hand, 0) + 1
         if feats.head_pitch_deg is not None:
             self._pitches.append(feats.head_pitch_deg)
+        if getattr(feats, "torso_tilt_deg", None) is not None:
+            self._tilts.append(feats.torso_tilt_deg)
         self._vessels.update(vessels or ())
         self._min_d = d if self._min_d is None else min(self._min_d, d)
 
@@ -126,6 +130,13 @@ class ContactDetector:
         vessel = sorted(self._vessels)[0] if self._vessels else None
         kind = classify_lift(duration, tilt, vessel, self.cfg)
         hand = max(self._hand_votes, key=self._hand_votes.get) if self._hand_votes else "any"
+        limit = getattr(self.cfg.contact, "max_torso_tilt_deg", None)
+        if limit is not None and self._tilts and statistics.median(self._tilts) > float(limit):
+            # Posture guard (PROVISIONAL, team-clip fix 2026-11-29): a hand near the mouth while the
+            # torso is far from upright (falling, lying, bent double) is not taking medicine.
+            self.dropped_not_upright += 1
+            self._reset()
+            return []
         contact = MouthContact(t_start=start, t_end=end, kind=kind, hand=hand,
                                confidence=1.0, vessel=vessel, source=self._source)
         self._reset()

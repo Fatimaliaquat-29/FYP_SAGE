@@ -1,0 +1,34 @@
+# Medication VLM review prompt, version 2.
+# Differences from v1: tells the model which cues the rules saw or missed,
+# names the look-alikes (eating, drinking water, only moving the container) and
+# asks for CANNOT_TELL when the medicine itself is not seen going into the mouth.
+# Intended effect: fewer confident wrong YES answers (false Taken), at the cost
+# of more CANNOT_TELL. Compared against v1 on the mock in
+# results/medication_adherence/vlm_mock_eval.md (NOT real-model evidence).
+version: med-v2
+answers: ["YES", "NO", "CANNOT_TELL"]   # quoted: bare YES/NO are booleans in YAML
+max_reason_chars: 200
+
+system: >-
+  You are a careful assistant reviewing a home-care camera for an older adult.
+  You see still frames from a short video, in time order, cropped around the
+  person's upper body and the place where the medicines are kept. Judge only
+  what is visible in the frames. Answer with one JSON object and nothing else.
+
+questions:
+  tablet/oral: "Did the person put {n} tablet(s) from the medicine container into their mouth?"
+  liquid/direct: "Did the person drink from the syrup bottle itself (the medicine bottle at their mouth)?"
+  liquid/spoon: "Did the person pour syrup from the medicine bottle into a spoon and put the spoon in their mouth ({n} spoonful(s))?"
+  liquid/cup: "Did the person pour syrup from the medicine bottle into a small measuring cup and drink it ({n} cup(s))?"
+
+context: |-
+  {n_frames} frames, about {gap_s} seconds apart, from {window}.
+  The schedule says: {form_text}.
+  The automatic check saw: {cues_seen}. It did not see: {cues_missed}.
+
+answer_format: >-
+  Rules: eating food, drinking water on its own, touching the face, or only
+  picking up or moving the medicine container is NOT taking the medicine
+  (answer NO). If the frames do not clearly show the medicine going into the
+  mouth, answer CANNOT_TELL. Reply with JSON only, exactly these keys:
+  {"answer": "YES" | "NO" | "CANNOT_TELL", "reason": "<one short sentence>"}

@@ -6,8 +6,9 @@
 # the Clemson TRAIN split) -- see results/medication_adherence/.
 # Numbers marked "guess" have no data behind them yet; re-check on pilot footage.
 
-# Master switch. Off by default so nothing changes for the fall pipeline.
-enabled: false
+# Master switch. ON (team decision 2026-11-29). The fall pipeline never imports this module, so this
+# changes nothing for fall detection; the container detector and the VLM review keep their own switches.
+enabled: true
 
 camera:
   # Fixed hardware assumption until measured: high corner mount, looking
@@ -50,6 +51,12 @@ contact:
   drink_min_duration_s: 1.5
   head_tilt_drink_deg: 12.0  # head tipped back during a drink (guess)
   vessel_near_hand_distance: 0.6   # torso lengths, cup/bottle box to hand
+  # Posture guard (PROVISIONAL, from the team-clip check 2026-11-29): drop a mouth contact when the
+  # median torso tilt during it is above this (0 = upright, 90 = lying). null = off. Chosen on the
+  # DEV team clips only (falls with the hand near the face gave false Taken); no effect on synthetic.
+  # KEPT ON (team decision 2026-11-29). Per person, the dashboard setup page can switch it off
+  # ("takes medicine lying down or in bed"); the live check then runs with null for that person.
+  max_torso_tilt_deg: 60
 
 zone:
   # Caregiver-marked medication spot, in normalised image coordinates
@@ -67,6 +74,16 @@ sequence:
   between_pill_contacts_max_s: 20.0
   tablet_requires_drink: true      # PROPOSED rule, team to confirm
   drink_within_s: 60.0             # T in the flowchart; tuned (dev): 60 and 90 tie
+  # Pill-path check (PROVISIONAL, design only, 2026-11-29): the FIRST pill contact must come straight
+  # from the medicine spot (path straightness and timing), against "pill dropped / not swallowed" false
+  # Taken. ON (team decision 2026-11-29) but still PROVISIONAL: the synthetic result rests on assumed hand
+  # paths; re-check on real Toyota clips. Costs tablet recall (synthetic dev 61% -> 57%).
+  pill_path_check:
+    enabled: true
+    max_travel_s: 4.0          # leaving the spot -> hand at the mouth (guess)
+    min_straightness: 0.6      # straight-line distance / path length (guess)
+    lookback_s: 10.0           # how far back the monitor looks for the hand in the spot
+    unknown_approach: reject   # a contact with no measured path: reject (strict) or allow
   # Contacts allowed beyond the scheduled count before it looks like eating.
   extra_contacts_allowed: 1        # tuned (dev); grid 0/1/2
   # Eating guard: this many short contacts in the window before the touch, or
@@ -77,6 +94,10 @@ sequence:
   # Syrup, direct from the bottle: the bottle reaches the mouth within this
   # time of the touch.
   carry_to_mouth_max_s: 15.0
+  # Syrup from the bottle: the bottle-at-mouth contact must last at least this long (s). null = off.
+  # PROVISIONAL, from the team-clip check 2026-11-29 (DEV clips only): removes 0.2-0.8 s blips during
+  # falls; costs about 4.5 points of synthetic bottle recall (83% -> 78.5%, dev).
+  direct_min_contact_s: 1.0
   # Syrup, spoon or cup: pour first, then spoon/cup to the mouth.
   spoon_requires_pour: true
   pour_to_mouth_max_s: 20.0        # tuned (dev); grid 10/20
@@ -115,20 +136,49 @@ fallback:
 
 vlm_review:
   enabled: false
-  # Local llama-server ONLY. Any non-loopback host is refused (Toyota
-  # Smarthome licence: data must not leave this machine).
-  base_url: http://127.0.0.1:8080
-  model: qwen3-vl-4b
-  timeout_s: 60
-  max_frames: 8
-  clip_buffer_s: 180         # in-memory frames kept for review, never written to disk
-  clip_fps: 1.0
-  max_side: 512
+  # Server settings are the merged VLM branch's own (src/vlm/client.py:
+  # DEFAULT_BASE_URL http://127.0.0.1:8080, model qwen3-vl-4b; vlm_eval/llama_server.py
+  # starts it with --parallel 1). null = use those defaults. Local llama-server
+  # ONLY: any non-loopback host is refused (Toyota Smarthome licence, privacy).
+  base_url: null
+  model: null
+  sampling: greedy           # preset name from src/vlm/prompts.py SAMPLING_PRESETS
+  max_tokens: 120
+  prompt_file: configs/vlm_prompts/medication_v2.yaml   # versioned prompt text (v1 kept for comparison)
+  # Which rule outcomes get a second look. MISSED and UNKNOWN are never sent
+  # (hard-coded in combine.py): the VLM can never create a Taken from them.
+  review_outcomes: [TAKEN, LATE, UNCONFIRMED]
+  n_frames: 8                # 4-8 time-ordered frames; 8 picked on the MOCK (dev), results/medication_adherence/vlm_mock_eval.md
+  crop: upper_body_zone      # upper_body_zone = full-resolution crop around head/shoulders/hands + zone;
+                             # full_frame = whole frame downscaled (kept for comparison only)
+  crop_pad_frac: 0.25        # padding around the upper-body/zone box
+  crop_min_px: 320           # never crop tighter than this (full-resolution pixels)
+  max_side: 512              # each frame is downscaled to this before sending
+  clip_fps: 1.0              # evidence frames kept per second around a container touch (memory only)
+  clip_before_s: 30          # kept from before the touch
+  clip_after_s: 180          # kept after the touch
+  timeout_s: 45              # HTTP timeout per review; a timeout leaves the dose as the rules decided
+  max_reviews_per_hour: 20   # adherence reviews accepted per rolling hour (fall checks never limited)
+  queue_max: 6               # adherence reviews waiting at once; more are refused (stay as rules decided)
+  max_wait_s: 900            # a review not started within this is dropped (stays as rules decided)
+  fall_cooldown_s: 30        # after a fall verification, adherence reviews wait this long
+
+# Rules + VLM -> final outcome (src/adherence/combine.py). The agreed policy;
+# values here may only be TAKEN or UNCONFIRMED (validated at start-up).
+combination:
+  taken_and_yes: TAKEN
+  taken_and_no: UNCONFIRMED              # caregiver review
+  taken_and_cannot_tell: TAKEN           # VLM unsure/unavailable: the rules stand (ASSUMPTION, see context.txt)
+  unconfirmed_and_yes_with_touch: TAKEN  # only when a container or zone touch was seen
+  unconfirmed_and_yes_without_touch: UNCONFIRMED
+  unconfirmed_and_no: UNCONFIRMED
+  unconfirmed_and_cannot_tell: UNCONFIRMED
 
 dashboard:
-  enabled: false             # feature flag; needs the dashboard schema change first
-  mode: dry_run              # dry_run = write JSON lines locally; post = send to local dashboard
+  enabled: false             # feature flag; off in the committed config
+  mode: dry_run              # dry_run = write JSON lines locally; post = send to the local dashboard
   dry_run_path: results/medication_adherence/dashboard_events.jsonl
   base_url: http://127.0.0.1:5000
+  endpoint: /api/medication  # additive dashboard endpoint (docs/MEDICATION_DASHBOARD_INTEGRATION.md)
   api_key_env: SAGE_DASHBOARD_API_KEY
   patient: P001

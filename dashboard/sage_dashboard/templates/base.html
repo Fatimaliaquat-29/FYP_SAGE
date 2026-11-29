@@ -20,6 +20,9 @@
       <nav aria-label="Main">
         <ul class="nav-list">
           <li><a href="{{ url_for('views.home') }}" {% if ep.startswith('views.home') or ep.startswith('views.patient') %}aria-current="page"{% endif %}>Home</a></li>
+          {%- if medication_enabled %}
+          <li><a href="{{ url_for('medication.review_page') }}" {% if ep == 'medication.review_page' %}aria-current="page"{% endif %}>Medicines to check</a></li>
+          {%- endif %}
           <li><a href="{{ url_for('views.help_page') }}" {% if ep == 'views.help_page' %}aria-current="page"{% endif %}>Help</a></li>
           {% if current_user.role == "admin" %}
           <li><a href="{{ url_for('demo.page') }}" {% if ep == 'demo.page' %}aria-current="page"{% endif %}>Realtime view</a></li>
@@ -79,7 +82,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>S.A.G.E. works only on this device and your home network. No video or pictures are kept, only short notes about what was seen.</p>
+      <p>S.A.G.E. works only on this device and your home network. No video or pictures are kept, only short notes about what was seen.{%- if medication_enabled %} The one exception is the still picture you may add to mark where the medicines are kept; you can delete it on the medicine setup page.{%- endif %}</p>
     </div>
   </footer>
 </body>

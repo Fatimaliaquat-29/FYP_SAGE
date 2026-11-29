@@ -399,7 +399,7 @@ class VideoProcessingService:
 
     def __init__(self, video_path=None, db_path=None, pipeline=None, patient_external_id=None,
                  max_width=960, jpeg_quality=75, pace_to_video=True, camera=None, person_check=False,
-                 loop_playlist=True):
+                 loop_playlist=True, medication=None):
         if camera is None and video_path is None:
             raise ValueError("give a video file (or a list of them) or a camera index")
         self.camera = camera
@@ -415,6 +415,9 @@ class VideoProcessingService:
         self.max_width, self.jpeg_quality, self.pace_to_video = max_width, jpeg_quality, pace_to_video
         self.person_check = person_check
         self.loop_playlist = loop_playlist
+        # Optional medication check (sage_dashboard/medication_live.py), only with MEDICATION_ENABLED.
+        # It runs after fall detection on each frame and can never raise into this loop.
+        self.medication = medication
         self._loaded = False
         self._load_lock = threading.Lock()
         self._preload_thread = None
@@ -669,6 +672,8 @@ class VideoProcessingService:
                         self._down_since_alert = True
                     self._store(conn, event, video_time, frame_in_clip, loop)
                 self._log_activity(conn, changes, video_time, frame_in_clip, loop)
+                if self.medication is not None:
+                    self.medication.on_frame(self._last_stream_t, res["landmarks"], res["visibility"], (w, h))
 
                 now = time.monotonic()
                 if now > last_tick:

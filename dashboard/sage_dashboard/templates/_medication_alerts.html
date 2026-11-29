@@ -1,0 +1,42 @@
+{#- Missed-dose alerts and due-time reminders. Included only when medication_enabled.
+    Uses the same card markup and classes as fall alerts (alert-card, severity badge,
+    "I've checked" button) so a missed dose is shown the same way; fall alerts themselves
+    are rendered by patient.html exactly as before. -#}
+{% from "_macros.html" import icon, severity_badge with context %}
+{% if med_alerts %}
+<section class="section" aria-labelledby="med-alert-heading" data-feature="medication-alerts">
+  <h2 id="med-alert-heading">Medicines: please check on {{ patient.call_name }}</h2>
+  <ul class="alert-list">
+    {% for al in med_alerts %}
+    <li class="card alert-card alert-{{ al.severity }}" data-medication-alert-id="{{ al.id }}">
+      <div class="alert-top">
+        {{ severity_badge(al) }}
+        <time datetime="{{ al.window_start_local }}" class="muted">{{ al.day_label }}</time>
+      </div>
+      <h3 class="alert-title">{{ al.headline }}</h3>
+      <p>{{ al.description }}</p>
+      <p class="muted">{{ al.method_label }}. The rules behind this are provisional: if in doubt, ask.</p>
+      <form method="post" action="{{ url_for('medication.check_alert', alert_id=al.id) }}" class="check-form" data-busy>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+        <button type="submit" class="button button-secondary" id="med-check-{{ al.id }}" data-busy-label="Saving…">{{ icon("check") }}<span>I’ve checked on {{ al.call_name }}</span></button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if med_reminders %}
+<section class="section" aria-labelledby="med-reminder-heading" data-feature="medication-reminders">
+  <h2 id="med-reminder-heading">Medicine due now</h2>
+  <ul class="alert-list">
+    {% for rm in med_reminders %}
+    <li class="card alert-card alert-low">
+      <div class="alert-top"><span class="badge badge-low">{{ icon("low") }}<span>For information</span></span></div>
+      <h3 class="alert-title">Time for {{ rm.name }} (due {{ rm.due_label }})</h3>
+      <p class="muted">{{ rm.method_label }}, {{ rm.n_per_dose }} per dose. If it has been taken there is nothing to do; this note goes away by itself.</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

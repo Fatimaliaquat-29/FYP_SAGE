@@ -447,3 +447,238 @@ def falls_between(conn, patient_id, start, end):
     return conn.execute(
         "SELECT COUNT(*) FROM events WHERE patient_id = ? AND type = 'fall'"
         " AND occurred_at >= ? AND occurred_at < ?", (patient_id, start, end)).fetchone()[0]
+
+
+# --- medication adherence (ADDITIVE; used only by medication.py when MEDICATION_ENABLED) ---
+# The table comes from ../schema_medication.sql, applied by `manage.py
+# init-medication` after a backup. It never changes an existing table, and the
+# schema version stays SCHEMA_VERSION.
+
+MEDICATION_SCHEMA_FILE = Path(__file__).resolve().parent.parent / "schema_medication.sql"
+
+
+def backup_database(path, label):
+    """Consistent copy of the database into <folder>/backups/. Returns the backup path."""
+    src = Path(path)
+    if not src.is_file():
+        raise FileNotFoundError(f"no database at {src}")
+    folder = src.parent / "backups"
+    folder.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dst = folder / f"{src.stem}.{label}.{stamp}{src.suffix}"
+    with sqlite3.connect(src) as source, sqlite3.connect(dst) as target:
+        source.backup(target)
+    return dst
+
+
+def create_medication_tables(path):
+    """Apply schema_medication.sql (IF NOT EXISTS). Refuses if it would change the schema version."""
+    schema_sql = MEDICATION_SCHEMA_FILE.read_text(encoding="utf-8")
+    conn = sqlite3.connect(path)
+    try:
+        before = schema_version(conn)
+        conn.executescript(schema_sql)
+        conn.commit()
+        after = schema_version(conn)
+        if before != after:
+            raise RuntimeError(f"schema_medication.sql changed the schema version {before} -> {after}")
+    finally:
+        conn.close()
+
+
+def medication_tables_ready(conn):
+    return conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'medication_doses'").fetchone() is not None
+
+
+def insert_medication_dose(conn, row, patient_id):
+    """True if stored, False if this dose_key was already there."""
+    cur = conn.execute(
+        "INSERT OR IGNORE INTO medication_doses (patient_id, dose_key, dose_id, window_start, window_end,"
+        " decided_at, form, method, rule_outcome, final_outcome, severity, confidence, reason, vlm_answer,"
+        " vlm_reason, vlm_status, policy_row, touch_seen, description, source, details_json, created_at)"
+        " VALUES (:patient_id, :dose_key, :dose_id, :window_start, :window_end, :decided_at, :form, :method,"
+        " :rule_outcome, :final_outcome, :severity, :confidence, :reason, :vlm_answer, :vlm_reason, :vlm_status,"
+        " :policy_row, :touch_seen, :description, :source, :details_json, :created_at)",
+        {**row, "patient_id": patient_id, "created_at": utc_now()})
+    return cur.rowcount == 1
+
+
+def medication_doses_for_patient(conn, patient_id, limit):
+    return conn.execute(
+        "SELECT * FROM medication_doses WHERE patient_id = ? ORDER BY window_start DESC, id DESC LIMIT ?",
+        (patient_id, limit)).fetchall()
+
+
+def medication_outcome_counts(conn, patient_id):
+    rows = conn.execute(
+        "SELECT final_outcome, COUNT(*) AS n FROM medication_doses WHERE patient_id = ? GROUP BY final_outcome",
+        (patient_id,)).fetchall()
+    return {r["final_outcome"]: r["n"] for r in rows}
+
+
+def medication_review_list(conn, limit):
+    return conn.execute(
+        "SELECT d.*, pt.name AS patient_name FROM medication_doses d JOIN patients pt ON pt.id = d.patient_id"
+        " WHERE d.final_outcome = 'UNCONFIRMED' AND d.reviewed_at IS NULL"
+        " ORDER BY d.window_start DESC, d.id DESC LIMIT ?", (limit,)).fetchall()
+
+
+def get_medication_dose(conn, dose_row_id):
+    return conn.execute("SELECT * FROM medication_doses WHERE id = ?", (dose_row_id,)).fetchone()
+
+
+def set_medication_reviewed(conn, dose_row_id, user_id):
+    conn.execute("UPDATE medication_doses SET reviewed_at = ?, reviewed_by = ? WHERE id = ? AND reviewed_at IS NULL",
+                 (utc_now(), user_id, dose_row_id))
+    conn.commit()
+
+
+def clear_medication_reviewed(conn, dose_row_id):
+    conn.execute("UPDATE medication_doses SET reviewed_at = NULL, reviewed_by = NULL WHERE id = ?", (dose_row_id,))
+    conn.commit()
+
+
+# --- medication setup and missed-dose alerts (ADDITIVE; medication.py only) ---
+
+MEDICATION_PLAN_FIELDS = ("name", "form", "method", "n_per_dose", "window_before_min", "window_after_min",
+                          "late_grace_min", "reminder_enabled")
+
+
+def medication_setup_ready(conn):
+    names = {r["name"] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN"
+        " ('medication_plans', 'medication_plan_times', 'medication_spots', 'medication_alerts',"
+        " 'medication_person_settings')")}
+    return len(names) == 5
+
+
+def medication_plans_for_patient(conn, patient_id):
+    return conn.execute("SELECT * FROM medication_plans WHERE patient_id = ? ORDER BY name COLLATE NOCASE, id",
+                        (patient_id,)).fetchall()
+
+
+def medication_plan_times(conn, plan_id):
+    return [r["time_local"] for r in conn.execute(
+        "SELECT time_local FROM medication_plan_times WHERE plan_id = ? ORDER BY time_local", (plan_id,))]
+
+
+def get_medication_plan(conn, plan_id):
+    return conn.execute("SELECT * FROM medication_plans WHERE id = ?", (plan_id,)).fetchone()
+
+
+def save_medication_plan(conn, patient_id, plan, times, user_id, plan_id=None):
+    """Insert or update one medicine and replace its times, in one transaction. Returns the plan id."""
+    now = utc_now()
+    values = {k: plan[k] for k in MEDICATION_PLAN_FIELDS}
+    with conn:
+        if plan_id is None:
+            cur = conn.execute(
+                "INSERT INTO medication_plans (patient_id, name, form, method, n_per_dose, window_before_min,"
+                " window_after_min, late_grace_min, reminder_enabled, created_at, updated_at, updated_by)"
+                " VALUES (:patient_id, :name, :form, :method, :n_per_dose, :window_before_min, :window_after_min,"
+                " :late_grace_min, :reminder_enabled, :now, :now, :user_id)",
+                {**values, "patient_id": patient_id, "now": now, "user_id": user_id})
+            plan_id = cur.lastrowid
+        else:
+            conn.execute(
+                "UPDATE medication_plans SET name = :name, form = :form, method = :method, n_per_dose = :n_per_dose,"
+                " window_before_min = :window_before_min, window_after_min = :window_after_min,"
+                " late_grace_min = :late_grace_min, reminder_enabled = :reminder_enabled, updated_at = :now,"
+                " updated_by = :user_id WHERE id = :plan_id AND patient_id = :patient_id",
+                {**values, "now": now, "user_id": user_id, "plan_id": plan_id, "patient_id": patient_id})
+            conn.execute("DELETE FROM medication_plan_times WHERE plan_id = ?", (plan_id,))
+        conn.executemany("INSERT INTO medication_plan_times (plan_id, time_local) VALUES (?, ?)",
+                         [(plan_id, t) for t in times])
+    return plan_id
+
+
+def delete_medication_plan(conn, plan_id, patient_id):
+    with conn:
+        conn.execute("DELETE FROM medication_plans WHERE id = ? AND patient_id = ?", (plan_id, patient_id))
+        conn.execute("UPDATE data_version SET revision = revision + 1 WHERE id = 1")
+
+
+def get_medication_spot(conn, patient_id):
+    return conn.execute("SELECT * FROM medication_spots WHERE patient_id = ?", (patient_id,)).fetchone()
+
+
+def save_medication_spot(conn, patient_id, rect, user_id, snapshot=None):
+    """Store the spot (fractions of the frame). ``snapshot`` = (file name, w, h) to set it, else kept."""
+    old = get_medication_spot(conn, patient_id)
+    snap = snapshot if snapshot is not None else (
+        (old["snapshot_file"], old["snapshot_w"], old["snapshot_h"]) if old is not None else (None, None, None))
+    with conn:
+        conn.execute(
+            "INSERT INTO medication_spots (patient_id, x_min, y_min, x_max, y_max, snapshot_file, snapshot_w,"
+            " snapshot_h, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            " ON CONFLICT (patient_id) DO UPDATE SET x_min = excluded.x_min, y_min = excluded.y_min,"
+            " x_max = excluded.x_max, y_max = excluded.y_max, snapshot_file = excluded.snapshot_file,"
+            " snapshot_w = excluded.snapshot_w, snapshot_h = excluded.snapshot_h, updated_at = excluded.updated_at,"
+            " updated_by = excluded.updated_by",
+            (patient_id, *rect, *snap, utc_now(), user_id))
+        conn.execute("UPDATE data_version SET revision = revision + 1 WHERE id = 1")
+
+
+def get_medication_person_settings(conn, patient_id):
+    """{'lying_down_ok': bool}; the defaults when nothing is saved."""
+    row = conn.execute("SELECT lying_down_ok FROM medication_person_settings WHERE patient_id = ?",
+                       (patient_id,)).fetchone()
+    return {"lying_down_ok": bool(row["lying_down_ok"]) if row else False}
+
+
+def save_medication_person_settings(conn, patient_id, lying_down_ok, user_id):
+    with conn:
+        conn.execute(
+            "INSERT INTO medication_person_settings (patient_id, lying_down_ok, updated_at, updated_by)"
+            " VALUES (?, ?, ?, ?) ON CONFLICT (patient_id) DO UPDATE SET lying_down_ok = excluded.lying_down_ok,"
+            " updated_at = excluded.updated_at, updated_by = excluded.updated_by",
+            (patient_id, 1 if lying_down_ok else 0, utc_now(), user_id))
+        conn.execute("UPDATE data_version SET revision = revision + 1 WHERE id = 1")
+
+
+def clear_medication_snapshot(conn, patient_id):
+    with conn:
+        conn.execute("UPDATE medication_spots SET snapshot_file = NULL, snapshot_w = NULL, snapshot_h = NULL"
+                     " WHERE patient_id = ?", (patient_id,))
+
+
+def insert_medication_alert(conn, dose_row_id, patient_id, severity):
+    """Raise a missed-dose alert for a stored MISSED dose (the database refuses any other outcome)."""
+    cur = conn.execute(
+        "INSERT OR IGNORE INTO medication_alerts (dose_row_id, patient_id, kind, severity, raised_at)"
+        " VALUES (?, ?, 'missed', ?, ?)", (dose_row_id, patient_id, severity, utc_now()))
+    return cur.rowcount == 1
+
+
+def get_medication_dose_id_by_key(conn, dose_key):
+    row = conn.execute("SELECT id FROM medication_doses WHERE dose_key = ?", (dose_key,)).fetchone()
+    return row["id"] if row else None
+
+
+def open_medication_alerts(conn, patient_id, limit=20):
+    return conn.execute(
+        "SELECT a.*, d.dose_id, d.window_start, d.window_end, d.method, d.reason, d.confidence"
+        " FROM medication_alerts a JOIN medication_doses d ON d.id = a.dose_row_id"
+        " WHERE a.patient_id = ? AND a.checked_at IS NULL ORDER BY d.window_start DESC, a.id DESC LIMIT ?",
+        (patient_id, limit)).fetchall()
+
+
+def open_medication_alert_counts(conn):
+    return {r["patient_id"]: r["n"] for r in conn.execute(
+        "SELECT patient_id, COUNT(*) AS n FROM medication_alerts WHERE checked_at IS NULL GROUP BY patient_id")}
+
+
+def get_medication_alert(conn, alert_id):
+    return conn.execute("SELECT * FROM medication_alerts WHERE id = ?", (alert_id,)).fetchone()
+
+
+def set_medication_alert_checked(conn, alert_id, user_id):
+    conn.execute("UPDATE medication_alerts SET checked_at = ?, checked_by = ? WHERE id = ? AND checked_at IS NULL",
+                 (utc_now(), user_id, alert_id))
+    conn.commit()
+
+
+def medication_doses_decided_since(conn, patient_id, since_utc):
+    return [r["dose_id"] for r in conn.execute(
+        "SELECT dose_id FROM medication_doses WHERE patient_id = ? AND window_end >= ?", (patient_id, since_utc))]

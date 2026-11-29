@@ -44,6 +44,9 @@ HAND_POINTS = {
     "right": (RIGHT_WRIST, RIGHT_INDEX, RIGHT_PINKY, RIGHT_THUMB),
 }
 KEY_LANDMARKS = (NOSE, LEFT_SHOULDER, RIGHT_SHOULDER, LEFT_HIP, RIGHT_HIP, LEFT_WRIST, RIGHT_WRIST)
+LEFT_ELBOW, RIGHT_ELBOW = 13, 14
+UPPER_BODY = (NOSE, LEFT_EAR, RIGHT_EAR, MOUTH_LEFT, MOUTH_RIGHT, LEFT_SHOULDER, RIGHT_SHOULDER, LEFT_ELBOW,
+              RIGHT_ELBOW) + HAND_POINTS["left"] + HAND_POINTS["right"]
 
 
 @dataclass
@@ -60,6 +63,8 @@ class FrameFeatures:
     hands_apart: Optional[float] = None      # distance between the two hand points, torso lengths
     head_pitch_deg: Optional[float] = None   # nose elevation above the ear line (bigger = tipped back)
     scale_px: Optional[float] = None         # body scale in image pixels (for pixel-space checks)
+    upper_body_px: list = field(default_factory=list)  # visible head/shoulder/elbow/hand points, pixels (VLM crop)
+    torso_tilt_deg: Optional[float] = None   # hip-to-shoulder line vs image vertical: 0 upright, 90 lying
 
     @property
     def min_dist(self):
@@ -174,6 +179,21 @@ def _head_pitch(space):
     return math.degrees(math.atan2(up, horiz + 1e-9))
 
 
+def _torso_tilt(px, vis_ok):
+    """Angle of the hip-midpoint -> shoulder-midpoint line from image vertical, degrees (None if unseen).
+
+    Image space on purpose: it answers "is this person upright in the picture", which separates
+    sitting/standing (small angles) from lying, falling and deep bends (large angles)."""
+    if not all(vis_ok[i] for i in (LEFT_SHOULDER, RIGHT_SHOULDER, LEFT_HIP, RIGHT_HIP)):
+        return None
+    sh = (px[LEFT_SHOULDER] + px[RIGHT_SHOULDER]) / 2.0
+    hp = (px[LEFT_HIP] + px[RIGHT_HIP]) / 2.0
+    dx, dy = sh[0] - hp[0], sh[1] - hp[1]
+    if abs(dx) < 1e-9 and abs(dy) < 1e-9:
+        return None
+    return float(math.degrees(math.atan2(abs(dx), -dy)))
+
+
 def compute_features(t, landmarks, frame_w, frame_h, cfg, world=None):
     """FrameFeatures for one frame. ``cfg`` is the loaded adherence config.
 
@@ -211,6 +231,8 @@ def compute_features(t, landmarks, frame_w, frame_h, cfg, world=None):
         if hp is not None:
             feats.hand_px[side] = (float(hp[0]), float(hp[1]))
             feats.hand_norm[side] = (float(hp[0]) / frame_w, float(hp[1]) / frame_h)
+    feats.upper_body_px = [(float(px[i, 0]), float(px[i, 1])) for i in UPPER_BODY if vis_ok[i]]
+    feats.torso_tilt_deg = _torso_tilt(px, vis_ok)
 
     if scale is None:
         return feats

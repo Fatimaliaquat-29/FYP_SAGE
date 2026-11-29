@@ -70,7 +70,7 @@ def test_overview_answers_at_a_glance(seeded, client):
     assert "Amina may need you now." in body
     assert "Check on Amina straight away" in body
     assert "I’ve checked on Amina" in body
-    assert body.count("Not available yet") == 2
+    assert body.count("Not available yet") == 1          # sleep; medicines is on by default (2026-11-29)
     assert body.count('class="trend-dot"') == 4
     assert "Amina was seen walking 4 times" in body
     assert "What the labels mean" in body
@@ -108,7 +108,7 @@ def test_overview_empty_patient(app, client):
     assert "No news about Ann yet." in body
     assert "Ann has not been seen walking in this time." in body
     assert "Nothing has been seen yet." in body
-    assert body.count("Not available yet") == 2
+    assert body.count("Not available yet") == 1          # sleep; medicines is on by default (2026-11-29)
 
 
 def test_overview_unknown_patient(client):

@@ -15,7 +15,6 @@ false Taken, missed-dose detection, confusion, dim light.
 
 import argparse
 import json
-from pathlib import Path
 
 import cv2
 import numpy as np

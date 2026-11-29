@@ -213,8 +213,11 @@ def test_without_person_check_the_alert_is_the_realtime_scripts(tmp_path, db_pat
 def test_service_plays_a_playlist(tmp_path, db_path, with_patient):
     a = make_video(tmp_path / "a.avi", frames=10, fps=20)
     b = make_video(tmp_path / "b.avi", frames=10, fps=20)
+    # Paced to the clip's own 20 fps, each clip shows for 0.5 s, so wait_until's
+    # 50 ms polling always sees both. Unpaced, a clip lasted ~3 ms and whether
+    # "b.avi" was ever observed depended on machine load (flaky test, not a bug).
     svc = VideoProcessingService(video_path=[a, b], db_path=db_path, pipeline=FakePipeline(),
-                                 pace_to_video=False)
+                                 pace_to_video=True)
     seen = set()
     svc.start()
     assert wait_until(lambda: (seen.add(svc.status()["video"]) or svc.status()["loop_number"] >= 3))

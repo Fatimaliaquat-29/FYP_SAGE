@@ -1,0 +1,75 @@
+# Team-clip false-Taken check (step 2, 2026-11-29).
+#
+# The 119 team clips show real people but contain NO medication events, so every
+# TAKEN / LATE / DOUBLE_DOSE outcome here is a false Taken. This measures false
+# Taken only, never recall.
+#
+# Everything under "made_up" is INVENTED for this test: there is no real schedule
+# and no real medicine spot in these rooms.
+#
+# Clips are read locally only. Pose landmarks may be cached as numbers in a
+# git-ignored folder (results/medication_adherence/_cache/); no frame is written.
+
+made_up:
+  # One dose window per clip, covering the whole clip (due time = clip middle; the
+  # window is 30 min before to 60 min after, so the clip always sits inside it).
+  # Every dose form is tried, because each rule is different.
+  dose_forms:
+    - {form: tablet, method: oral}
+    - {form: liquid, method: direct}
+    - {form: liquid, method: spoon}
+    - {form: liquid, method: cup}
+  n_expected: 1
+  # "A medicine spot on a table": three invented spots at table height in
+  # normalised image coordinates [x_min, y_min, x_max, y_max]. Rooms differ, so no
+  # single spot is right for every clip; three spots across the frame give hands
+  # more chances to pass through one, which makes the test harder, not easier.
+  zones:
+    table_left: [0.10, 0.55, 0.30, 0.75]
+    table_centre: [0.40, 0.55, 0.60, 0.75]
+    table_right: [0.70, 0.55, 0.90, 0.75]
+
+# Split, WRITTEN BEFORE ANY RESULT WAS SEEN (2026-11-29). Held out by session and
+# person: Hammad's clips (a different person and rooms), Sanawar's 8-7-26 session
+# (four rooms) and Hussain's 8-2-26 falls. Everything else is dev. Fixes are tried
+# on dev only; the held-out set is run once at the end.
+split:
+  held_out_sessions:
+    - "yolo_testing/held_out/Hammad Clips"
+    - "Testing/Sanawar Testing 8-7-26"
+    - "Testing/Hussain Testing 8-2-26"
+
+# Clip rotation, checked BY EYE on 3 frames per clip (2026-11-29, contact sheets,
+# since deleted). With OpenCV 4.13 the reader applies the file's rotation metadata
+# itself (CAP_PROP_ORIENTATION_AUTO = 1), and 114 of 119 clips are upright as read,
+# including the 82 the team table had not checked. These five are still stored
+# sideways after that and need a turn (they match src/detection/footage_rotation.py).
+# Values: cw, ccw, 180. Any clip not listed is upright as read.
+rotations:
+  "yolo_testing/Reserved/With people/Bedroom_Fall.mov": cw
+  "yolo_testing/Reserved/With people/TV_Lounge_2_Fall.mov": ccw
+  "yolo_testing/Reserved/With people/TV_Lounge_2_Sit.mov": cw
+  "yolo_testing/Reserved/With people/TV_Lounge_2_Walk.mov": cw
+  "yolo_testing/Training/With people/Bedroom_Falll.mov": ccw
+
+# Same footage stored twice under different names (identical bytes and frames;
+# Phase 0's de-duplication keyed on name + size, so it missed them). The copy is skipped.
+duplicates:
+  "Testing/Sanawar Testing 7-22-26/normal.mov": "Testing/Hussain Testing 7-23-26/normal.mp4"
+  "Testing/Sanawar Testing 7-22-26/old.mov": "Testing/Hussain Testing 7-23-26/old.mp4"
+  "test_footage/Sanawar Testing 7-22-26/Forward_fall.mp4": "Testing/Sanawar Testing 7-25-26/Foward_fall.mp4"
+
+# Activity category, inferred from file and folder names (first matching rule
+# wins; case-insensitive regex on the clip path). Written out to
+# results/medication_adherence/team_clips_categories.csv for checking. Put a
+# correction in category_overrides; never edit the CSV by hand.
+category_rules:
+  - [fall, "fal+l|_fall|fall_|normal\\.mp4$|old\\.mp4$"]
+  - [lying, "lie|lying|laying|blanket|covered|people_(ground|mid|top)_(myroom|mahaRoom|bedroom|guest)\\.mov$|IMG_9435"]
+  - [sitting, "sit|IMG_9439|loungesit"]
+  - [bending, "bend|crouch|kneel"]
+  - [occluded, "behind_"]
+  - [walking_standing, "walk|stand|stride|moving|off_axis|legs occluded|newtest"]
+category_overrides:
+  # people_ground_myRoom2: sitting in a chair the whole clip (contact sheet)
+  "yolo_testing/Training/With people/people_ground_myRoom2.MOV": sitting

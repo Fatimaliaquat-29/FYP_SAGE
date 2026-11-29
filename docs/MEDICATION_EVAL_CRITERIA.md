@@ -121,3 +121,41 @@ Scored per dose window on the **held-out actors and sessions only**.
 | Container detector (real classes) | recall at IoU 0.5 ≥ 0.80 for `pill_bottle` and `syrup_bottle` on held-out sessions, reported per class and per camera distance |
 
 Events labelled `unsure = 1` are counted and reported in their own row, never dropped silently.
+
+---
+
+## v2-toyota (2026-11-29): Toyota Smarthome gates, written BEFORE the data arrived
+
+Added, not edited: v1 above stays exactly as written. Written before any Toyota clip was seen
+(the download is expected about 2026-12-01). Applies to `python -m src.adherence.eval.toyota_eval`.
+Do not change these thresholds after seeing results; add a dated v3 instead.
+
+**Scope and limits.** Toyota Smarthome (Das et al., ICCV 2019) shows real people in real homes
+doing daily activities, including taking pills, eating and drinking, filmed by fixed cameras.
+It has **no marked medicine spot**, so the primary mode inserts an *assumed container touch* at
+the start of every clip and the rules judge only the hand-to-mouth sequence. That is the worst
+case for eating and drinking (they get the touch for free), so a pass here is meaningful for
+the confusion gates, but recall in this mode says nothing about touch detection.
+
+**What is scored.** One dose window per trimmed clip, scheduled form tablet/oral. Truth from the
+action label through `configs/toyota_eval.yaml: label_map` (pill / eating / drinking / other),
+which must be checked by a person (`label_map_verified: true`) before any test run.
+**Split:** the dataset's own cross-subject protocol if the download provides it (verified by the
+dry run), otherwise by person. Tuning on train subjects only; the test subjects are run **once**
+(the tool refuses a second test run unless a new dated version is added here first).
+
+| Gate (test subjects, assumed-touch mode) | Pass if |
+|---|---|
+| False Taken, all clips that are not pill-taking | ≤ 2 % and Wilson upper bound ≤ 5 % |
+| Eating → Taken | ≤ 2 % |
+| Drinking → Taken | ≤ 2 % |
+| Pill-taking → TAKEN or LATE (recall) | ≥ 80 % |
+| Pill-taking → UNCONFIRMED | ≤ 20 % |
+
+Reported alongside, not gated: the full confusion table with Wilson intervals, the median share
+of frames with hand and mouth both visible, results per camera, and (if a person marks medicine
+spots per camera) the same table in zone mode.
+
+**Known reason the recall gate may fail by design:** the tablet rule needs a drink after the pill
+(`sequence.tablet_requires_drink`, PROPOSED). If Toyota's pill clips often end before a drink,
+recall will be low for that reason; the report must say how many pill clips show no drink.

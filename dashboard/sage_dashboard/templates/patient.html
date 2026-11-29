@@ -49,6 +49,9 @@
   </ul>
 </section>
 {% endif %}
+{%- if medication_enabled %}
+{% include "_medication_alerts.html" %}
+{%- endif %}
 </div>
 
 <div class="grid-2">
@@ -129,10 +132,16 @@
     <p class="na-label">{{ icon("later") }}<span>Not available yet</span></p>
     <p class="muted">Keeping an eye on sleep is planned for later. Nothing about sleep is being recorded at the moment.</p>
   </section>
-  <section class="card section not-available" aria-labelledby="meds-heading" data-feature="medication">
+  <section class="card section{% if not medication_enabled %} not-available{% endif %}" aria-labelledby="meds-heading" data-feature="medication">
     <h2 id="meds-heading">Medicines</h2>
+    {%- if medication_enabled %}
+    <p>Each dose time and what the camera saw is on the Medicines page.</p>
+    <p><a class="action-link" href="{{ url_for('medication.patient_medication', patient_id=patient.id) }}">Open the Medicines page</a></p>
+    <p class="muted">These results come from rules the team has not signed off yet. Treat them as a helper.</p>
+    {%- else %}
     <p class="na-label">{{ icon("later") }}<span>Not available yet</span></p>
     <p class="muted">Medicine reminders are planned for later. Nothing about medicines is being recorded at the moment.</p>
+    {%- endif %}
   </section>
 </div>
 {% endblock %}

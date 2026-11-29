@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }}: medicines{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ patient.call_name }}'s medicines</h1>
+  <p class="lead">One line per dose time. The camera's rules decide first; for some doses a computer vision check
+    takes a second look. Only short notes are kept, never video; the only picture is the one still you may add on the setup page to mark the medicine spot.</p>
+</div>
+
+{% include "_patient_tabs.html" %}
+
+<p><a class="action-link" href="{{ url_for('medication.setup_page', patient_id=patient.id) }}">Set up {{ patient.call_name }}'s medicines and the medicine spot</a></p>
+
+<div id="live-medication" data-live-region>
+{% include "_medication_alerts.html" %}
+<section class="card section" aria-labelledby="med-summary-heading">
+  <h2 id="med-summary-heading">So far</h2>
+  <ul class="activity-totals" aria-label="Number of doses by result">
+    {% for code, label, n in counts %}
+    <li class="activity-total" data-outcome="{{ code }}">
+      <span class="activity-name">{{ label }}</span>
+      <span class="activity-amount"><strong>{{ n }}</strong></span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="muted">These results come from rules that the team has not signed off yet. Treat them as a helper, not a
+    medical record.</p>
+</section>
+
+<section class="section" aria-labelledby="med-review-heading">
+  <h2 id="med-review-heading">To check ({{ to_review|length }})</h2>
+  {% if to_review %}
+  <p class="muted">The camera could not confirm these doses. Please ask or look, then press “I've checked”.</p>
+  {% else %}
+  <div class="empty-inline"><p>Nothing to check for {{ patient.call_name }} right now.</p></div>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="med-list-heading">
+  <h2 id="med-list-heading">Every dose, newest first</h2>
+  {% if doses %}
+  <table class="events-table" id="medication-table">
+    <caption class="visually-hidden">Doses for {{ patient.name }}, newest first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dose time</th>
+        <th scope="col">Result</th>
+        <th scope="col">Second look (vision check)</th>
+        <th scope="col"><span class="visually-hidden">What you can do</span></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for d in doses %}
+      <tr class="event-row medication-row" data-outcome="{{ d.outcome }}" data-dose-row="{{ d.id }}">
+        <td data-label="Dose time" class="cell-when">
+          <time datetime="{{ d.window_start_local }}"><span class="when-day">{{ d.day_label }}</span>
+            <span class="when-time">{{ d.window_label }}</span></time>
+          <p class="muted">{{ d.method_label }} · {{ d.dose_id }}</p>
+        </td>
+        <td data-label="Result" class="cell-what">
+          <p class="event-title"><span class="badge badge-{{ d.severity }}">{{ d.outcome_label }}</span></p>
+          <p class="event-desc">{{ d.outcome_help }}</p>
+          {% if d.changed_by_vlm %}<p class="muted">The rules first said “{{ d.rule_label }}”; the second look changed it.</p>{% endif %}
+        </td>
+        <td data-label="Second look" class="cell-vlm">
+          <p><strong>{{ d.vlm_label }}</strong>{% if d.vlm_reason %}: {{ d.vlm_reason }}{% endif %}</p>
+          {% if d.vlm_answer != "NOT_ASKED" %}<p class="muted">Suggestion only{% if d.prompt_version %} · {{ d.prompt_version }}{% endif %}</p>{% endif %}
+        </td>
+        <td class="cell-action">
+          {% if d.needs_review %}
+          <form method="post" action="{{ url_for('medication.mark_reviewed', dose_row_id=d.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+            <button type="submit" class="button">I've checked</button>
+          </form>
+          {% elif d.reviewed %}
+          <p class="muted">Checked {{ d.reviewed_label }}</p>
+          <form method="post" action="{{ url_for('medication.mark_unreviewed', dose_row_id=d.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+            <button type="submit" class="button button-quiet">Undo</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-inline"><p>No doses yet. When a dose time has passed, its result will appear here by itself.</p></div>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

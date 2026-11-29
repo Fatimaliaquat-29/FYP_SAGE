@@ -35,6 +35,15 @@ class Pour:
 
 
 @dataclass(frozen=True)
+class Approach:
+    """How the hand reached the mouth (pill-path check, PROVISIONAL). Measured by the monitor only when
+    sequence.pill_path_check.enabled; None otherwise."""
+    from_zone: bool                       # the hand was in the medicine spot within lookback_s before
+    straightness: Optional[float] = None  # straight-line distance / path length, spot exit -> mouth (1 = straight)
+    travel_s: Optional[float] = None      # seconds from leaving the spot to reaching the mouth
+
+
+@dataclass(frozen=True)
 class MouthContact:
     t_start: float
     t_end: float
@@ -43,6 +52,7 @@ class MouthContact:
     confidence: float = 1.0
     vessel: Optional[str] = None      # detector class seen at the hand, if any
     source: str = "pose"              # "pose" or "face_object" (fallback path)
+    approach: Optional[Approach] = None   # pill-path check only (see Approach)
 
     @property
     def duration(self):
@@ -100,7 +110,13 @@ class DoseOutcome:
     reason: str = ""
     visible_share: Optional[float] = None
     episodes: list = field(default_factory=list)
-    vlm: Optional[dict] = None   # filled in only for UNCONFIRMED after VLM review
+    vlm: Optional[dict] = None   # kept for older callers; the audit dict is the full record
+    rule_outcome: Optional[str] = None   # what the rules said before any VLM step
+    audit: Optional[dict] = None         # rule outcome + VLM answer/reason + final outcome (combine.py)
+
+    def __post_init__(self):
+        if self.rule_outcome is None:
+            self.rule_outcome = self.outcome
 
     def as_dict(self):
         d = asdict(self)

@@ -1,0 +1,103 @@
+# Toyota Smarthome evaluation settings (step 3, written 2026-11-29 BEFORE the data arrived).
+#
+# PROVISIONAL until checked against the real download:
+#   python -m src.adherence.eval.toyota_eval --dry-run
+# lists every action label found, which ones this map does not cover, and which
+# mapped labels were not found. A person then sets label_map_verified: true.
+#
+# Licence (License_v2): personal, non-transferable, local use only; no sharing with
+# anyone else's machine, no cloud or third-party tools; cite Das et al., ICCV 2019.
+# Everything this evaluation writes goes to a git-ignored folder (results_dir) so no
+# per-clip Toyota output can reach the repository; copy only aggregate numbers out.
+
+results_dir: results/medication_adherence/toyota     # git-ignored
+cache_dir: results/medication_adherence/_cache/toyota_pose   # landmark numbers only, git-ignored
+
+# Action label (Trimmed version, from the file name) -> group used in the report.
+# Groups: pill | eating | drinking | other. Only "pill" clips should come out Taken.
+# The 31 names below are the Trimmed class list as given in the paper (Das et al. 2019),
+# NOT yet checked against the files.
+label_map_verified: false
+label_map:
+  Takepills: pill
+  Eat.Attable: eating
+  Eat.Snack: eating
+  Drink.Frombottle: drinking
+  Drink.Fromcan: drinking
+  Drink.Fromcup: drinking
+  Drink.Fromglass: drinking
+  Cook.Cleandishes: other
+  Cook.Cleanup: other
+  Cook.Cut: other
+  Cook.Stir: other
+  Cook.Usestove: other
+  Cutbread: other
+  Enter: other
+  Getup: other
+  Laydown: other
+  Leave: other
+  Makecoffee.Pourgrains: other
+  Makecoffee.Pourwater: other
+  Maketea.Boilwater: other
+  Maketea.Insertteabag: other
+  Pour.Frombottle: other
+  Pour.Fromcan: other
+  Pour.Fromkettle: other
+  Readbook: other
+  Sitdown: other
+  Uselaptop: other
+  Usetablet: other
+  Usetelephone: other
+  Walk: other
+  WatchTV: other
+expected_taken_groups: [pill]
+
+# Split. Use the dataset's own cross-subject protocol when the download provides it.
+# The subject numbers below are the cross-subject split as remembered from the
+# dataset's documentation: VERIFY on arrival (the dry run reports any mismatch). If
+# they do not match the subjects found, set use_dataset_split: false and the subjects
+# are split by person with configs/toyota_smarthome.yaml (test_fraction, seed).
+# Tuning is allowed on the train subjects only; the test subjects are run once.
+use_dataset_split: true
+cross_subject:
+  train: [p03, p04, p06, p07, p09, p12, p13, p15, p17, p19, p25]
+  test: [p02, p10, p11, p14, p16, p18, p20]
+
+# How a clip becomes a dose window.
+window:
+  # Each trimmed clip is one dose window that covers the whole clip.
+  # Dose forms scheduled for every clip (the pill rule is the one eating and
+  # drinking can be mistaken for; add liquid/direct to test bottle drinking).
+  scheduled_forms:
+    - {form: tablet, method: oral}
+  n_expected: 1
+  # Toyota has no marked medicine spot. Modes:
+  #   assumed_touch: a container touch is inserted at the clip start, so the rules
+  #                  judge only the hand-to-mouth sequence. Worst case for eating and
+  #                  drinking (they get the touch for free). Primary mode.
+  #   zone:          use zones_per_camera (normalised [x_min, y_min, x_max, y_max]),
+  #                  to be marked by a person per camera on arrival; clips from
+  #                  cameras without a zone are skipped.
+  touch_mode: assumed_touch
+  assumed_touch_at_s: 0.0
+  zones_per_camera: {}
+  #   c03: [0.40, 0.55, 0.60, 0.75]
+
+# Pose source.
+#   mediapipe:        run MediaPipe Pose on the RGB clip (the live system's own pose;
+#                     default and recommended).
+#   dataset_skeleton: read the dataset's own skeleton files. ASSUMED format, to be
+#                     checked on arrival: one JSON per clip with a list of frames, each
+#                     holding 13 2D joints in pixels (LCR-Net style). The head joint
+#                     stands in for the mouth, which is less precise than MediaPipe.
+pose_source: mediapipe
+skeleton:
+  dir: null              # e.g. "skeleton" (relative to the dataset root)
+  suffix: "_pose.json"   # clip stem + suffix
+  frames_key: frames
+  joints_key: pose2d
+  fps: 20
+  joint_names: [r_ankle, l_ankle, r_knee, l_knee, r_hip, l_hip, r_wrist, l_wrist, r_elbow, l_elbow, r_shoulder, l_shoulder, head]
+
+# Sampling (frames per second given to the rules; the monitor caps at 10 Hz anyway).
+rate_hz: 10

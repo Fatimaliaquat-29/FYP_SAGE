@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }}: medicine setup{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Set up {{ patient.call_name }}'s medicines</h1>
+  <p class="lead">Tell the camera which medicines to expect, when, and where they are kept. What is stored: the
+    medicine name, how it is taken, how many per dose, the times, the window around each time, whether to remind
+    you, and the spot as four numbers. One still picture is kept on this computer only to mark the spot; you can
+    delete it at any time. No video is ever stored.</p>
+</div>
+
+{% include "_patient_tabs.html" %}
+<p><a class="action-link" href="{{ url_for('medication.patient_medication', patient_id=patient.id) }}">Back to {{ patient.call_name }}'s medicines</a></p>
+
+{% if problems %}
+<div class="notice notice-error" role="alert" id="setup-problems">
+  <p>Please fix these and try again:</p>
+  <ul>{% for pr in problems %}<li>{{ pr }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<section class="card section" aria-labelledby="plans-heading">
+  <h2 id="plans-heading">Medicines</h2>
+  {% if plans %}
+  <table class="simple-table" id="plans-table">
+    <thead><tr><th scope="col">Medicine</th><th scope="col">How</th><th scope="col">Per dose</th><th scope="col">Times</th>
+      <th scope="col">Window</th><th scope="col">Reminder</th><th scope="col"><span class="visually-hidden">Change</span></th></tr></thead>
+    <tbody>
+      {% for pl in plans %}
+      <tr data-plan-id="{{ pl.id }}">
+        <td>{{ pl.name }}</td><td>{{ pl.method_label }}</td><td>{{ pl.n_per_dose }}</td><td>{{ pl.times_text }}</td>
+        <td>{{ pl.window_before_min }} min before to {{ pl.window_after_min }} min after (+{{ pl.late_grace_min }} min counts as late)</td>
+        <td>{{ "On" if pl.reminder_enabled else "Off" }}</td>
+        <td>
+          <a class="action-link" href="{{ url_for('medication.setup_page', patient_id=patient.id, edit=pl.id) }}#plan-form">Change</a>
+          <form method="post" action="{{ url_for('medication.delete_plan', patient_id=patient.id, plan_id=pl.id) }}" class="inline-form" data-busy>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="button button-quiet" data-busy-label="Removing…">Remove<span class="visually-hidden"> {{ pl.name }}</span></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-inline"><p>No medicines yet. Until you add one, the camera uses the schedule in its settings file.</p></div>
+  {% endif %}
+</section>
+
+<section class="card section" aria-labelledby="plan-form-heading" id="plan-form">
+  <h2 id="plan-form-heading">{{ "Change this medicine" if edit_id else "Add a medicine" }}</h2>
+  <form method="post" class="stack-form" data-busy
+        action="{{ url_for('medication.edit_plan', patient_id=patient.id, plan_id=edit_id) if edit_id else url_for('medication.add_plan', patient_id=patient.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="med-name">Name</label>
+      <p class="hint" id="med-name-hint">For example “Morning tablets”. If several are taken together, enter them as one medicine.</p>
+      <input id="med-name" name="name" type="text" maxlength="80" value="{{ form.name or '' }}" aria-describedby="med-name-hint" required>
+    </div>
+    <fieldset class="field">
+      <legend>How it is taken</legend>
+      {% for key, label in dose_types %}
+      <label class="radio">
+        <input type="radio" name="dose_type" value="{{ key }}" {% if form.dose_type == key or (not form.dose_type and key == 'tablet') %}checked{% endif %}>
+        <span>{{ label }}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <div class="field">
+      <label for="med-n">Pills or spoonfuls per dose</label>
+      <input id="med-n" name="n_per_dose" type="number" min="1" max="10" value="{{ form.n_per_dose or 1 }}">
+    </div>
+    <div class="field">
+      <label for="med-times">Times</label>
+      <p class="hint" id="med-times-hint">24-hour clock, separated by commas, for example “08:00, 20:00”.</p>
+      <input id="med-times" name="times" type="text" maxlength="60" value="{{ form.times or '' }}" aria-describedby="med-times-hint" required>
+    </div>
+    <div class="field">
+      <label for="med-before">Minutes before the time that still count</label>
+      <input id="med-before" name="window_before_min" type="number" min="0" max="240" value="{{ form.window_before_min if form.window_before_min is defined and form.window_before_min != '' else defaults.window_before_min }}">
+    </div>
+    <div class="field">
+      <label for="med-after">Minutes after the time that still count as on time</label>
+      <input id="med-after" name="window_after_min" type="number" min="5" max="240" value="{{ form.window_after_min if form.window_after_min is defined and form.window_after_min != '' else defaults.window_after_min }}">
+    </div>
+    <div class="field">
+      <label for="med-grace">Extra minutes after that, counted as “taken late”</label>
+      <input id="med-grace" name="late_grace_min" type="number" min="0" max="240" value="{{ form.late_grace_min if form.late_grace_min is defined and form.late_grace_min != '' else defaults.late_grace_min }}">
+    </div>
+    <label class="radio">
+      <input type="checkbox" name="reminder_enabled" value="1" {% if form.reminder_enabled in (True, '1', 'on') %}checked{% endif %}>
+      <span>Show a reminder here at the time it is due (off unless you tick it)</span>
+    </label>
+    <button type="submit" class="button" data-busy-label="Saving…">{{ "Save changes" if edit_id else "Add this medicine" }}</button>
+    {% if edit_id %}<a class="action-link" href="{{ url_for('medication.setup_page', patient_id=patient.id) }}">Cancel</a>{% endif %}
+  </form>
+</section>
+
+<section class="card section" aria-labelledby="spot-heading" id="spot">
+  <h2 id="spot-heading">Where the medicine is kept</h2>
+  <p class="muted">Add a still picture from {{ patient.call_name }}'s camera, then drag a box around the place where the
+    medicines stand. The spot is saved as fractions of the picture, so it still fits if the camera resolution changes.</p>
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('medication.upload_snapshot', patient_id=patient.id) }}" class="stack-form" data-busy>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="snap-file">Picture from the camera (JPEG or PNG, up to 5 MB)</label>
+      <input id="snap-file" name="snapshot" type="file" accept="image/jpeg,image/png">
+    </div>
+    <button type="submit" class="button button-secondary" data-busy-label="Saving…">{{ "Replace the picture" if has_snapshot else "Add the picture" }}</button>
+  </form>
+
+  {% if has_snapshot %}
+  <div class="spot-editor" id="spot-editor">
+    <div class="spot-stage" style="position:relative;display:inline-block;max-width:100%;cursor:crosshair;user-select:none">
+      <img id="spot-image" src="{{ url_for('medication.snapshot', patient_id=patient.id) }}" alt="Still picture from {{ patient.call_name }}'s camera" style="display:block;max-width:100%;height:auto" draggable="false">
+      <div id="spot-box" aria-hidden="true" style="position:absolute;border:3px solid #d97706;background:rgba(217,119,6,.18);pointer-events:none;{% if not spot %}display:none{% endif %}"></div>
+    </div>
+    <p class="hint">Press and drag on the picture. You can also type the numbers below (0 = left or top edge, 1 = right or bottom edge).</p>
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('medication.save_spot', patient_id=patient.id) }}" class="stack-form" id="spot-form" data-busy>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="spot-numbers" style="display:flex;gap:.75rem;flex-wrap:wrap">
+      {% for key, label in (("x_min", "Left"), ("y_min", "Top"), ("x_max", "Right"), ("y_max", "Bottom")) %}
+      <div class="field"><label for="spot-{{ key }}">{{ label }}</label>
+        <input id="spot-{{ key }}" name="{{ key }}" type="number" step="0.0001" min="0" max="1" value="{{ spot[key] if spot else '' }}" required></div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="button" data-busy-label="Saving…">Save the spot</button>
+  </form>
+  {% if spot %}<p class="muted" id="spot-saved">A spot is saved{% if spot.snapshot_w %} (marked on a {{ spot.snapshot_w }} × {{ spot.snapshot_h }} picture){% endif %}.</p>{% endif %}
+  {% if has_snapshot %}
+  <form method="post" action="{{ url_for('medication.delete_snapshot', patient_id=patient.id) }}" class="inline-form" data-busy>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="button button-quiet" data-busy-label="Deleting…">Delete the picture (the spot is kept)</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card section" aria-labelledby="person-heading" id="person">
+  <h2 id="person-heading">How {{ patient.call_name }} takes medicine</h2>
+  <p>The camera ignores a hand near the face while someone is lying down or bent right over, because a fall can look like taking medicine.</p>
+  <form method="post" action="{{ url_for('medication.save_person_settings', patient_id=patient.id) }}" class="stack-form" data-busy>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="radio">
+      <input type="checkbox" name="lying_down_ok" value="1" {% if person.lying_down_ok %}checked{% endif %}>
+      <span>{{ patient.call_name }} sometimes takes medicine lying down or in bed</span>
+    </label>
+    <p class="hint">Only tick this if it is true. Then a hand near the face while lying down can count as a dose, so a fall is a little more likely to be mistaken for one.</p>
+    <button type="submit" class="button" data-busy-label="Saving…">Save</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='medication_spot.js') }}" defer></script>
+{% endblock %}

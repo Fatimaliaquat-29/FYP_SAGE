@@ -1,8 +1,7 @@
-"""Local-only guards, container crop maths, VLM review, dashboard records.
+"""Local-only guards, container crop maths, dashboard records, MediaPipe import.
 
-The VLM tests use src/vlm/fake_server.py (a scripted stand-in on 127.0.0.1);
-they say nothing about the real model. No test touches the network beyond
-loopback.
+VLM review tests live in tests/test_adherence_vlm.py. No test touches the
+network beyond loopback.
 """
 import json
 import sys
@@ -22,9 +21,6 @@ from src.adherence.dashboard_adapter import DashboardSink, outcome_to_record, va
 from src.adherence.events import DOUBLE_DOSE, MISSED, TAKEN, UNCONFIRMED, DoseOutcome
 from src.adherence.local_only import (NotLocalError, check_local_dataset_path, cloud_sync_marker,
                                       is_loopback_url, require_loopback)
-from src.adherence.vlm_review import MedicationReviewer, parse_review
-from src.vlm.fake_server import FakeVLMServer, chat_body
-from src.vlm.parsing import ParseError
 
 CFG = load_config()
 
@@ -119,87 +115,61 @@ class CropMathTest(unittest.TestCase):
         self.assertEqual(os.environ.get("YOLO_OFFLINE"), "1")
 
 
-class VLMReviewTest(unittest.TestCase):
-    frames = [np.full((120, 160, 3), 80, dtype=np.uint8) for _ in range(12)]
-    times = [float(i) for i in range(12)]
-
-    def reviewer(self, url):
-        cfg = load_config(overrides={"vlm_review.base_url": url, "vlm_review.timeout_s": 5})
-        return MedicationReviewer(cfg)
-
-    def test_refuses_non_loopback_server(self):
-        cfg = load_config(overrides={"vlm_review.base_url": "http://203.0.113.9:8080"})
-        with self.assertRaises(NotLocalError):
-            MedicationReviewer(cfg)
-
-    def test_valid_answer_parsed_and_frames_limited(self):
-        seen = {}
-
-        def responder(payload):
-            seen["images"] = sum(1 for p in payload["messages"][1]["content"] if p["type"] == "image_url")
-            seen["schema"] = payload["response_format"]["json_schema"]["name"]
-            return 200, chat_body(json.dumps({"verdict": "not_taken", "confidence": 0.7,
-                                              "form_seen": "none", "description": "moves the bottle"})), 0.0
-
-        with FakeVLMServer(responder=responder) as srv:
-            res = self.reviewer(srv.url).review(outcome(), self.frames, self.times)
-        self.assertTrue(res["ok"], res)
-        self.assertEqual(res["verdict"], "not_taken")
-        self.assertEqual(seen["images"], CFG.vlm_review.max_frames)
-        self.assertEqual(seen["schema"], "sage_medication_review")
-
-    def test_server_errors_never_raise(self):
-        with FakeVLMServer(responder=lambda p: (500, "boom", 0.0)) as srv:
-            res = self.reviewer(srv.url).review(outcome(), self.frames, self.times)
-        self.assertFalse(res["ok"])
-        self.assertEqual(res["error"], "http 500")
-        with FakeVLMServer(responder=lambda p: (200, chat_body("no json here"), 0.0)) as srv:
-            res = self.reviewer(srv.url).review(outcome(), self.frames, self.times)
-        self.assertTrue(res["error"].startswith("parse"))
-        res = self.reviewer("http://127.0.0.1:9").review(outcome(), self.frames, self.times)
-        self.assertTrue(res["error"].startswith("connection") or res["error"] == "timeout")
-        self.assertFalse(self.reviewer("http://127.0.0.1:9").review(outcome(), [], [])["ok"])
-
-    def test_parse_review(self):
-        self.assertEqual(parse_review('```json\n{"verdict":"Taken","confidence":1,"form_seen":"x"}\n```')["form_seen"],
-                         "unclear")
-        with self.assertRaises(ParseError):
-            parse_review('{"verdict":"maybe","confidence":0.5}')
-        with self.assertRaises(ParseError):
-            parse_review('{"verdict":"taken","confidence":2}')
-
-
 class DashboardTest(unittest.TestCase):
+    """Medication records for the dashboard's additive /api/medication endpoint."""
+
+    def rec(self, kind=TAKEN, form="tablet", method="tablet", rule=None, audit=None):
+        o = outcome(kind, form, method)
+        o.rule_outcome = rule or kind
+        o.audit = audit
+        return outcome_to_record(o, "P001", "live", to_epoch=lambda t: 86400 + t, decided_at_epoch=86400 + 3661)
+
     def test_record_shape_and_severity(self):
-        rec = outcome_to_record(outcome(MISSED), "P001", "live", 86400 + 3661)
-        self.assertEqual(rec["type"], "medication")
+        rec = self.rec(MISSED)
+        self.assertEqual(rec["final_outcome"], "MISSED")
         self.assertEqual(rec["severity"], "high")
-        self.assertEqual(rec["timestamp"], "1970-01-02T01:01:01Z")
+        self.assertEqual(rec["window_start"], "1970-01-02T00:00:00Z")
+        self.assertEqual(rec["decided_at"], "1970-01-02T01:01:01Z")
+        self.assertEqual(rec["vlm_answer"], "NOT_ASKED")
         self.assertEqual(validate_record(rec), [])
         self.assertTrue(rec["details"]["provisional_rules"])
-        self.assertEqual(outcome_to_record(outcome(DOUBLE_DOSE), "P1", "s", 0)["severity"], "high")
-        self.assertEqual(outcome_to_record(outcome(TAKEN), "P1", "s", 0)["severity"], "low")
+        self.assertEqual(self.rec(DOUBLE_DOSE)["severity"], "high")
+        self.assertEqual(self.rec(TAKEN)["severity"], "low")
+
+    def test_audit_fields_travel_together(self):
+        audit = {"vlm_answer": "NO", "vlm_reason": "only moved the bottle", "vlm_status": "done",
+                 "policy_row": "taken_and_no", "touch_seen": True, "prompt_version": "med-v2", "n_frames": 8}
+        rec = self.rec(UNCONFIRMED, rule=TAKEN, audit=audit)
+        self.assertEqual((rec["rule_outcome"], rec["final_outcome"], rec["vlm_answer"], rec["policy_row"]),
+                         ("TAKEN", "UNCONFIRMED", "NO", "taken_and_no"))
+        self.assertEqual(rec["vlm_reason"], "only moved the bottle")
+        self.assertEqual(rec["details"]["prompt_version"], "med-v2")
+        self.assertEqual(validate_record(rec), [])
+
+    def test_missed_can_never_become_taken(self):
+        rec = self.rec(TAKEN, rule=MISSED)
+        self.assertIn("a MISSED or UNKNOWN rule outcome can never be changed", validate_record(rec))
 
     def test_syrup_taken_says_amount_not_measured(self):
-        rec = outcome_to_record(outcome(TAKEN, "liquid", "from_bottle"), "P1", "s", 0)
+        rec = self.rec(TAKEN, "liquid", "from_bottle")
         self.assertIn("amount not measured", rec["description"])
-        self.assertEqual(rec["details"]["method"], "from_bottle")
+        self.assertEqual(rec["method"], "from_bottle")
 
-    def test_no_frames_in_record(self):
-        o = outcome()
-        o.vlm = {"ok": True, "verdict": "uncertain", "confidence": 0.4, "raw_text": "x" * 5000, "frames": [1, 2]}
-        rec = outcome_to_record(o, "P1", "s", 0)
-        self.assertNotIn("frames", rec["details"]["vlm"])
-        self.assertNotIn("raw_text", rec["details"]["vlm"])
+    def test_no_frames_or_raw_text_in_record(self):
+        rec = self.rec(UNCONFIRMED, audit={"vlm_answer": "CANNOT_TELL", "raw_text": "x" * 5000, "frames": [1]})
+        flat = json.dumps(rec)
+        self.assertNotIn('"raw_text"', flat)
+        self.assertNotIn('"frames"', flat)          # n_frames (a count) is fine; frame data never
+        self.assertNotIn("xxxxxxxxxx", flat)
 
     def test_sink_off_by_default_and_dry_run_writes_locally(self):
         self.assertFalse(DashboardSink(CFG).send(outcome())["sent"])
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "events.jsonl"
             cfg = load_config(overrides={"dashboard.enabled": True, "dashboard.dry_run_path": str(path)})
-            res = DashboardSink(cfg).send(outcome(), occurred_at_epoch=0)
-            self.assertTrue(res["dry_run"])
-            self.assertEqual(json.loads(path.read_text().splitlines()[0])["type"], "medication")
+            res = DashboardSink(cfg, clock=lambda: 0.0).send(outcome())
+            self.assertTrue(res["dry_run"], res)
+            self.assertEqual(json.loads(path.read_text().splitlines()[0])["final_outcome"], "UNCONFIRMED")
 
     def test_post_mode_refuses_remote_dashboard(self):
         cfg = load_config(overrides={"dashboard.enabled": True, "dashboard.mode": "post",

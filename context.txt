@@ -305,3 +305,110 @@ Our footage:
 4. Box containers in CVAT (`docs/MEDICATION_CVAT_CHECKLIST.md`), add a `build-yolo` path in `container_training.py` for the export, train the real container model (>= 640, crops), and set `container_detector.enabled: true`.
 5. Final: `python -m src.adherence.run_clip footage --split test` → real numbers in the criteria's order.
 6. Measure whether the hand travels straight from the container to the mouth (zone release → contact gap); it is the most promising fix for the remaining false Taken (touch → face touch → water).
+
+---
+
+## 14. VLM integration, combination policy, dashboard (2026-11-28, second pass)
+
+### Branch state
+- `79ff2fc` committed the medication-adherence work on `medical_adherence` (62 files; noise logs git-ignored).
+- VLM branch `feature/vlm-verifier`: already contained (same commit `651277f`), so the merge was "Already up to date".
+- Dashboard: merged `origin/main` as `caf8e7d` (no conflicts). It brought the caregiver dashboard (schema v4, activity log, realtime view, 3-clip demo), phase 4-7 detector experiments, `models/yolov8n_sage_v8_dcos.pt`, and a knee-level posture rule in `src/posture/pipeline_utils.py` that ships OFF (`ENABLE_KNEE_LEVEL_RULE = False`).
+- Everything after `caf8e7d` is uncommitted.
+
+### Environment change found during the merge (not caused by it)
+TensorFlow 2.21 and MediaPipe now import normally (the Windows Application Control block is gone). Tests that used to skip now run and expose PRE-EXISTING failures: `tests/test_realtime_error_resilience.py` (12), `tests/test_realtime_gait_integration.py` (5 errors), `tests/test_extract_raw_dataset.py` (2), LSTM `test_regularization.py` (3), `test_gait_calibration_harness.py` (collection). Cause: commit `b7d2dbc` (4 Nov, on TCN_sanawar, "Commit remaining working-tree changes") committed an older working tree that rolled back fall/gait/LSTM code (`realtime_fall_detection.py` -184 lines incl. gait integration, `L1_REG`, `make_video_detector`, `_world_keypoints_from_row`) and replaced `models/rf_posture.joblib` and the LSTM weights; the tests expect the newer code, which `origin/main` still has. Proven pre-existing by running the pre-merge commit in a detached worktree. NOT fixed: it touches fall code and the RF model (needs the user's decision).
+
+### What was built
+- `src/vlm/worker.py`: one background worker in front of the single-slot llama-server. Fall verification jumps the queue, is never limited, and medication reviews wait `fall_cooldown_s` after it. Adherence jobs: queue cap, per-hour cap, max wait, every job gets exactly one callback (refused/expired/timeout included); callbacks finish before `Job.wait()` returns. `src/vlm/client.py`: optional `parser=` (backward compatible) so medication review reuses the client.
+- `configs/vlm_prompts/medication_v1.yaml`, `medication_v2.yaml`: versioned prompt text (YES / NO / CANNOT_TELL + one-line reason; separate wording for tablet and syrup direct/spoon/cup). NOTE: YES/NO must be quoted in YAML (bare YES/NO load as booleans; the loader refuses them).
+- `src/adherence/vlm_review.py` (rewritten): strict parser (exactly one bare JSON object with exactly answer+reason; anything else = CANNOT_TELL), cue summary ("container touch seen, drink not seen"), 4-8 time-ordered frames, loopback-only, reuses VLMClient/messages/worker.
+- `src/adherence/combine.py`: the agreed policy (configurable in `configs/adherence.yaml: combination`) + audit record (rule outcome, VLM answer, reason, policy row, final outcome). MISSED/UNKNOWN are never reviewed and never changed (hard-coded and enforced again by the dashboard DB).
+- `src/adherence/monitor.py`: queues reviews (never blocks), evidence frames = full-resolution crops around upper body + medication zone, memory only, released once the dose is decided; final outcomes emitted on a separate sink thread so a slow dashboard never holds the VLM worker.
+- `src/adherence/eval/mock_vlm.py`, `eval/vlm_mock_eval.py`: mock VLM (accuracy profile, CANNOT_TELL rate, latency, timeouts, garbage, confident-wrong) and the before/after evaluation.
+- `benchmarks/adherence_fall_latency.py`: fall step timed alone vs with monitor + busy VLM worker.
+- `src/adherence/demo_feed.py`: feeds a local dashboard through the real pipeline pieces (synthetic + mock VLM).
+- Dashboard (additive, flag `SAGE_MEDICATION_ENABLED` / `run --medication`): `schema_medication.sql`, `sage_dashboard/medication.py`, two templates, `init-medication` (backup first). See `docs/MEDICATION_DASHBOARD_INTEGRATION.md`.
+
+### Fixes made while evaluating the code
+- YAML booleans in prompt files (would have broken the answer set).
+- `select_frames` could crash on equal timestamps (compared image arrays).
+- Sink call ran on the VLM worker thread (a slow dashboard could delay fall verification).
+- `Job.wait()` could return before its callback ran (race).
+- Dashboard SQL moved into `queries.py` (dashboard rule, enforced by its own test).
+- A dose moved to TAKEN by the VLM no longer says "the camera saw the medicine being taken".
+- `tests/test_dash_activity.py::test_service_plays_a_playlist` was flaky (each clip played ~3 ms, polled every 50 ms); now paced to real time. Service code unchanged.
+- Unused imports/variables removed (AST check; no linter is installed).
+
+### Metrics (MOCK VLM + SYNTHETIC; NOT real VLM accuracy) — picked on dev, run once on test
+- Picked: med-v2, 8 frames, upper-body/zone crop (no setting met "false Taken must not rise"; lowest was taken).
+- False Taken 1.1% → 2.7%; caregiver burden 1.22 → 0.78 Unconfirmed/day (3 doses/day, assumed mix); recall 60% → 72%; added time per reviewed dose p50 3.9 s / p95 9.2 s; plumbing ~17 ms/review.
+- The extra false Taken comes from "rules UNCONFIRMED + VLM YES + touch → TAKEN": it needs a real VLM false-YES rate of about 1%; the mock has 5%. What-if (not the policy): that row → UNCONFIRMED gives 0.0% false Taken but 1.20/day burden.
+- Fall step 0.530 ms alone vs 0.512 ms with adherence + busy VLM worker (no regression).
+- Tests: main suite 444 passed (all 304 original baseline tests pass; 17 failed + 6 errors = the pre-existing b7d2dbc set above); dashboard 551 passed (all 522 baseline + 29 new); VLM branch suites 88 passed.
+
+### Assumptions (second pass)
+- "VLM says CANNOT_TELL/errors/times out → stay Unconfirmed" applied to UNCONFIRMED; for rule TAKEN the rules stand (`taken_and_cannot_tell: TAKEN`), configurable.
+- LATE follows the TAKEN rows; DOUBLE_DOSE is not reviewed (an alert either way); an UNCONFIRMED dose turned TAKEN by the VLM becomes LATE if the touch came after the window.
+- Medication data goes to a NEW dashboard table + endpoint, not the `events` table (changing its CHECK is not additive in SQLite).
+- The dashboard schema version stays 4; the medication table is applied by a separate command.
+- Mock VLM profiles (accuracy, CANNOT_TELL, wrong-confident rates, pixel curve, 6 cm face/hand region, 1.0 m upper-body box) and the day mix are assumptions; they drive every mock number.
+- No real llama-server smoke test yet. 2026-11-29: Windows Smart App Control (enforce) blocks llama-server.exe on the dev laptop (0xC0E90002) and it has no NVIDIA GPU; user chose to run it on the team's NVIDIA laptop with `python -m src.adherence.eval.vlm_smoke --video <clip> --truth not_taken` (checked here on the fake server only). Do NOT turn Smart App Control off (Windows cannot turn it back on without a reset).
+- No new dependencies (worker, mock and dashboard code use stdlib + existing Flask/requests/numpy).
+
+### Open decisions for the team
+1. Fall-code drift from `b7d2dbc`: restore the newer fall/gait/LSTM code and models from `origin/main`, or update the tests to the branch's code? (touches fall code and the RF model)
+2. Keep the row "UNCONFIRMED + VLM YES + touch → TAKEN"? It raises false Taken unless the real VLM's false-YES rate is about 1% or lower; alternative: send those to the caregiver (UNCONFIRMED).
+3. `taken_and_cannot_tell`: rules stand (current) or downgrade to UNCONFIRMED?
+4. Whether to adopt the knee-level posture rule from main (ships off).
+5. All earlier labelling-spec and real-data threshold decisions (section 13).
+
+### Next steps
+1. Decide item 1 above, then rerun `tests/` (expect the 17+6 to pass or be updated).
+2. When a GPU llama-server is available: `python vlm_eval/llama_server.py start`, then `python -m src.adherence.eval.vlm_smoke` (team clips, --truth not_taken), then measure the real VLM's false-YES rate on labelled pilot clips BEFORE enabling `vlm_review.enabled`.
+3. On the real dashboard DB: `python dashboard/manage.py init-db` (v3 → v4, the dashboard's own step), then `init-medication`, then `run --medication`.
+4. Everything in section 13's "Exact next steps when data arrives".
+
+## 15. Clean baseline, team-clip check, Toyota harness, caregiver setup, alerts, live hook (2026-11-29, third pass)
+
+Everything below is UNCOMMITTED (user: "Do not commit yet"). Nothing pushed.
+
+**Step 1, fall-code drift (user decision: restore fall code only).** `b7d2dbc` changed 862 files; only its 12 fall/LSTM/RF/pose code and model files were set back to origin/main's versions (= the pre-b7d2dbc code, plus main's knee rule in `pipeline_utils.py`): `evaluate_real_footage.py`, `hybrid_evaluate.py`, `realtime_fall_detection.py`, `models/{lstm_label_encoder.json,lstm_posture.keras,rf_posture.joblib}`, `src/data_processing/extract_raw_dataset.py`, `src/posture/lstm/{lstm_classifier,lstm_dataset,lstm_trainer}.py`, `src/posture/pipeline_utils.py`, `src/posture/rf/rf_trainer.py`. Checked in a throwaway worktree first. Main suite 444 pass / 17 fail / 6 errors → 469 pass / 11 fail; all 304 baseline tests pass. The 11 left are all `tests/test_realtime_error_resilience.py`: that file (from an Oct-19 stash, committed by b7d2dbc) tests realtime features (`_warm_up_object_detector`, `CAMERA_RETRY_MAX_ATTEMPTS`, v5 object model default) that exist in NO commit or branch; open decision. `tests/test_adherence_isolation.py` accepts exactly these 12 files while they are byte-identical to `d6075f6`. Found and fixed: the generic `data/` ignore rule had kept `src/adherence/data/` (Toyota and own-footage loaders) out of commit 79ff2fc; `.gitignore` now re-includes it.
+
+**Step 2, team clips (real people, NO medication events: false Taken only, never recall).** `src/adherence/eval/team_clips.py`, `configs/adherence_team_clips.yaml` (made-up dose window per clip, 3 made-up table spots x 4 dose forms = 12 windows per clip, split written before results). 119 clips → 116 (3 byte-identical duplicates). Rotation: OpenCV 4.13 applies rotation metadata itself; contact sheets checked by eye: 114 upright as read, 5 still sideways (same 5 as src/detection/footage_rotation.py), 0 unusable. Categories in `results/medication_adherence/team_clips_categories.csv` (please check).
+- Dev v0 (83 clips, 996 windows): false Taken 4 (0.4%, cluster-bootstrap CI 0.1-0.8%), all syrup-from-bottle, 3 on fall clips: a touch then a 0.2-1.1 s hand-near-face blip while falling or bent over.
+- Fixes (PROVISIONAL, chosen on dev only, now ON in configs/adherence.yaml): `contact.max_torso_tilt_deg: 60` (posture guard; no effect on synthetic) and `sequence.direct_min_contact_s: 1.0` (costs synthetic bottle recall 83.0% → 78.5%). Dev after: 1/996 (Deep_Bend, bent forward 30-49°, 1.1 s), 0 fall clips.
+- Held-out, run ONCE (33 clips: Hammad's, Sanawar 8-7-26, Hussain 8-2-26; 396 windows): **0 false Taken** (Wilson per window 0-1.0%; clips 0/33, Wilson 0-10.4%), 0 fall clips. Unconfirmed 33.3%, Unknown 12.1% (never Missed). Pose 0.9 s per second of video (CPU, cached as numbers in a git-ignored folder); rules ~0.2-0.6 s per clip for 12 windows.
+
+**Step 3, Toyota harness (data not arrived; tested on a synthetic fixture only).** `src/adherence/eval/toyota_eval.py`, `configs/toyota_eval.yaml` (PROVISIONAL label map of the 31 Trimmed classes from the paper; dataset cross-subject split as remembered, verified by the dry run, falls back to by-person; assumed-touch mode because Toyota has no medicine spot; MediaPipe pose, optional dataset-skeleton reader with an ASSUMED format). Gates frozen first: `docs/MEDICATION_EVAL_CRITERIA.md` "v2-toyota". Output only to git-ignored `results/medication_adherence/toyota/`. Tests: `tests/test_adherence_toyota.py` (10).
+
+**Step 4/5, dashboard setup + missed-dose alerts (additive, flag off).** New tables `medication_plans`, `medication_plan_times`, `medication_spots`, `medication_alerts` (same `init-medication`, backs up first; trigger: only MISSED may raise an alert). Setup page `/patients/<id>/medication/setup`; one local snapshot per person in `instance/medication_snapshots/`; pipeline reads settings from `GET /api/medication/setup` (`src/adherence/dashboard_settings.py`, config files as fallback; doses carry their own window minutes). Alerts use the fall alert card markup in a separate section; fall alerts, the events table and status logic untouched. Reminders off by default. Live HTTP check on the demo DB copy: 29/29.
+
+**Step 6, live hook (user approved).** `VideoProcessingService(medication=None)` + one call per frame after fall handling; `dashboard/sage_dashboard/medication_live.py`; `manage.py demo --medication`. Benchmark (`benchmarks/medication_live_latency.py`, real MediaPipe+gait, 3 ABAB rounds): loop 43.0 ms/frame without vs 42.9 with; hook 0.16 ms mean, p95 0.39 ms, one 35 ms settings load per run.
+
+**Step 7, pill-path check (design only, OFF).** `sequence.pill_path_check` (first pill must come straight from the spot: straightness ≥ 0.6, ≤ 4 s). Synthetic dev with ASSUMED hand paths: false Taken nominal 0.6% → 0.3%, stress 1.6% → 0.6%, pill_dropped handled 89% → 93%, tablet recall 61.3% → 56.7%. Team dev: no change. Clemson cannot test it (no paths).
+
+### Assumptions (third pass)
+- Torso tilt is measured in the image (hip-to-shoulder line vs vertical); taking medicine lying down (bedridden) would now be ignored by the posture guard.
+- Two medicines whose windows overlap are refused; caregivers enter medicines taken together as one medicine.
+- A missed-dose alert keeps the record's severity (MISSED = high, shown "Urgent", like a fall).
+- Reminder = shown from the due time until the window closes, cleared when an outcome with `dose_id` `plan<id>@HH:MM` arrives.
+- Toyota primary mode = assumed touch at clip start; scheduled form tablet/oral for every clip.
+
+### Switched on (2026-11-29, user decision after the third pass)
+- Dashboard medication part ON by default: `MEDICATION_ENABLED` is true unless `SAGE_MEDICATION_ENABLED` is 0/false/no/off; `manage.py run|demo --no-medication` switches it off. The first `run`/`demo` on a database without the medication tables backs it up and adds them (additive, same as `init-medication`). With it off the pages are still byte-identical to before (tests).
+- `configs/adherence.yaml`: `enabled: true` (informational; the fall pipeline never imports the module) and `sequence.pill_path_check.enabled: true` (still PROVISIONAL; synthetic tablet recall 61% -> 57%). Container detector, VLM review and the offline dashboard sink stay off (no real model / server yet).
+- Toyota assumed-touch mode switches the pill-path check off for that run (no spot to measure the path from) and says so in the report; it is judged only in zone mode.
+- Team dev clips with the check on: 1/996 false Taken (unchanged; Deep_Bend). Held-out not re-run.
+- Overview Medicines card: the inline link (80x24 px, failed the touch-size check) is now an `action-link` "Open the Medicines page".
+- Tests that hand-build contacts without hand paths run with the check off (they test the other rules); PillPathTest covers the check.
+
+### Decision 2 done (2026-11-29)
+- Posture guard (60°) and the 1.0 s bottle minimum KEPT ON.
+- New per-person setting for people who take medicine lying down: setup page section "How <name> takes medicine" (checkbox), new additive table `medication_person_settings` (patient_id, lying_down_ok 0/1; no row = guard on), POST /patients/<id>/medication/person, `person` in GET /api/medication/setup, `dashboard_settings.person_overrides/apply_person_settings`, used by the live hook (status says "(lying down allowed)"). Ticking it re-opens the fall-clip false-Taken risk for that person only; the page says so.
+
+### Open decisions (third pass)
+1. `tests/test_realtime_error_resilience.py` (11 failing): implement those realtime features (fall code), delete/skip the test file, or find the lost code.
+2. Keep the posture guard and the 1.0 s bottle minimum on (costs synthetic bottle recall), and the 60° threshold?
+3. Category mapping in team_clips_categories.csv.
+4. Items 2-5 of section 14 still open (UNCONFIRMED+YES+touch row, taken_and_cannot_tell, knee rule, labelling spec).

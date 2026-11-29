@@ -3,5 +3,8 @@
     <li><a href="{{ url_for('views.patient_overview', patient_id=patient.id) }}" {% if request.endpoint == 'views.patient_overview' %}aria-current="page"{% endif %}>Overview</a></li>
     <li><a href="{{ url_for('views.patient_activity', patient_id=patient.id) }}" {% if request.endpoint == 'views.patient_activity' %}aria-current="page"{% endif %}>Daily activity</a></li>
     <li><a href="{{ url_for('views.patient_events', patient_id=patient.id) }}" {% if request.endpoint == 'views.patient_events' %}aria-current="page"{% endif %}>Everything so far</a></li>
+    {%- if medication_enabled %}
+    <li><a href="{{ url_for('medication.patient_medication', patient_id=patient.id) }}" {% if request.endpoint == 'medication.patient_medication' %}aria-current="page"{% endif %}>Medicines</a></li>
+    {%- endif %}
   </ul>
 </nav>

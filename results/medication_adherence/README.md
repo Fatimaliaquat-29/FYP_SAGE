@@ -84,3 +84,57 @@ Criteria (written before any test ran): `docs/MEDICATION_EVAL_CRITERIA.md` v1.
 - **Remaining false Taken (test):** mostly `pill_dropped` (7/100): touch, then a face touch by the same hand,
   then water. Evidence that would fix it is not in contact timing: the hand travelling straight from the
   container to the mouth, or the VLM. To be measured on pilot footage.
+
+## VLM step (added after merging the VLM and dashboard branches)
+
+**MOCK VLM + SYNTHETIC SEQUENCES: NOT evidence of real VLM accuracy.** Files: `vlm_mock_eval.md/.json`
+(settings compared on dev, picked one run once on test), `fall_latency_benchmark.md/.json`.
+
+| Picked on dev, run once on test (med-v2, 8 frames, upper-body crop) | Rules only | Rules + mock VLM |
+|---|---|---|
+| False Taken (not-taken doses) | 1.1% (12/1100; CI 0.6-1.9%) | 2.7% (30/1100; CI 1.9-3.9%) |
+| Caregiver burden (Unconfirmed/day, 3 doses/day, assumed day mix) | 1.22 (CI 1.13-1.31) | 0.78 (CI 0.70-0.87) |
+| Taken recall, all taken doses | 59.7% | 71.7% |
+| Added time to a reviewed dose's final outcome (mock) | – | p50 3.9 s, p95 9.2 s |
+
+- **The agreed policy raises false Taken unless the real VLM almost never says a wrong YES.** The extra
+  false Taken comes from *rules UNCONFIRMED + VLM YES + touch seen -> TAKEN*. Roughly, added false Taken =
+  (share of not-taken doses reaching the VLM as UNCONFIRMED with a touch) x (VLM false-YES rate); keeping it
+  under 1% needs a false-YES rate of about 1%. The mock (v2 profile) has 5%. What-if, information only: with
+  that row set to UNCONFIRMED, false Taken after = 0.0% on dev but burden rises to 1.20/day.
+- Crop matters most on the mock: shrinking the whole 1080p frame to 512 px leaves the face/hand region about
+  6 px; the upper-body/zone crop keeps it about 20 px (geometry + an ASSUMED pixel curve). 8 frames beat 4
+  because frames are 1 per second and the pill moment lasts 1-2 s (real timing arithmetic).
+- Plumbing (real worker + client + strict parser + local fake server, no model): about 17 ms per review.
+- Fall detection is not slowed: fall step 0.530 ms alone vs 0.512 ms with the monitor + a busy VLM worker
+  (team clip, 3 rounds; difference is noise). Also guarded by `tests/test_adherence_isolation.py`.
+- No real llama-server smoke test yet. Tried 2026-11-29 on the dev laptop: Windows Smart App Control (enforce
+  mode) blocks `llama-server.exe` from loading its DLLs (exit 0xC0E90002, Code Integrity events 3033/3077), and
+  the laptop has no NVIDIA GPU. Decision: run it on the team's NVIDIA laptop with
+  `src/adherence/eval/vlm_smoke.py` (checked here against the fake server only: all 6 checks pass):
+  ```
+  python vlm_eval/llama_server.py start      # first start downloads Qwen3-VL-4B Q4_K_M (~3.3 GB)
+  python -m src.adherence.eval.vlm_smoke --video "Testing/Hussain Testing 7-23-26/normal.mp4" --video "Testing/Hussain Testing 7-23-26/old.mp4" --truth not_taken
+  python vlm_eval/llama_server.py stop
+  ```
+  It writes `vlm_smoke_<date>.md/.json` here (text answers and timings only, no images). Team clips contain no
+  medicine, so any YES is a wrong YES; a few clips are a smoke signal, not an accuracy measurement.
+
+## Team clips: false-Taken check on real people (2026-11-29)
+
+**Real people, NO medication events: false Taken only, never recall.** Dose windows, medicine spots and dose
+forms are made up (`configs/adherence_team_clips.yaml`, split written before any result). Files:
+`team_clips_<tag>.md/.json`, categories for checking in `team_clips_categories.csv`.
+
+| Run | Clips | Windows | False Taken | Fall clips with a Taken |
+|---|---|---|---|---|
+| dev v0 (settings as before) | 83 | 996 | 4 (0.4%, CI 0.1-0.8%) | 3 |
+| dev, posture guard 60° | 83 | 996 | 2 | 1 |
+| dev, bottle contact ≥ 1.0 s | 83 | 996 | 2 | 1 |
+| dev, both (now the defaults) | 83 | 996 | 1 (Deep_Bend) | 0 |
+| **held-out, once, final settings** | 33 | 396 | **0** (Wilson 0-1.0%) | 0 |
+
+Synthetic dev cost of the bottle minimum: syrup-from-bottle recall 83.0% → 78.5% (`eval_dev_v2_*`). Pill-path
+check (off, design only): `team_clips_dev_pill_path.*`, `eval_dev_v3_*` (assumed hand paths). Live hook latency:
+`medication_live_latency.md` (43.0 vs 42.9 ms per frame). Toyota: harness ready, no data yet
+(`docs/MEDICATION_COMMANDS.md`, section "Toyota Smarthome on arrival").

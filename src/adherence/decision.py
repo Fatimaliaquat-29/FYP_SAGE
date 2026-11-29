@@ -26,6 +26,11 @@ class DoseEntry:
     form: str = "tablet"         # from the schedule, never from the camera
     method: str = "oral"
     n_expected: int = 1          # pills or spoonfuls in this dose
+    # Per-dose window, in minutes (caregiver settings from the dashboard). None = the value in
+    # configs/adherence.yaml (decision.window_before_min / window_after_min / late_grace_min).
+    window_before_min: float = None
+    window_after_min: float = None
+    late_grace_min: float = None
 
     def __post_init__(self):
         if self.form not in FORMS:
@@ -34,11 +39,15 @@ class DoseEntry:
             raise ValueError(f"dose {self.dose_id}: method {self.method!r} not valid for {self.form}")
 
 
+def _minutes(dose, name, cfg):
+    value = getattr(dose, name, None)
+    return float(getattr(cfg.decision, name) if value is None else value)
+
+
 def window_bounds(dose, cfg):
-    d = cfg.decision
-    start = dose.due_t - d.window_before_min * 60.0
-    end = dose.due_t + d.window_after_min * 60.0
-    return start, end, end + d.late_grace_min * 60.0
+    start = dose.due_t - _minutes(dose, "window_before_min", cfg) * 60.0
+    end = dose.due_t + _minutes(dose, "window_after_min", cfg) * 60.0
+    return start, end, end + _minutes(dose, "late_grace_min", cfg) * 60.0
 
 
 def decision_time(dose, cfg):

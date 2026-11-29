@@ -293,8 +293,17 @@ python -m pytest
 Each test uses a temporary database built from `schema.sql` and a temporary
 instance folder, so the real database and keys are never touched.
 
+## Medication adherence (optional, off by default)
+
+`python dashboard/manage.py init-medication` backs up the database, then adds one table
+(`schema_medication.sql`; existing tables and the schema version are untouched). Start with
+`python dashboard/manage.py run --medication` (or `SAGE_MEDICATION_ENABLED=1`) to get the patient
+"Medicines" tab, the "Medicines to check" review list and `POST /api/medication` for the pipeline.
+With the flag off nothing changes. Details: `docs/MEDICATION_DASHBOARD_INTEGRATION.md`.
+
 ## Not built yet
 
 - Connecting the real SAGE pipeline. It needs to `POST` each event to `/api/events` with the API key; nothing else changes.
-- Sleep monitoring and medication. The overview shows "Not available yet" cards in their place.
+- Sleep monitoring. The overview shows a "Not available yet" card in its place. Medication has an
+  optional first version (above), on provisional rules.
 - HTTPS and a production WSGI server, for use outside a single home network.

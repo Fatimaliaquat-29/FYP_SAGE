@@ -41,7 +41,6 @@ import argparse
 import csv
 import json
 import random
-import statistics
 from collections import Counter
 from pathlib import Path
 

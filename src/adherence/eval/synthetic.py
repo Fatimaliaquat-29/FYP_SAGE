@@ -37,6 +37,16 @@ NOISE = {
 }
 
 
+# ASSUMED hand paths for the pill-path check (sequence.pill_path_check), used ONLY when that check is
+# enabled. Nothing here is measured: it states what the check expects (a real first pill comes straight
+# from the spot within a few seconds; other mouth contacts rarely do). A synthetic result with these
+# values shows the check works as designed, not how well it works on real people.
+PATH_MODEL = {
+    "genuine": {"p_from_zone": 0.97, "straightness": (0.65, 0.98), "travel_s": (0.5, 3.0)},
+    "other": {"p_from_zone": 0.25, "straightness": (0.15, 0.75), "travel_s": (1.0, 12.0)},
+}
+
+
 @dataclass
 class Scenario:
     name: str
@@ -56,6 +66,16 @@ class _Builder:
         self.cfg = cfg
         self.obs = []
         self.invisible = []     # (t0, t1) forced-invisible spans
+        self.intake = []        # (t0, t1) when medicine really reached the mouth (for the mock VLM)
+        self.genuine = set()    # indexes in obs of real first-pill contacts (pill-path check only)
+        self.path_model = None  # PATH_MODEL when the pill-path check is enabled
+        self.path_rng = None    # separate stream, so enabling the check leaves every other draw unchanged
+
+    def _approach(self, idx):
+        if self.path_model is None:
+            return None
+        kind = "genuine" if idx in self.genuine else "other"
+        return _draw_approach(self.path_rng, self.path_model[kind])
 
     # raw events (noise applied later)
     def touch(self, t, hand="right"):
@@ -66,17 +86,21 @@ class _Builder:
         self.obs.append(Pour(t_start=t, t_end=t + dur))
         return t + dur
 
-    def contact(self, t, kind, hand="right", dur=None):
+    def contact(self, t, kind, hand="right", dur=None, intake=False):
         if dur is None:
             dur = self.rng.uniform(0.6, 1.8) if kind == KIND_SHORT else self.rng.uniform(2.0, 4.5)
         self.obs.append(MouthContact(t_start=t, t_end=t + dur, kind=kind, hand=hand))
+        if intake:
+            self.intake.append((t, t + dur))
         return t + dur
 
     def tablet_dose(self, t, n_contacts=1, drink=True, hand="right"):
         self.touch(t, hand)
         t += self.rng.uniform(3, 10)
         for i in range(n_contacts):
-            t = self.contact(t, KIND_SHORT, hand) + (self.rng.uniform(3, 8) if i < n_contacts - 1 else 0)
+            t = self.contact(t, KIND_SHORT, hand, intake=True) + (self.rng.uniform(3, 8) if i < n_contacts - 1 else 0)
+            if i == 0:
+                self.genuine.add(len(self.obs) - 1)
         if drink:
             t = self.contact(t + self.rng.uniform(5, 30), KIND_DRINK, hand)
         return t
@@ -106,7 +130,7 @@ class _Builder:
     def finish(self, visible_override=None):
         n, rng = self.noise, self.rng
         out = []
-        for o in self.obs:
+        for idx, o in enumerate(self.obs):
             j = rng.gauss(0, n["jitter_s"])
             if isinstance(o, ContainerTouch):
                 if rng.random() < n["p_miss_touch"]:
@@ -122,7 +146,8 @@ class _Builder:
                 kind = o.kind
                 if kind in (KIND_SHORT, KIND_DRINK) and rng.random() < n["p_kind_flip"]:
                     kind = KIND_DRINK if kind == KIND_SHORT else KIND_SHORT
-                out.append(MouthContact(t_start=o.t_start + j, t_end=o.t_end + j, kind=kind, hand=o.hand))
+                out.append(MouthContact(t_start=o.t_start + j, t_end=o.t_end + j, kind=kind, hand=o.hand,
+                                        approach=self._approach(idx)))
         # visibility: random drop-outs + forced spans
         spans = list(self.invisible)
         target = n["dropout_share"] * HORIZON_S
@@ -144,6 +169,14 @@ class _Builder:
         out = [o for o in out if _visible_at(vis, getattr(o, "t", None) if isinstance(o, ContainerTouch)
                                              else o.t_start)]
         return out, vis
+
+
+def _draw_approach(prng, model):
+    from ..events import Approach
+    if prng.random() >= model["p_from_zone"]:
+        return Approach(from_zone=False)
+    return Approach(from_zone=True, straightness=prng.uniform(*model["straightness"]),
+                    travel_s=prng.uniform(*model["travel_s"]))
 
 
 def _visible_at(vis, t):
@@ -186,10 +219,18 @@ SCENARIOS = [
 SCENARIO_BY_NAME = {s.name: s for s in SCENARIOS}
 
 
-def build(scenario, seed, cfg, noise_level="nominal"):
-    """(DoseEntry, observations, visibility) for one run of ``scenario``."""
+def build(scenario, seed, cfg, noise_level="nominal", with_truth=False):
+    """(DoseEntry, observations, visibility) for one run of ``scenario``.
+
+    With ``with_truth`` a 4th item is returned: the (t0, t1) intervals when medicine
+    really reached the mouth (before any detection noise), for the mock VLM.
+    """
     rng = random.Random(f"{scenario.name}:{seed}:{noise_level}")
     b = _Builder(rng, NOISE[noise_level], cfg)
+    pc = cfg.sequence.get("pill_path_check") if hasattr(cfg.sequence, "get") else None
+    if pc and pc.get("enabled"):
+        b.path_model = PATH_MODEL
+        b.path_rng = random.Random(f"path:{scenario.name}:{seed}:{noise_level}")
     b.background()
     name = scenario.name
     t = _on_time(rng, cfg)
@@ -246,10 +287,10 @@ def build(scenario, seed, cfg, noise_level="nominal"):
         action_end = b.tablet_dose(t)
     elif name == "syrup_direct":
         b.touch(t)
-        action_end = b.contact(t + rng.uniform(3, 10), rng.choice([KIND_DRINK, KIND_UNKNOWN, KIND_SHORT]))
+        action_end = b.contact(t + rng.uniform(3, 10), rng.choice([KIND_DRINK, KIND_UNKNOWN, KIND_SHORT]), intake=True)
     elif name == "syrup_direct_then_water":
         b.touch(t)
-        e = b.contact(t + rng.uniform(3, 10), rng.choice([KIND_DRINK, KIND_UNKNOWN]))
+        e = b.contact(t + rng.uniform(3, 10), rng.choice([KIND_DRINK, KIND_UNKNOWN]), intake=True)
         action_end = b.contact(e + rng.uniform(10, 30), KIND_DRINK)
     elif name in ("syrup_spoon_one", "syrup_spoon_two", "syrup_cup"):
         b.touch(t)
@@ -258,7 +299,7 @@ def build(scenario, seed, cfg, noise_level="nominal"):
         kind = KIND_DRINK if name == "syrup_cup" else KIND_SHORT
         for _ in range(n):
             tt = b.pour(tt)
-            tt = b.contact(tt + rng.uniform(2, 8), kind) + rng.uniform(3, 10)
+            tt = b.contact(tt + rng.uniform(2, 8), kind, intake=True) + rng.uniform(3, 10)
         action_end = tt
     elif name == "syrup_water_from_bottle_no_touch":
         action_end = b.contact(t, KIND_DRINK)
@@ -288,4 +329,6 @@ def build(scenario, seed, cfg, noise_level="nominal"):
     obs, vis = b.finish(visible_override=vis_rule)
     dose = DoseEntry(dose_id=f"{name}#{seed}", due_t=DUE_T, form=scenario.form, method=scenario.method,
                      n_expected=scenario.n_expected)
+    if with_truth:
+        return dose, obs, vis, list(b.intake)
     return dose, obs, vis

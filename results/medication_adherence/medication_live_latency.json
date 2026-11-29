@@ -1,0 +1,23 @@
+{
+ "video": "yolo_testing\\Training\\With people\\people_top_loungeSit.MOV",
+ "rounds": 3,
+ "loop_ms_per_frame_without_hook": [
+  42.70967929227038,
+  43.09366684141743,
+  43.048413892526504
+ ],
+ "loop_ms_per_frame_with_hook": [
+  42.86165766710525,
+  42.78568479685716,
+  42.9005669724751
+ ],
+ "median_without": 43.048413892526504,
+ "median_with": 42.86165766710525,
+ "hook_ms_mean": 0.15815836607735953,
+ "hook_ms_p95": 0.38520000089192763,
+ "hook_ms_max": 34.75569999864092,
+ "hook_calls": 2289,
+ "hook_status": "watching 1 dose(s) today",
+ "hook_errors": 0,
+ "when": "2026-11-29 02:45:05"
+}

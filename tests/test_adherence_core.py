@@ -21,7 +21,9 @@ from src.adherence.events import (DOUBLE_DOSE, EPISODE_COMPLETE, EPISODE_EATING_
 from src.adherence.schedule import entries_from_dicts, load_schedule, parse_due
 from src.adherence.sequence import find_episodes
 
-CFG = load_config()
+# These tests hand-build mouth contacts with no hand path, so they check the other rules with the
+# pill-path check off; tests/test_adherence_step2_fixes.py::PillPathTest covers the check itself.
+CFG = load_config(overrides={"sequence.pill_path_check.enabled": False})
 DUE = 3600.0
 
 
@@ -43,8 +45,8 @@ def tablet(due=DUE, n=1):
 
 
 class ConfigTest(unittest.TestCase):
-    def test_defaults_load_and_feature_is_off(self):
-        self.assertFalse(CFG.enabled)
+    def test_defaults_load_and_switches_as_decided(self):
+        self.assertTrue(load_config().enabled)          # module on (team decision 2026-11-29)
         self.assertFalse(CFG.dashboard.enabled)
         self.assertFalse(CFG.vlm_review.enabled)
         self.assertGreater(CFG.contact.exit_distance, CFG.contact.enter_distance)
@@ -84,7 +86,7 @@ class TabletSequenceTest(unittest.TestCase):
         self.assertEqual((ep.status, ep.reason), (EPISODE_INCOMPLETE, "no_drink"))
 
     def test_no_drink_is_complete_when_rule_switched_off(self):
-        cfg = load_config(overrides={"sequence.tablet_requires_drink": False})
+        cfg = load_config(overrides={"sequence.tablet_requires_drink": False, "sequence.pill_path_check.enabled": False})
         (ep,) = self.eps([touch(100), mc(106)], cfg=cfg)
         self.assertEqual(ep.status, EPISODE_COMPLETE)
 
@@ -117,7 +119,7 @@ class TabletSequenceTest(unittest.TestCase):
         self.assertTrue(ep.meal_context)
 
     def test_meal_guard_can_be_switched_off(self):
-        cfg = load_config(overrides={"sequence.meal_guard_enabled": False})
+        cfg = load_config(overrides={"sequence.meal_guard_enabled": False, "sequence.pill_path_check.enabled": False})
         obs = [mc(50), mc(62), mc(75), touch(100), mc(106), mc(120, KIND_DRINK)]
         (ep,) = self.eps(obs, cfg=cfg)
         self.assertEqual(ep.status, EPISODE_COMPLETE)

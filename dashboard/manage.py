@@ -9,6 +9,8 @@
     python dashboard/manage.py import FILE           add a results file
     python dashboard/manage.py new-api-key           make a new key for the pipeline
     python dashboard/manage.py run [--host H] [--port P]    start the dashboard
+    python dashboard/manage.py init-medication       back up the database, then add the medication table
+    python dashboard/manage.py run                   medicines pages on by default (--no-medication hides them)
     python dashboard/manage.py demo [--video FILE]   start the dashboard AND live video processing
                                                      (processing begins when you press Start on /demo)
 
@@ -16,6 +18,7 @@ Add --db PATH before the command to use a different database file.
 """
 
 import argparse
+import os
 import getpass
 import json
 import sys
@@ -190,7 +193,50 @@ def cmd_new_api_key(args):
     return 0
 
 
+def cmd_init_medication(args):
+    """Back up the database, then add the medication table (additive, safe to repeat)."""
+    from sage_dashboard import medication
+    if not Path(args.db).is_file():
+        print(f"No database at {args.db}. Run init-db first.", file=sys.stderr)
+        return 2
+    backup = medication.backup_database(args.db)
+    print(f"Backup written: {backup}")
+    medication.apply_schema(args.db)
+    print(f"Medication table ready in {args.db} (existing tables and schema version unchanged).")
+    print("Start the dashboard: python dashboard/manage.py run (medicines pages are on by default)")
+    return 0
+
+
+def medication_on(args):
+    """ON by default; --no-medication or SAGE_MEDICATION_ENABLED=0 switches it off."""
+    from sage_dashboard import medication_enabled_from_env
+    if getattr(args, "no_medication", False):
+        os.environ["SAGE_MEDICATION_ENABLED"] = "0"
+        return False
+    on = getattr(args, "medication", False) or medication_enabled_from_env()
+    os.environ["SAGE_MEDICATION_ENABLED"] = "1" if on else "0"
+    return on
+
+
+def ensure_medication_tables(db_path):
+    """First start with medication on: back up the database, then add the medication tables (additive)."""
+    from sage_dashboard import medication
+    if not Path(db_path).is_file():
+        return
+    conn = queries.connect(db_path)
+    try:
+        ready = queries.medication_setup_ready(conn)
+    finally:
+        conn.close()
+    if not ready:
+        backup = medication.backup_database(db_path)
+        medication.apply_schema(db_path)
+        print(f"Medication tables added (backup first: {backup}). Existing tables unchanged.")
+
+
 def cmd_run(args):
+    if medication_on(args):
+        ensure_medication_tables(args.db)
     app = create_app({"DATABASE": args.db})
     if not app.config.get("SECRET_KEY"):
         print("No secret key yet. Run: python dashboard/manage.py init-db", file=sys.stderr)
@@ -236,9 +282,16 @@ def cmd_demo(args):
     from sage_dashboard.demo_service import SagePipeline
     pipeline = SagePipeline(use_lstm=args.lstm and not args.no_lstm, use_objects=not args.no_objects,
                             object_model=args.object_model, use_gait=not args.no_gait)
+    medication_hook = None
+    if medication_on(args):
+        ensure_medication_tables(args.db)
+        from sage_dashboard.medication_live import LiveMedicationHook
+        medication_hook = LiveMedicationHook(args.db, args.patient)
+        print("Medication check: on (uses the medicines and spot set on the Medicines page).")
     demo_service.create_service(autostart=args.autostart, video_path=clips or None, camera=args.camera,
                                 db_path=args.db, pipeline=pipeline, patient_external_id=args.patient,
-                                person_check=not args.no_person_check, loop_playlist=args.loop)
+                                person_check=not args.no_person_check, loop_playlist=args.loop,
+                                **({"medication": medication_hook} if medication_hook is not None else {}))
     what = f"camera {args.camera}" if args.camera is not None else ", ".join(c.name for c in clips)
     host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
     if args.autostart:
@@ -280,7 +333,14 @@ def build_parser():
     p = sub.add_parser("run", help="start the dashboard")
     p.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 to reach it from your home network")
     p.add_argument("--port", type=int, default=5000)
+    p.add_argument("--medication", action="store_true",
+                   help="medicines pages on (the default; kept for old commands)")
+    p.add_argument("--no-medication", action="store_true",
+                   help="hide the medicines pages (same as SAGE_MEDICATION_ENABLED=0)")
     p.set_defaults(func=cmd_run)
+    sub.add_parser("init-medication",
+                   help="back up the database, then add the medication table (additive, safe to repeat)"
+                   ).set_defaults(func=cmd_init_medication)
     p = sub.add_parser("demo", help="start the dashboard with live video processing")
     p.add_argument("--video", nargs="+", metavar="FILE",
                    help="local video file(s) to play in turn (default: three fall clips from the team's footage)")
@@ -297,6 +357,10 @@ def build_parser():
     p.add_argument("--no-lstm", action="store_true", help=argparse.SUPPRESS)   # the old flag; now the default
     p.add_argument("--no-objects", action="store_true", help="turn off object detection")
     p.add_argument("--no-gait", action="store_true", help="turn off the gait risk score (it never affects fall alerts)")
+    p.add_argument("--medication", action="store_true",
+                   help="run the medication check (the default; kept for old commands)")
+    p.add_argument("--no-medication", action="store_true",
+                   help="fall detection only, no medication check (same as SAGE_MEDICATION_ENABLED=0)")
     p.add_argument("--no-person-check", action="store_true",
                    help="count every pose, even one with no YOLO person box (by default such 'ghost' poses "
                         "are ignored for activities and fall alerts)")

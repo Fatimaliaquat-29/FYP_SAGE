@@ -26,6 +26,9 @@
       <h3 class="person-name"><a href="{{ url_for('views.patient_overview', patient_id=person.id) }}">{{ person.name }}</a></h3>
       <p class="muted">{% if person.age is not none %}{{ person.age }} years{% endif %}{% if person.age is not none and person.room %} · {% endif %}{{ person.room or "" }}</p>
       <p class="status-chip status-{{ person.status.state }}">{{ icon(person.status.state) }}<span><strong>{{ person.status.label }}</strong> · {{ person.status.detail }}</span></p>
+      {%- if medication_enabled and med_alert_counts and med_alert_counts.get(person.id) %}
+      <p class="status-chip status-attention" data-feature="medication-alerts">{{ icon("attention") }}<span><strong>Medicine missed</strong> · {{ med_alert_counts.get(person.id) }} to check</span></p>
+      {%- endif %}
       {% if person.status.last_event_label %}<p class="muted">Last seen something: {{ person.status.last_event_label }}</p>{% endif %}
     </li>
     {% endfor %}
